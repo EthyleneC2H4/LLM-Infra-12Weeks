@@ -4,20 +4,37 @@
 
 从你熟悉的流式请求出发，先弄清模型怎样选出一个 token，再训练一个小型 Transformer，最后把同一份权重接到 SSE 服务上。结业时，用自己的数据回答一个工程问题。**上下文变长或并发上升时，用户要等多久，时间花在哪一步？**
 
-[开始第 1 周](weeks/01.md)　·　[按顺序看视频](videos.md)　·　[实验手册](labs/README.md)　·　[GitHub、课程与教材](resources.md)　·　[复盘与验收](review.md)　·　[本地交互版](index.html)
+[开始第 1 周](weeks/01.md)　·　[12 周题解](solutions/README.md)　·　[按顺序看视频](videos.md)　·　[实验手册](labs/README.md)　·　[GitHub、课程与教材](resources.md)　·　[复盘与验收](review.md)　·　[本地交互版](index.html)
+
+## 从 GitHub 开始
+
+已经有本地文件就直接打开 `index.html`。第一次从仓库获取时，登录有访问权的 GitHub 账号，用 **Code → Download ZIP** 并解压，或运行下方命令。GitHub 文件页显示 HTML 源码，交互版需要在本机浏览器打开。视频通过课程发布者的链接在线播放。
+
+```bash
+git clone https://github.com/EthyleneC2H4/LLM-Infra-12Weeks.git
+cd LLM-Infra-12Weeks
+open index.html
+```
+
+`open` 适用于 macOS，其他系统可双击 `index.html`。查看指南不需要安装 Python。实验环境见[安装与运行](labs/README.md)。
 
 ## 今天先用 45 分钟
 
 1. **先看 14 分钟。** 打开 [Karpathy 从零写 GPT，07:52–22:11](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=472s)。看到数据分批结束就暂停。
 2. **先猜再跑。** 给 `^4082=4082;` 写出错开一位的输入和目标。标出 `=` 所在位置应该预测哪个字符。假如两条这样的序列放在一批，词表有 13 项，输出是什么形状？
-3. **打开终端对答案。** 如果终端位于解压后的上级目录，执行下面两行。若已在学习包里，从第二行开始。这里的核心实验使用本机 Python 与 PyTorch，无需云账号或模型权重。[环境说明](labs/README.md)
+3. **打开终端对答案。** 在仓库根目录执行下面一行。这里的核心实验使用本机 Python 与 PyTorch，无需云账号或模型权重。[环境说明](labs/README.md)
 
 ```bash
-cd LLM-Infra-12Weeks
 python3 labs/run.py 01
 ```
 
 接着看 [22:11–34:53](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=1331s)。合上视频，解释训练时能一次预测多个位置，生成时却要等上一步。详细时间分配在[第一课](weeks/01.md)，这 45 分钟已包含在第 1 周。
+
+## 先交自己的答案，再看参考实现
+
+1. 在 [labs/my_lab.py](labs/my_lab.py) 里填写本周的一个函数。`python3 labs/check.py 01` 只检查你的答案，空白时会给提示。
+2. 先用两三个数手算，再打开 [W01 题解](solutions/w01/README.md) 或在交互指南的 D 课点击“查看题解”。用 `python3 solutions/w01/solution.py` 运行独立的小例子。
+3. 用 `python3 labs/check.py 01 --reference` 给参考答案跑同一组公开样例。`python3 labs/check.py all --reference` 可以一次核验 12 周。不会改写作业，也不会自动勾选进度。
 
 ## 每周怎么学
 
@@ -32,20 +49,20 @@ python3 labs/run.py 01
 
 ## 12 周路线
 
-| 周 | 问题与周指南 | 原速视频 | 交付物 |
-|---|---|---:|---|
-| 01 | [分词与预测](weeks/01.md) | 2:29:40 | 下一词标签和 logits 形状图 |
-| 02 | [训练与反向传播](weeks/02.md) | 2:01:20 | 一次过拟合及零学习率对照 |
-| 03 | [数据与预训练](weeks/03.md) | 2:29:27 | 可重载权重与参数误差表 |
-| 04 | [后训练与 LoRA](weeks/04.md) | 2:35:46 | LoRA 两档 rank 与 rollout 图 |
-| 05 | [GPU 与资源估算](weeks/05.md) | 2:26:29 | 内存账本和向量尾块校验 |
-| 06 | [算子与编译](weeks/06.md) | 2:22:16 | 分块 attention 误差与 CPU 采样 |
-| 07 | [分布式训练](weeks/07.md) | 2:37:12 | 两进程同步与非等分反例 |
-| 08 | [并行策略与 MoE](weeks/08.md) | 2:46:32 | 并行策略表与专家负载 |
-| 09 | [推理与 KV 缓存](weeks/09.md) | 2:29:58 | 缓存等价性与 GQA 容量 |
-| 10 | [推理量化](weeks/10.md) | 2:17:01 | 4/8 位量化误差和存储账本 |
-| 11 | [推理引擎与调度](weeks/11.md) | 2:27:07 | 两条调度时间线与共享块图 |
-| 12 | [服务压测与排障](weeks/12.md) | 2:30:02 | 原始请求、性能表和一页排障记录 |
+| 周 | 问题与周指南 | 原速视频 | 交付物 | 参考解法 |
+|---|---|---:|---|---|
+| 01 | [分词与预测](weeks/01.md) | 2:29:40 | 下一词标签和 logits 形状图 | [题解](solutions/w01/README.md) · [代码](solutions/w01/solution.py) |
+| 02 | [训练与反向传播](weeks/02.md) | 2:01:20 | 一次过拟合及零学习率对照 | [题解](solutions/w02/README.md) · [代码](solutions/w02/solution.py) |
+| 03 | [数据与预训练](weeks/03.md) | 2:29:27 | 可重载权重与参数误差表 | [题解](solutions/w03/README.md) · [代码](solutions/w03/solution.py) |
+| 04 | [后训练与 LoRA](weeks/04.md) | 2:35:46 | LoRA 两档 rank 与 rollout 图 | [题解](solutions/w04/README.md) · [代码](solutions/w04/solution.py) |
+| 05 | [GPU 与资源估算](weeks/05.md) | 2:26:29 | 内存账本和向量尾块校验 | [题解](solutions/w05/README.md) · [代码](solutions/w05/solution.py) |
+| 06 | [算子与编译](weeks/06.md) | 2:22:16 | 分块 attention 误差与 CPU 采样 | [题解](solutions/w06/README.md) · [代码](solutions/w06/solution.py) |
+| 07 | [分布式训练](weeks/07.md) | 2:37:12 | 两进程同步与非等分反例 | [题解](solutions/w07/README.md) · [代码](solutions/w07/solution.py) |
+| 08 | [并行策略与 MoE](weeks/08.md) | 2:46:32 | 并行策略表与专家负载 | [题解](solutions/w08/README.md) · [代码](solutions/w08/solution.py) |
+| 09 | [推理与 KV 缓存](weeks/09.md) | 2:29:58 | 缓存等价性与 GQA 容量 | [题解](solutions/w09/README.md) · [代码](solutions/w09/solution.py) |
+| 10 | [推理量化](weeks/10.md) | 2:17:01 | 4/8 位量化误差和存储账本 | [题解](solutions/w10/README.md) · [代码](solutions/w10/solution.py) |
+| 11 | [推理引擎与调度](weeks/11.md) | 2:27:07 | 两条调度时间线与共享块图 | [题解](solutions/w11/README.md) · [代码](solutions/w11/solution.py) |
+| 12 | [服务压测与排障](weeks/12.md) | 2:30:02 | 原始请求、性能表和一页排障记录 | [题解](solutions/w12/README.md) · [代码](solutions/w12/solution.py) |
 
 ## 三道独立验收
 
@@ -54,6 +71,17 @@ python3 labs/run.py 01
 - **W12 推理。** 拿 W03 的权重，独立改变输入长度、并发和缓存，先核对输出，再按原始时间戳重算 TTFT、TPOT 与吞吐，给出一个可证伪的排障假设。[结业模板](review.md) · [样例证据](examples/README.md)
 
 每个阶段通过后再向下走。每周只有 6 小时就跳过所有选修。若缺了一周，下次从未完成的实验开始，保留独立作答，不必回放整门课。已经熟悉某一周的内容时，直接做 D 课，通过后再补看答错部分。
+
+## 文件怎么找
+
+| 位置 | 用途 |
+|---|---|
+| [weeks](weeks/01.md) · [videos.md](videos.md) | 周计划、具体视频、观看区间、课后问题 |
+| [labs](labs/README.md) | 可运行的实验、个人作业模板、共用检查命令与选修脚本 |
+| [solutions](solutions/README.md) | 每周一个文件夹，与周号对应。每份都有 `README.md` 讲解和能单独执行的 `solution.py` |
+| [examples](examples/README.md) | 按周保存的原始 JSON、CSV 与复算条件。可以不重新训练直接读结果 |
+| [review.md](review.md) · [结业示范](solutions/capstone.md) | 空白验收模板和可复算的示例报告 |
+| [guide](guide/README.md) · [tests](tests/test_solutions.py) | 从 Markdown 与 Python 源文件构建单页指南，验证代码与实验行为 |
 
 ## 你需要打开哪些文件
 
@@ -64,9 +92,9 @@ python3 labs/run.py 01
 
 ## 适用范围与核验
 
-这套方案假定你会 Python，能看懂矩阵乘和 HTTP 请求。硬件按 16 GB Apple Silicon Mac 安排。核心练习使用两层、45,024 个参数的教学模型和合成数据，让你可以看清训练、缓存、通信与部署的每一步。[模型源码](labs/tiny.py) · [参数实测](examples/w05-base.json)
+这套方案假定你会 Python，能看懂矩阵乘和 HTTP 请求。硬件按 16 GB Apple Silicon Mac 安排。核心练习使用两层、45,024 个参数的教学模型和合成数据，让你可以看清训练、缓存、通信与部署的每一步。[模型源码](labs/tiny.py) · [参数实测](examples/w05/w05-base.json)
 
-想把学到的办法用在真实文本上，第 3 周或第 9 周可以加做 [Pythia-14M 双快照实验](labs/README.md)。轻量包不含权重，首次运行选修可用 `python3 labs/pythia.py --fetch` 获取约 58 MiB 官方文件。[自然语言测试结果](examples/pythia.json)
+想把学到的办法用在真实文本上，第 3 周或第 9 周可以加做 [Pythia-14M 双快照实验](labs/README.md)。仓库不含模型权重。已有缓存时直接运行 `python3 labs/pythia.py`，新环境按需用 `python3 labs/pythia.py --fetch` 获取约 58 MiB 官方文件。[自然语言测试结果](examples/w03/pythia.json)
 
 制作时已在 Mac 上跑通 12 项基准实验，包括双进程 CPU DDP 和本地流式压测。分块、路由、低比特存储及调度里有明确标注的模拟部分。未实测 CUDA、Ascend、生产 vLLM 或多机集群。选修 Qwen 实测了分词与配置，生成分支需要另备本地权重。[实测记录与局限](examples/README.md)
 

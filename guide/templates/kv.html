@@ -1,0 +1,45 @@
+<section class="sandbox" aria-label="KV 容量计算器">
+  <div class="suptitle">动手估算　/　常规 GQA</div>
+  <h3>相同长度的请求会占多少 KV？</h3>
+  <div class="fields">
+    <label
+      >模型形状<select id="kv-model">
+        <option value="24,64,2">Qwen2.5-0.5B · 24 层 × 64 维</option>
+        <option value="32,128,8">示例 · 32 层 × 128 维</option>
+      </select></label
+    >
+    <label
+      >每层 KV 头数<select id="kv-heads">
+        <option>1</option>
+        <option selected>2</option>
+        <option>7</option>
+        <option>14</option>
+      </select></label
+    >
+    <label
+      >每元素字节<select id="kv-width">
+        <option value="2">2 B · 16 位</option>
+        <option value="1">1 B · 8 位</option>
+        <option value="4">4 B · 32 位</option>
+      </select></label
+    >
+  </div>
+  <div class="sliders">
+    <label
+      >单请求缓存 <output id="kv-len-tag">4,096 token</output
+      ><input type="range" min="7" max="15" step="1" value="12" id="kv-len"
+    /></label>
+    <label
+      >同时驻留 <output id="kv-count-tag">1 条</output
+      ><input type="range" min="1" max="32" step="1" value="1" id="kv-count"
+    /></label>
+  </div>
+  <div class="calc" aria-live="polite">
+    <div>每 token <b id="per">12 KiB</b></div>
+    <div>单条序列 <b id="single">48 MiB</b></div>
+    <div>合计 <b id="sum">48 MiB</b></div>
+  </div>
+  <p class="tiny" id="kv-note">
+    只计 K、V 张量，不计分页、缩放因子或共享。改动默认头数后是对照假设。
+  </p>
+</section>

@@ -1,0 +1,20 @@
+{
+  "text": "Why is LLM inference slow?",
+  "raw_token_ids": [
+    10234,
+    374,
+    444,
+    10994,
+    44378,
+    6301,
+    30
+  ],
+  "tokens": 7,
+  "roundtrip": "Why is LLM inference slow?",
+  "layers": 24,
+  "q_heads": 14,
+  "kv_heads": 2,
+  "head_dim": 64,
+  "kv_bytes_per_token_16bit": 12288,
+  "kv_4096_MiB_16bit": 48.0
+}

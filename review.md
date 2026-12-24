@@ -74,6 +74,14 @@ W__　日期 ________　实际用时 ____　下次从哪一分哪一秒继续 __
 
 </details>
 
+## 阶段示范
+
+- [W04 训练验收](solutions/w04/README.md) · [恢复的反例和种子对照](solutions/w03/README.md)
+- [W08 分片、设备分组与验收数字](solutions/w08/README.md)
+- [W12 一页结业示范](solutions/capstone.md) · [逐请求复算](solutions/w12/diagnose.py)
+
+先写自己的解释，再逐项核对。参考实现通过测试不会替你勾选学习进度。
+
 ## 结业报告一页模板
 
 **题目**　长上下文和并发对流式服务的影响

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>大模型系统 · 12 周学习手册</title>
+  <style>{{ css|safe }}</style>
+</head>
+<body>
+<div id="wrap">
+  <aside id="aside">
+    <nav aria-label="课程目录">
+      <a class="brand" href="#home">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="m2 11 14-7 14 7-14 7z" fill="var(--pale)"/>
+            <path d="m2 16 14 7 14-7M2 21l14 7 14-7"/>
+          </g>
+        </svg>
+        <div><b>大模型系统</b><span>12 周学习手册</span></div>
+      </a>
+      <div class="meter">
+        <div>学习进度 <b id="nprogress">0 / 48</b></div>
+        <progress max="48" value="0" id="pg">0</progress>
+      </div>
+      <a href="#home" class="navitem">学习概览</a>
+      <a href="#solutions" class="navitem">练习与题解<span class="pill">12</span></a>
+      {% for week in weeks %}
+      {% if loop.index0 % 4 == 0 %}<div class="group">{{ week.stage }}</div>{% endif %}
+      <a href="#w{{ week.no }}" class="navitem weeklink"><small>{{ week.no }}</small><span>{{ week.short }}</span><i id="dot{{ week.no }}"></i></a>
+      {% endfor %}
+      <div class="group">查阅与复盘</div>
+      {% for slug in ["videos","resources","labs","review","evidence","capstone","maintain"] %}
+      <a href="#{{ slug }}" class="navitem">{{ titles[slug] }}</a>
+      {% endfor %}
+      <p class="asidecredit">资料核对　2026.12.24<br>AI 辅助编写与测试</p>
+    </nav>
+  </aside>
+  <button id="veil" aria-label="关闭目录" hidden></button>
+  <main>
+    <header>
+      <button id="menu" aria-label="课程目录" aria-expanded="false" aria-controls="aside">☰　目录</button>
+      <span class="crumb" id="crumb">学习概览</span>
+      <div>
+        <a id="source" href="README.md" target="_blank" rel="noopener">Markdown</a>
+        <button type="button" class="export">
+          <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+          导出笔记
+        </button>
+      </div>
+    </header>
+    <div id="warning" role="alert" hidden>本浏览器禁止本地存储。进度暂存在当前页面，关闭前请导出笔记。</div>
+    <div id="book">
+      {% for slug, page in pages.items() %}
+      <article data-page="{{ slug }}"{% if slug != "home" %} hidden{% endif %}>{{ page|safe }}</article>
+      {% endfor %}
+    </div>
+    <footer>本机保存进度　·　视频在新窗口播放　·　<a href="https://github.com/EthyleneC2H4/LLM-Infra-12Weeks" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></footer>
+  </main>
+</div>
+<dialog id="preview">
+  <div class="dialoghead"><b id="previewname"></b><button type="button" id="close">关闭 ✕</button></div>
+  <pre><code id="previewbody"></code></pre>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="localdata">{{ data|safe }}</script>
+<script>{{ javascript|safe }}</script>
+</body>
+</html>

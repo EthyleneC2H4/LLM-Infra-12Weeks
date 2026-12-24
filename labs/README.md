@@ -2,11 +2,11 @@
 
 [总指南](../README.md) · [第 1 周](../weeks/01.md) · [样例结果](../examples/README.md) · [验收表](../review.md)
 
-**从小处开始。** 核心命令只依赖 Python 和 PyTorch。程序在 CPU 上运行，不下载数据、不开云资源。第 7 周会启动两个本机进程，第 12 周短暂监听本机回环地址，完成压测后关闭。选修实验单独列在后面。[运行入口](run.py) · [通信代码](systems.py) · [本地服务](service.py)
+**从小处开始。** 核心代码使用 Python 和 PyTorch。新环境的依赖清单也装入 NumPy，以便 PyTorch 初始化。程序在 CPU 上运行，不下载数据、不开云资源。第 7 周会启动两个本机进程，第 12 周短暂监听本机回环地址，完成压测后关闭。选修实验单独列在后面。[运行入口](run.py) · [通信代码](systems.py) · [本地服务](service.py)
 
 ## 开始运行
 
-若在解压后的上级目录，先运行下面三行。已经在 `LLM-Infra-12Weeks` 下可跳过第一行。之后每周命令都从学习包根目录执行。
+若在仓库上一级，先进入解压或克隆后的文件夹。已在仓库里可跳过第一行。之后每周命令都从学习包根目录执行。
 
 ```bash
 cd LLM-Infra-12Weeks
@@ -14,7 +14,7 @@ python3 -c "import torch; print(torch.__version__, torch.distributed.is_gloo_ava
 python3 labs/run.py 01
 ```
 
-本机测试环境是 Python 3.12.0、PyTorch 2.11.0、macOS arm64，Gloo 可用。[默认运行记录](../examples/w01-base.json) 里的 `env` 可作对照。若能看到形状和配对结果，直接回到周指南。**已有可用环境就跳过安装。**
+本机测试环境是 Python 3.12.0、PyTorch 2.11.0、macOS arm64，Gloo 可用。[默认运行记录](../examples/w01/w01-base.json) 里的 `env` 可作对照。若能看到形状和配对结果，直接回到周指南。**已有可用环境就跳过安装。**
 
 如果缺少 PyTorch，在学习包里建立独立环境。下例需要本机已安装 Python 3.12。安装时需要网络和磁盘空间。[PyTorch 官方安装说明](https://pytorch.org/get-started/locally/)
 
@@ -34,7 +34,8 @@ python3 labs/run.py 01
 | 看所有参数 | `python3 labs/run.py --help`，每个选项前有适用周数。 |
 | 做独立题 | 编辑 [my_lab.py](my_lab.py) 里当周的函数，删掉它的 `raise NotImplementedError`，换成自己的实现。不要改其他函数。 |
 | 自测 | `python3 labs/check.py 02`。未写时显示题意和提示，退出码为 1。通过会显示 1/1。结业再用 `python3 labs/check.py all`。验收走公开样例，还要自己构造边界条件。 |
-| 找一份参考 | 先写预测，再读[示例证据](../examples/README.md)。这里是实测输出，未填入你的学习进度。 |
+| 复核参考实现 | `python3 labs/check.py 02 --reference`。对所有周用 `python3 labs/check.py all --reference`。不导入和覆盖你的作业。 |
+| 看一个小例子 | `python3 solutions/w02/solution.py`。详细推导看[全部题解](../solutions/README.md)，数值证据看[测量记录](../examples/README.md)。 |
 
 默认 W03 会生成 `results/w03-mid.pt` 与 `results/w03-base.pt`，每次运行 W03 都会重写这两个文件。想保留不同种子的权重时先另存。W04、09、10、12 需要基座，缺失时自动训练一次。W04 只在内存里加载低秩适配器，推理和结业压测用的是复制任务的基座。样本都由程序生成。[训练实现](training.py)
 
@@ -54,6 +55,16 @@ python3 labs/run.py 01
 | [10](../weeks/10.md) | [fake_quant](inference.py) | 反量化后 logits 均方根误差 | `--bits 4` |
 | [11](../weeks/11.md) | [schedule](inference.py) | 占满槽位的时间和首轮号 | `--slots 3` 或 `--block 8` 分开改 |
 | [12](../weeks/12.md) | [handler、request、w12](service.py) | 配对请求的 TTFT、TPOT 和服务端排队 | `--no-cache` |
+
+## 每周例子以外的几次加练
+
+| 周 | 单独运行 | 先预测，再查结果 |
+|---|---|---|
+| 03 | `python3 labs/budget.py` | 训练 token 一样，更新步数相同吗？[原始曲线](../examples/w03/budget.json) |
+| 05 | `python3 labs/device_add.py --device cpu` | 同一组输入先核对误差。已有真机可换 `cuda` 或 `npu`，需安装相配套的后端。[计时口径](../solutions/w05/README.md) |
+| 06 | `python3 labs/compile_demo.py --backend eager` | 先看图捕获，再切换到 `--backend inductor` 观察编译路径。Inductor 需要本机 C++ 工具链，首次调用可能较久。[计时记录](../solutions/w06/README.md) |
+| 11 | `python3 labs/run.py 11 --lengths 1,1,2,2,6,8 --tag sorted` | 改入队顺序，比较总轮数和第一枚到达轮次。[记录](../examples/w11/w11-sorted.json) |
+| 12 | `python3 solutions/w12/diagnose.py` | 默认读取仓库样例。复核自己的数据加 `--folder results`，还可以改变 `--run`、`--length`、`--concurrency`、`--ttft` 与 `--tpot`。[结业报告](../solutions/capstone.md) |
 
 ## 结业压测
 
@@ -80,7 +91,7 @@ python3 labs/pythia.py
 python3 labs/pythia.py --text "A small model predicts the next token."
 ```
 
-轻量包不附带这个选修的模型。如果使用新环境，先 `python3 -m pip install -r labs/optional.txt`。首次运行缺少模型时才需要 `python3 labs/pythia.py --fetch`。脚本固定两个 revision，核验文件摘要，只接收这两份 safetensors、词表及配置。默认不联网。每次把文本和结果写到 `results/pythia.json`，重跑会覆盖，想保留自拟文本请先另存。
+仓库不附带模型权重，已有本地缓存时跳过下载。如果使用新环境，先 `python3 -m pip install -r labs/optional.txt`。首次运行缺少模型时才需要 `python3 labs/pythia.py --fetch`。脚本固定两个 revision，核验文件摘要，只接收这两份 safetensors、词表及配置。默认不联网。每次把文本和结果写到 `results/pythia.json`，重跑会覆盖，想保留自拟文本请先另存。
 
 1. 两个检查点用同一分词器，逐 token 求平均交叉熵。首个输入没有更早的上下文，本例 48 枚 token 对应 47 项预测。读 `mean_ce_nats` 与 `perplexity`，两者关系是后者等于前者的指数。只在同一分词、同一段文本下比较。[困惑度定义](https://huggingface.co/docs/transformers/en/perplexity)
 2. 取最后一个位置，一次完整处理 48 枚输入，另一次先存前 47 枚的 KV 再输入第 48 枚。比较 `cache_before`、`cache_after`、`same_top1` 及 `cache_logit_max_abs`。
@@ -89,7 +100,7 @@ python3 labs/pythia.py --text "A small model predicts the next token."
 <details>
 <summary>查看本次实测，先预测再展开</summary>
 
-固定短文上，FP32 的平均交叉熵由 11.1692 降到 4.0298。训练结束时，同一输入两种算法的首选 token 一致，但 FP32 最大 logits 差约 0.00478，未通过原定逐元素容差。模型张量切换为 FP64 后，该差值约 3.38 × 10⁻¹⁴。保留相同容差。这说明此例的差异对数值精度敏感，不能仅凭文本相同就断言中间计算完全一致。一段短文也无法代表通用能力。[本地原始结果](../examples/pythia.json)
+固定短文上，FP32 的平均交叉熵由 11.1692 降到 4.0298。训练结束时，同一输入两种算法的首选 token 一致，但 FP32 最大 logits 差约 0.00478，未通过原定逐元素容差。模型张量切换为 FP64 后，该差值约 3.38 × 10⁻¹⁴。保留相同容差。这说明此例的差异对数值精度敏感，不能仅凭文本相同就断言中间计算完全一致。一段短文也无法代表通用能力。[本地原始结果](../examples/w03/pythia.json)
 
 </details>
 
@@ -141,7 +152,7 @@ done
 
 ## 常见卡点
 
-- **找不到 labs/run.py**　从解压后的上级目录运行 `python3 LLM-Infra-12Weeks/labs/run.py 01`，或先切到学习包目录。
+- **找不到 labs/run.py**　从仓库上一级运行 `python3 LLM-Infra-12Weeks/labs/run.py 01`，或先切到学习包目录。
 - **第 7 周 Gloo 不可用**　在已激活的 Python 环境检查 `torch.distributed.is_available()` 和 `torch.distributed.is_gloo_available()`。换用带 Gloo 的官方 PyTorch 构建。等待排查时先算 2+6 的手算题，保留真跑为待验收。
 - **第 9 或 10 周结果不一样**　先看报告里的 `seed` 和 `base_steps`。运行 `python3 labs/run.py 03` 恢复默认基座，再重跑。输出数值的低位可能随版本与运行环境改变。
 - **第 12 周输出异常**　先按 `request`、`input_tokens`、`concurrency`、`run` 四个字段配对。检查 `token_count` 后才比较时间。长输入的文本质量不在这个实验的考核范围内。

@@ -1,0 +1,8 @@
+<div class="exercise">
+  {{ quiz|safe }}
+  <div class="practice-links">
+    <a href="#s{{ no }}" class="primary">查看题解 <span>→</span></a>
+    <a href="#s{{ no }}-code">对照 Python 代码</a>
+  </div>
+  <p class="tiny">检查自己的作业用 <code>python3 labs/check.py {{ no }}</code>。加 <code>--reference</code> 切到参考实现，进度由你自己勾选。</p>
+</div>

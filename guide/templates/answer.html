@@ -1,0 +1,21 @@
+<div class="kicker">第 {{ no }} 周　/　练习与参考实现</div>
+<h1>{{ title }}</h1>
+<div class="answer-rail">
+  <a href="#w{{ no }}-D">← 回到独立题</a>
+  <a href="#solutions">全部题解</a>
+  <a href="#s{{ no }}-code">直接看代码 ↓</a>
+</div>
+{{ quiz|safe }}
+<details class="reference" id="code-s{{ no }}">
+  <summary>展开参考实现 · solution.py</summary>
+  <div class="inline-source">
+    <div class="sourcebar"><span>solutions/w{{ no }}/solution.py</span><button type="button" class="copy">复制代码</button></div>
+    <pre><code class="language-python">{{ highlighted|safe }}</code></pre>
+  </div>
+  <p class="tiny">这是可直接运行的完整示例。你自己的实现仍在 <code>labs/my_lab.py</code>，两份文件独立检查。</p>
+</details>
+{{ lesson|safe }}
+<div class="footbar"><a href="#w{{ no }}-notes">回到周记</a>
+  {% if no == '12' %}<a class="primary" href="#capstone">阅读结业报告 →</a>
+  {% else %}<a class="primary" href="#w{{ next_no }}">继续第 {{ next_no }} 周 →</a>{% endif %}
+</div>

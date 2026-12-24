@@ -1,0 +1,14 @@
+<section class="quiz" data-quiz="w{{ no }}" data-correct="{{ letter }}" data-hint="{{ hint }}" aria-label="第 {{ no }} 周预测题">
+  <div class="suptitle">合上示例，先猜一次</div>
+  <h3>{{ question|safe }}</h3>
+  <div class="choices">
+    {% for key, choice in choices %}
+    <button type="button" data-choice="{{ key }}" aria-pressed="false">
+      <b>{{ key }}</b><span>{{ choice|safe }}</span>
+    </button>
+    {% endfor %}
+  </div>
+  <div class="feedback" role="status" aria-live="polite" hidden></div>
+  <p class="reason" hidden>{{ explanation|safe }}</p>
+  <button class="retry" type="button" hidden>重做这道题</button>
+</section>

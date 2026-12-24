@@ -115,13 +115,15 @@ def restored(path, reset_opt=False):
 
 def w03(steps=140, seed=42, reset_opt=False):
     init(seed)
-    numbers, val = corpus(seed)
-    train, valid = rows(numbers), rows(val)
+    pool, held_out = corpus(seed)
+    boundary = len(pool)
     # 制造 32 条能被精确去重去掉的重复样本，演示先去重再分割。
-    raw_ids = numbers + val + numbers[:32]
-    before = len(set(raw_ids[: len(numbers)]) & set(raw_ids[len(numbers) :]))
+    raw_ids = pool + held_out + pool[:32]
+    before = len(set(raw_ids[:boundary]) & set(raw_ids[boundary:]))
     unique = list(dict.fromkeys(raw_ids))
-    assert unique == numbers + val
+    numbers, val = unique[:boundary], unique[boundary:]
+    assert not set(numbers) & set(val)
+    train, valid = rows(numbers), rows(val)
     net = TinyLM()
     opt = torch.optim.AdamW(net.parameters(), lr=0.003)
     rng = torch.Generator().manual_seed(seed + 1)

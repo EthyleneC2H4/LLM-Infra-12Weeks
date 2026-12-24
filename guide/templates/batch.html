@@ -1,0 +1,30 @@
+<section class="sandbox" aria-label="两种调度策略的执行时间线">
+  <div class="suptitle">动手推演　/　6 条请求 · 两个槽</div>
+  <h3>短请求结束后，谁可以补位？</h3>
+  <label class="order-label"
+    >请求顺序
+    <select id="order">
+      <option value="original">原顺序　8，1，2，6，1，2</option>
+      <option value="sorted">短请求在前　1，1，2，2，6，8</option>
+    </select></label
+  >
+  <p class="tiny">
+    A 至 F 表示当前队列的第 1 到第 6
+    个请求。每个格子代表这一轮正在生成的请求。空格表示槽位闲置。
+  </p>
+  <div id="trace-a"></div>
+  <div id="trace-b"></div>
+  <div class="seek">
+    <button type="button" id="stepback" aria-label="上一轮">−</button
+    ><label
+      >第 <output id="tick-label">2</output> 轮<input
+        type="range"
+        id="tick"
+        min="1"
+        max="16"
+        value="2"
+        step="1" /></label
+    ><button type="button" id="stepforth" aria-label="下一轮">＋</button>
+  </div>
+  <div class="tiny" id="trace-observation" aria-live="polite"></div>
+</section>

@@ -8,6 +8,17 @@ import torch
 from tiny import OUT, init
 
 
+def parse_lengths(text):
+    """调度模拟用字母 A–Z 标记请求，限制长度以便手推。"""
+    try:
+        lengths = [int(part) for part in text.split(",")]
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("请用逗号分隔整数，如 1,1,2,2,6,8") from error
+    if len(lengths) > 26 or any(not 1 <= n <= 128 for n in lengths):
+        raise argparse.ArgumentTypeError("最多 26 条请求，每条生成 1–128 个 token")
+    return lengths
+
+
 def run():
     parser = argparse.ArgumentParser(description="大模型系统 · 每周实验。周数可写 1 或 01。")
     parser.add_argument("week", type=int, choices=range(1, 13))
@@ -23,6 +34,7 @@ def run():
         ("prompt", int, "09 · 提示 token 数 6..96"),
         ("new", int, "09 · 生成长度 1..32"),
         ("bits", int, "10 · 对称量化位宽 4 或 8"),
+        ("lengths", parse_lengths, "11 · 自定输出长度和到达顺序，如 1,1,2,2,6,8"),
         ("slots", int, "11 · 1..6 个请求槽"),
         ("block", int, "11 · 缓存块长 1..64"),
         ("requests", int, "12 · 每组请求数 4..500"),

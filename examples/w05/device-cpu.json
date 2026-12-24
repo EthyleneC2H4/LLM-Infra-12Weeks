@@ -1,0 +1,8 @@
+{
+  "torch": "2.11.0",
+  "device": "cpu",
+  "length": 1003,
+  "max_abs": 0.0,
+  "whole_us": 1.7080456018447876,
+  "device_us": null
+}

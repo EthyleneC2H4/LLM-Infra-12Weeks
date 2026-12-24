@@ -108,6 +108,8 @@ def w10(bits=8):
 
 def schedule(lengths, slots, continuous):
     """所有请求在 tick 0 到达。每个活跃请求每 tick 出一个 token，忽略 prefill。"""
+    if not lengths or slots < 1 or min(lengths) < 1:
+        raise ValueError("需要正数槽位与正数输出长度")
     left = lengths.copy()
     waiting, active = list(range(len(left))), []
     first, finish, trace = {}, {}, []
@@ -134,8 +136,9 @@ def schedule(lengths, slots, continuous):
     }
 
 
-def w11(slots=2, block=4):
-    lengths = [8, 1, 2, 6, 1, 2]
+def w11(slots=2, block=4, lengths=None):
+    if lengths is None:
+        lengths = [8, 1, 2, 6, 1, 2]
     fixed = schedule(lengths, slots, False)
     rolling = schedule(lengths, slots, True)
     # 单独的页表算例，两个 14-token 提示共享开头的 10 个 token。

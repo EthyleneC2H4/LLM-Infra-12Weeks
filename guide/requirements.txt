@@ -1,0 +1,4 @@
+# 仅用于重新生成 index.html。阅读和练习不需要这些依赖。
+beautifulsoup4==4.15.0
+markdown-it-py==4.4.0
+Jinja2==3.1.6

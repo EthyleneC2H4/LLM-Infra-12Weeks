@@ -106,7 +106,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--example", action="store_true", help="使用随包附带的样例，仅读取")
     use_example = parser.parse_args().example
-    folder = ROOT / ("examples" if use_example else "results")
+    folder = ROOT / ("examples/w12" if use_example else "results")
     try:
         text, mismatch = report(folder)
     except FileNotFoundError as exc:
