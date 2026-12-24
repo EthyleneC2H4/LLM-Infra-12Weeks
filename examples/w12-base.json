@@ -1,0 +1,93 @@
+{
+  "week": 12,
+  "params": {
+    "requests": 24,
+    "concurrency": 4,
+    "repeat": 1,
+    "no_cache": false
+  },
+  "env": {
+    "torch": "2.11.0",
+    "python": "3.12.0",
+    "os": "Darwin",
+    "arch": "arm64",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "result": {
+    "seed": 42,
+    "base_steps": 140,
+    "mode": "loopback SSE, serialized CPU, closed loop",
+    "output_tokens_per_request": 5,
+    "results": [
+      {
+        "run": 1,
+        "input_tokens": 6,
+        "concurrency": 1,
+        "cache": true,
+        "success": 24,
+        "tokens": 120,
+        "wall_s": 0.0438186249230057,
+        "output_tokens_s": 2738.6,
+        "ttft_ms_50": 0.775,
+        "ttft_ms_95": 1.7397,
+        "tpot_ms_50": 0.1941,
+        "tpot_ms_95": 0.2129,
+        "queue_ms_50": 0.0035,
+        "queue_ms_95": 0.0069
+      },
+      {
+        "run": 1,
+        "input_tokens": 6,
+        "concurrency": 4,
+        "cache": true,
+        "success": 24,
+        "tokens": 120,
+        "wall_s": 0.03348341700620949,
+        "output_tokens_s": 3583.9,
+        "ttft_ms_50": 4.5863,
+        "ttft_ms_95": 4.8658,
+        "tpot_ms_50": 0.2034,
+        "tpot_ms_95": 0.2325,
+        "queue_ms_50": 3.5473,
+        "queue_ms_95": 3.7603
+      },
+      {
+        "run": 1,
+        "input_tokens": 64,
+        "concurrency": 1,
+        "cache": true,
+        "success": 24,
+        "tokens": 120,
+        "wall_s": 0.04106729221530259,
+        "output_tokens_s": 2922.0,
+        "ttft_ms_50": 0.8398,
+        "ttft_ms_95": 0.894,
+        "tpot_ms_50": 0.1949,
+        "tpot_ms_95": 0.2085,
+        "queue_ms_50": 0.0042,
+        "queue_ms_95": 0.005
+      },
+      {
+        "run": 1,
+        "input_tokens": 64,
+        "concurrency": 4,
+        "cache": true,
+        "success": 24,
+        "tokens": 120,
+        "wall_s": 0.03775070793926716,
+        "output_tokens_s": 3178.7,
+        "ttft_ms_50": 5.2732,
+        "ttft_ms_95": 5.4404,
+        "tpot_ms_50": 0.2025,
+        "tpot_ms_95": 0.2401,
+        "queue_ms_50": 4.0492,
+        "queue_ms_95": 4.2036
+      }
+    ],
+    "csv": [
+      "w12-base-raw.csv",
+      "w12-base-summary.csv"
+    ]
+  }
+}

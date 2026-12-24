@@ -1,0 +1,44 @@
+{
+  "week": 8,
+  "params": {
+    "parts": 2
+  },
+  "env": {
+    "torch": "2.11.0",
+    "python": "3.12.0",
+    "os": "Darwin",
+    "arch": "arm64",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "result": {
+    "simulation": "single CPU, no communication",
+    "parts": 2,
+    "partial_shape": [
+      16,
+      8
+    ],
+    "max_abs": 1.9073486328125e-06,
+    "first_partial_only_max_abs": 11.757182121276855,
+    "routes": {
+      "uniform": {
+        "counts": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_over_mean": 1.0
+      },
+      "skew": {
+        "counts": [
+          13,
+          1,
+          1,
+          1
+        ],
+        "max_over_mean": 3.25
+      }
+    }
+  }
+}

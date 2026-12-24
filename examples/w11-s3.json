@@ -1,0 +1,104 @@
+{
+  "week": 11,
+  "params": {
+    "slots": 3,
+    "block": 4
+  },
+  "env": {
+    "torch": "2.11.0",
+    "python": "3.12.0",
+    "os": "Darwin",
+    "arch": "arm64",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "result": {
+    "units": "abstract ticks, not milliseconds",
+    "output_lengths": [
+      8,
+      1,
+      2,
+      6,
+      1,
+      2
+    ],
+    "slots": 3,
+    "static": {
+      "ticks": 14,
+      "trace": [
+        "ABC",
+        "AC",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "DEF",
+        "DF",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "first_ticks": [
+        1,
+        1,
+        1,
+        9,
+        9,
+        9
+      ],
+      "end_ticks": [
+        8,
+        1,
+        2,
+        14,
+        9,
+        10
+      ],
+      "mean_first_tick": 5,
+      "slot_utilization": 0.47619
+    },
+    "continuous": {
+      "ticks": 8,
+      "trace": [
+        "ABC",
+        "ACD",
+        "ADE",
+        "ADF",
+        "ADF",
+        "AD",
+        "AD",
+        "A"
+      ],
+      "first_ticks": [
+        1,
+        1,
+        1,
+        2,
+        3,
+        4
+      ],
+      "end_ticks": [
+        8,
+        1,
+        2,
+        7,
+        3,
+        5
+      ],
+      "mean_first_tick": 2,
+      "slot_utilization": 0.83333
+    },
+    "pages": {
+      "block": 4,
+      "prompt_tokens": 14,
+      "common_tokens": 10,
+      "separate_blocks": 8,
+      "shareable_full_blocks": 2,
+      "shared_blocks_total": 6,
+      "unused_tail_slots": 4
+    }
+  }
+}

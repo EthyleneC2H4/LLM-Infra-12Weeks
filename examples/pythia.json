@@ -1,0 +1,151 @@
+{
+  "model": "EleutherAI/pythia-14m",
+  "text": "When the rain stopped, a student opened the window and looked at the empty street. A small brown bird landed on the bicycle and shook the water from its wings. The student put a notebook on the desk and began to draw the bird.",
+  "tokens": 48,
+  "targets": 47,
+  "device": "cpu",
+  "torch": "2.11.0",
+  "transformers": "4.57.6",
+  "atol": 0.0002,
+  "rtol": 0.0001,
+  "versions": {
+    "step0": {
+      "revision": "56079904bb80b7f36d3b794089f146e7a4d6efae",
+      "fp32": {
+        "parameters": 14067712,
+        "mean_ce_nats": 11.169218,
+        "perplexity": 70913.639,
+        "cache_before": 47,
+        "cache_after": 48,
+        "cache_logit_max_abs": 2.205371856689453e-06,
+        "same_top1": true,
+        "close_at_original_tolerance": true,
+        "max_abs_by_hidden_state": [
+          0.0,
+          5.364418029785156e-07,
+          8.940696716308594e-07,
+          1.1920928955078125e-06,
+          1.0728836059570312e-06,
+          1.2218952178955078e-06,
+          2.1457672119140625e-06
+        ],
+        "next_candidates": [
+          [
+            "URES",
+            0.000234
+          ],
+          [
+            " ↑",
+            0.000233
+          ],
+          [
+            " 192",
+            0.00022
+          ]
+        ]
+      },
+      "float64_model": {
+        "parameters": 14067712,
+        "mean_ce_nats": 11.169218,
+        "perplexity": 70913.667,
+        "cache_before": 47,
+        "cache_after": 48,
+        "cache_logit_max_abs": 3.892719480091955e-15,
+        "same_top1": true,
+        "close_at_original_tolerance": true,
+        "max_abs_by_hidden_state": [
+          0.0,
+          7.216449660063518e-16,
+          1.2212453270876722e-15,
+          2.220446049250313e-15,
+          2.6645352591003757e-15,
+          3.219646771412954e-15,
+          4.6629367034256575e-15
+        ],
+        "next_candidates": [
+          [
+            "URES",
+            0.000234
+          ],
+          [
+            " ↑",
+            0.000233
+          ],
+          [
+            " 192",
+            0.00022
+          ]
+        ]
+      }
+    },
+    "step143000": {
+      "revision": "f1545025bb394553a7f4e547db0874886f05ef9c",
+      "fp32": {
+        "parameters": 14067712,
+        "mean_ce_nats": 4.029822,
+        "perplexity": 56.251,
+        "cache_before": 47,
+        "cache_after": 48,
+        "cache_logit_max_abs": 0.004776477813720703,
+        "same_top1": true,
+        "close_at_original_tolerance": false,
+        "max_abs_by_hidden_state": [
+          0.0,
+          2.7567148208618164e-07,
+          2.514570951461792e-07,
+          5.364418029785156e-07,
+          8.58306884765625e-06,
+          1.9043684005737305e-05,
+          0.007577419281005859
+        ],
+        "next_candidates": [
+          [
+            " The",
+            0.298338
+          ],
+          [
+            "\n",
+            0.138517
+          ],
+          [
+            " A",
+            0.109265
+          ]
+        ]
+      },
+      "float64_model": {
+        "parameters": 14067712,
+        "mean_ce_nats": 4.029819,
+        "perplexity": 56.251,
+        "cache_before": 47,
+        "cache_after": 48,
+        "cache_logit_max_abs": 3.375077994860476e-14,
+        "same_top1": true,
+        "close_at_original_tolerance": true,
+        "max_abs_by_hidden_state": [
+          0.0,
+          1.5265566588595902e-16,
+          3.3306690738754696e-16,
+          4.440892098500626e-16,
+          4.579669976578771e-16,
+          4.926614671774132e-16,
+          4.973799150320701e-14
+        ],
+        "next_candidates": [
+          [
+            " The",
+            0.298262
+          ],
+          [
+            "\n",
+            0.138521
+          ],
+          [
+            " A",
+            0.109248
+          ]
+        ]
+      }
+    }
+  }
+}

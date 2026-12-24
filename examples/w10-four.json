@@ -1,0 +1,52 @@
+{
+  "week": 10,
+  "params": {
+    "bits": 4
+  },
+  "env": {
+    "torch": "2.11.0",
+    "python": "3.12.0",
+    "os": "Darwin",
+    "arch": "arm64",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "result": {
+    "bits": 4,
+    "seed": 42,
+    "base_steps": 140,
+    "reference": {
+      "all_ce": 0.94377,
+      "answer_ce": 0.01148,
+      "exact": 1.0,
+      "example": "^7947=7947;"
+    },
+    "mode": "fake quantization; FP32 compute; ideal packed size only",
+    "comparisons": {
+      "per_tensor": {
+        "linear_fp32_bytes": 149952,
+        "ideal_bytes_incl_scales": 18780,
+        "max_weight_abs": 0.024169430136680603,
+        "logits_rmse": 0.14555318653583527,
+        "validation": {
+          "all_ce": 0.94536,
+          "answer_ce": 0.01206,
+          "exact": 1.0,
+          "example": "^7947=7947;"
+        }
+      },
+      "per_row": {
+        "linear_fp32_bytes": 149952,
+        "ideal_bytes_incl_scales": 21484,
+        "max_weight_abs": 0.024169430136680603,
+        "logits_rmse": 0.13834480941295624,
+        "validation": {
+          "all_ce": 0.94723,
+          "answer_ce": 0.01218,
+          "exact": 1.0,
+          "example": "^7947=7947;"
+        }
+      }
+    }
+  }
+}

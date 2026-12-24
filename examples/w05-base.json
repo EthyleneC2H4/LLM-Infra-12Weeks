@@ -1,0 +1,48 @@
+{
+  "week": 5,
+  "params": {
+    "tile": 128
+  },
+  "env": {
+    "torch": "2.11.0",
+    "python": "3.12.0",
+    "os": "Darwin",
+    "arch": "arm64",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "result": {
+    "params": 45024,
+    "fp32_bytes": 180096,
+    "grad_bytes": 180096,
+    "adamw_tensor_bytes": 360292,
+    "parameter_grad_state_bytes": 720484,
+    "simulated_vector_add": {
+      "length": 1003,
+      "tile": 128,
+      "grid": 8,
+      "invalid_lanes": 21,
+      "matched": true
+    },
+    "matmul": [
+      {
+        "m": 1,
+        "k": 512,
+        "n": 512,
+        "flops": 524288,
+        "ideal_bytes": 1052672,
+        "ideal_flop_per_byte": 0.498,
+        "cpu_us_median": 4.67
+      },
+      {
+        "m": 128,
+        "k": 512,
+        "n": 512,
+        "flops": 67108864,
+        "ideal_bytes": 1572864,
+        "ideal_flop_per_byte": 42.667,
+        "cpu_us_median": 56.25
+      }
+    ]
+  }
+}

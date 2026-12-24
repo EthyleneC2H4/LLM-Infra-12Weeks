@@ -1,0 +1,56 @@
+{
+  "week": 3,
+  "params": {
+    "steps": 140,
+    "seed": 42,
+    "reset_opt": false
+  },
+  "env": {
+    "torch": "2.11.0",
+    "python": "3.12.0",
+    "os": "Darwin",
+    "arch": "arm64",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "result": {
+    "steps": 140,
+    "seed": 42,
+    "records_raw": 2336,
+    "unique": 2304,
+    "leaked_ids_before": 32,
+    "leaked_ids_after": 0,
+    "split": [
+      2048,
+      256
+    ],
+    "validation_0": {
+      "all_ce": 2.77215,
+      "answer_ce": 2.81915,
+      "exact": 0.0,
+      "example": "^7947=25085"
+    },
+    "train": {
+      "all_ce": 0.93553,
+      "answer_ce": 0.01143,
+      "exact": 1.0,
+      "example": "^3771=3771;"
+    },
+    "validation": {
+      "all_ce": 0.94377,
+      "answer_ce": 0.01148,
+      "exact": 1.0,
+      "example": "^7947=7947;"
+    },
+    "resume_step": 70,
+    "reset_opt": false,
+    "resume_max_abs": 0.0,
+    "resumed_validation": {
+      "all_ce": 0.94377,
+      "answer_ce": 0.01148,
+      "exact": 1.0,
+      "example": "^7947=7947;"
+    },
+    "checkpoint": "results/w03-base.pt"
+  }
+}

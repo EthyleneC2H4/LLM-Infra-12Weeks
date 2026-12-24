@@ -1,0 +1,2 @@
+# 本机验证的 Python 3.12 / macOS arm64 版本。核心实验只依赖 PyTorch。
+torch==2.11.0

@@ -1,0 +1,59 @@
+{
+  "week": 2,
+  "params": {
+    "steps": 60,
+    "lr": 0.004
+  },
+  "env": {
+    "torch": "2.11.0",
+    "python": "3.12.0",
+    "os": "Darwin",
+    "arch": "arm64",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "result": {
+    "steps": 60,
+    "lr": 0.004,
+    "before": {
+      "all_ce": 2.77991,
+      "answer_ce": 2.85986,
+      "exact": 0.0,
+      "example": "^3771=25085"
+    },
+    "loss_before_update": {
+      "1": {
+        "ce": 2.77991,
+        "grad_norm": 1.37648
+      },
+      "5": {
+        "ce": 1.66232,
+        "grad_norm": 0.87342
+      },
+      "10": {
+        "ce": 0.96553,
+        "grad_norm": 0.57536
+      },
+      "20": {
+        "ce": 0.38324,
+        "grad_norm": 0.25417
+      },
+      "60": {
+        "ce": 0.21241,
+        "grad_norm": 0.03002
+      }
+    },
+    "train": {
+      "all_ce": 0.21224,
+      "answer_ce": 0.00433,
+      "exact": 1.0,
+      "example": "^3771=3771;"
+    },
+    "held_out": {
+      "all_ce": 4.94423,
+      "answer_ce": 4.82144,
+      "exact": 0.0,
+      "example": "^7947=7261;"
+    }
+  }
+}

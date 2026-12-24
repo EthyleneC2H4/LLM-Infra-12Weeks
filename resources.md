@@ -1,0 +1,83 @@
+# 课程、项目与教材怎么选
+
+[总指南](README.md) · [逐段视频](videos.md) · [运行实验](labs/README.md) · [结业复盘](review.md)
+
+只想知道今天做什么，直接打开[当周指南](README.md)。这页用来解决“没听懂找谁讲”“想读真实代码从哪进”“还有时间可以学什么”。**优先级是针对这套 12 周计划的建议。** 每周主课已经配好，下面的同主题资源可以替换或选读，无需累加。
+
+## 先认准这几位老师
+
+| 课程与年份 | 在这里学什么 | 推荐打开方式 |
+|---|---|---|
+| [Karpathy · Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) | W01–03、06、07。跟着建模型、调训练循环、改精度、上 DDP，代码与视频能互相定位。 | [写 GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=472s) 和 [复现 GPT-2](https://www.youtube.com/watch?v=l8pRSuU81PU&t=2750s) 按区间看。旧模型适合练实现，后续架构另看 CS336。 |
+| [Stanford CS336 · 2026 春](https://cs336.stanford.edu/) | 系统主线。资源估算、数据与后训练、并行、推理都能放回同一张图。 | [录像列表](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) · [可执行讲义和 PDF](https://github.com/stanford-cs336/lectures)。按本计划挑讲，完整作业工作量另计。 |
+| [李宏毅 · 台大 2025 秋](https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php) 和 [2026 春](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php) | 中文建立直觉。W01 用第 3 讲，W06、09 分别处理 Flash Attention、KV Cache。 | [解剖模型](https://www.youtube.com/watch?v=8iFvM7WUUs8) · [Flash](https://www.youtube.com/watch?v=vXb2QYOUzl4) · [KV](https://www.youtube.com/watch?v=fDQaadKysSA)。后训练没听懂时，换[学习历程](https://www.youtube.com/watch?v=YJoegm7kiUM)。 |
+| [CMU 15-442 · 2026 春](https://mlsyscourse.org/schedule) | W01、02、05、06、09。框架分层、自动微分、CUDA 分块、attention。 | [CMU 官方发布页](https://www.cs.cmu.edu/learn/) · [ML Systems 录像](https://www.youtube.com/playlist?list=PLSH_5v_OOfP8)。本计划只用确认已发布的讲次。 |
+| [MIT 6.5940 · 2026 秋](https://hanlab.mit.edu/courses/2026-fall-65940) | W07、10、11。补分布式训练、量化、部署和长上下文。 | [MIT HAN Lab 录像](https://www.youtube.com/playlist?list=PLH7PIPKvCm38)。列表按新到旧展示，按主题找讲。分布式 II 在网页排 L22，视频标题沿用 L19 Part II，以主题和视频 ID 为准。 |
+| [vLLM V1 Office Hours](https://www.youtube.com/watch?v=jmzIvQZCLZM) 和 [CNCF 2026 推理专题](https://www.youtube.com/playlist?list=PLY3atWMmCSOg) | W11–12。调度、KV 管理、部署、监控、扩缩容。 | 先画引擎内部，再画集群外部。录像里的旧参数、产品性能与推荐配置只适用于其展示环境，[当前架构请查官方文档](https://docs.vllm.ai/en/stable/design/arch_overview/)。 |
+| [CMU 17-645 · 2026 秋](https://www.youtube.com/playlist?list=PLDOc_XHH9ABE) | W12。[L7 模型部署](https://www.youtube.com/watch?v=8uRqwXK568o) 补模型版本、服务化与运维。 | 对照自己做过的 API，找出模型卷、服务进程、健康检查和发布回滚分别归谁负责。 |
+
+### 听不懂时换一条路径
+
+- **张量、梯度卡住**　从[李沐中文课表](https://courses.d2l.ai/zh-v2/) 找 3 月 21 日的[自动求导](https://www.bilibili.com/video/BV1KA411N7Px)和 3 月 28 日的[损失函数](https://www.bilibili.com/video/BV1K64y1Q7wu?p=2)，再回到 W02。课程配[中文教材](https://zh-v2.d2l.ai/)。
+- **看不懂注意力维度**　换成 8 月 14 日的[自注意力与位置编码](https://www.bilibili.com/video/BV19o4y1m7mo/)和 [Transformer](https://www.bilibili.com/video/BV1Kq4y1H7FL/)。复听时只跟一条序列，忽略 batch 轴。
+- **GPU 或通信太抽象**　选[李沐 CPU/GPU](https://www.bilibili.com/video/BV1TU4y1j7Wd/)或[分布式训练](https://www.bilibili.com/video/BV1jU4y1G7iu)。更深入的英文讲解用 [Stanford CS149 L7](https://www.youtube.com/watch?v=qQTDF0CBoxE) 和 [GPU MODE 第 3 讲的 notebook](https://github.com/gpu-mode/lectures/tree/main/lecture_003)。
+- **后训练术语太密**　先用[李宏毅第 7 讲](https://www.youtube.com/watch?v=YJoegm7kiUM)串一次时间顺序，再用 [MIT 后训练](https://www.youtube.com/watch?v=hd2vvVN4EO8)补方法。中文替换课长近两小时，可以分两次看，等时替换原来的精听。
+- **YouTube 无法播放**　先用上面哔哩哔哩链接或[李沐课表](https://courses.d2l.ai/zh-v2/)补共通知识，配对应周的本机实验。系统专题可用[中文《模型之下》](https://github.com/datawhalechina/hugging-infra)和[微软《人工智能系统》](https://github.com/microsoft/AI-System/blob/main/Textbook/README.md)查缺。主题重合，授课内容与讲次各自独立。
+
+## GitHub 源码导读
+
+**只跟一条调用路径。** 先写要找的变量，在仓库内搜索下表的函数。15 分钟到就停，在笔记写下输入、输出和仍不懂的一点。入门先选前四项。大仓库用浏览器即可，硬件不匹配时无需完整安装。
+
+| 仓库 | 适用周与第一站 | 读到哪就停 |
+|---|---|---|
+| [karpathy/ng-video-lecture](https://github.com/karpathy/ng-video-lecture) | W01–02　[gpt.py](https://github.com/karpathy/ng-video-lecture/blob/master/gpt.py) | 对照 `get_batch`、`Head.forward`、`generate`。指出训练目标移位与生成取最后一行的位置。 |
+| [karpathy/build-nanogpt](https://github.com/karpathy/build-nanogpt) | W02–03、07　[train_gpt2.py](https://github.com/karpathy/build-nanogpt/blob/master/train_gpt2.py) | 按视频进度读训练循环，圈出学习率、梯度累积与 DDP 同步。 |
+| [karpathy/nanochat](https://github.com/karpathy/nanochat) | W03–04、09　[预训练](https://github.com/karpathy/nanochat/blob/master/scripts/base_train.py) → [SFT](https://github.com/karpathy/nanochat/blob/master/scripts/chat_sft.py) → [推理](https://github.com/karpathy/nanochat/blob/master/nanochat/engine.py) | 回答不同阶段用什么数据、哪一层管理缓存。作者在 [nanoGPT](https://github.com/karpathy/nanoGPT) 首页引导读者转向 nanochat，旧仓库适合配旧视频。 |
+| [Datawhale · hugging-infra](https://github.com/datawhalechina/hugging-infra) | W01–11　[中文导读](https://hugging-infra.datawhale.cc/) | 先做 Part 02 一道 PyTorch 练习，卡在访存时回 Part 01，拿到合适 GPU 再做 Part 03/04。 |
+| [Hugging Face PEFT](https://github.com/huggingface/peft) 和 [TRL](https://github.com/huggingface/trl) | W04　[LoRA](https://github.com/huggingface/peft/blob/main/src/peft/tuners/lora/layer.py) · [SFT](https://github.com/huggingface/trl/blob/main/trl/trainer/sft_trainer.py) · [DPO](https://github.com/huggingface/trl/blob/main/trl/trainer/dpo_trainer.py) · [GRPO](https://github.com/huggingface/trl/blob/main/trl/trainer/grpo_trainer.py) | 先找哪些权重训练，再看监督样本、偏好对、同题多次采样怎样进入 loss。挑一个 trainer 即可。 |
+| [verl-project/verl](https://github.com/verl-project/verl) | W04 拓展　[GRPO 示例目录](https://github.com/verl-project/verl/tree/main/examples/grpo_trainer) · [训练入口](https://github.com/verl-project/verl/blob/main/verl/trainer/main_ppo.py) | 从 `run_ppo` 和 `TaskRunnerV1` 区分 rollout、奖励和更新。适合读配置，完整分布式训练单独安排。 |
+| [NVIDIA/cuda-samples](https://github.com/NVIDIA/cuda-samples) 与 [Triton](https://github.com/triton-lang/triton) | W05–06　[CUDA Add](https://github.com/NVIDIA/cuda-samples/blob/master/cpp/0_Introduction/vectorAdd/vectorAdd.cu) → [Triton Add](https://github.com/triton-lang/triton/blob/main/python/tutorials/01-vector-add.py) → [Fused Softmax](https://github.com/triton-lang/triton/blob/main/python/tutorials/02-fused-softmax.py) | 对照一行索引、一个 mask、一次全局内存读写，先验证边界，再计时。 |
+| [PyTorch examples](https://github.com/pytorch/examples/blob/main/distributed/ddp/README.md) 和 [TorchTitan](https://github.com/pytorch/torchtitan) | W03、07　[DDP 小例](https://github.com/pytorch/examples/blob/main/distributed/ddp/example.py) → [Trainer](https://github.com/pytorch/torchtitan/blob/main/torchtitan/trainer.py) | 追 `train`、`train_step`、`load_checkpoint` 和 `save_checkpoint`。只需回答下一步恢复需要哪些状态。 |
+| [NVIDIA/Megatron-LM](https://github.com/NVIDIA/Megatron-LM) | W08　[并行指南](https://github.com/NVIDIA/Megatron-LM/blob/main/docs/user-guide/parallelism-guide.md) → [专家分发](https://github.com/NVIDIA/Megatron-LM/blob/main/megatron/core/transformer/moe/token_dispatcher.py) | 找到 TP、PP、EP 分片对象，以及 `token_dispatch` 与合并之间的一次通信。 |
+| [MLX-LM](https://github.com/ml-explore/mlx-lm) 与 [llama.cpp](https://github.com/ggml-org/llama.cpp) | W09–10 拓展　[MLX 生成](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/generate.py) · [llama-bench](https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md) | Apple Silicon 本地推理选一条即可。对照输入处理和 token 生成的计量方式，同一张表保留模型、量化格式和后端。 |
+| [GeeeekExplorer/nano-vllm](https://github.com/GeeeekExplorer/nano-vllm) | W11　[LLMEngine.step](https://github.com/GeeeekExplorer/nano-vllm/blob/main/nanovllm/engine/llm_engine.py) → [Scheduler](https://github.com/GeeeekExplorer/nano-vllm/blob/main/nanovllm/engine/scheduler.py) → [BlockManager](https://github.com/GeeeekExplorer/nano-vllm/blob/main/nanovllm/engine/block_manager.py) | 第一次读引擎先读这个简化实现。画一个请求入队、获得块和释放块的三步图。 |
+| [vllm-project/vllm](https://github.com/vllm-project/vllm) | W11–12　[Engine Core](https://github.com/vllm-project/vllm/blob/main/vllm/v1/engine/core.py) → [schedule](https://github.com/vllm-project/vllm/blob/main/vllm/v1/core/sched/scheduler.py) → [KVCacheManager](https://github.com/vllm-project/vllm/blob/main/vllm/v1/core/kv_cache_manager.py) | 记录 token 预算、命中块、空间不足时的动作。用当前实现校正简化模型。 |
+| [SGLang](https://github.com/sgl-project/sglang) | W11 拓展　[缓存模块分层](https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/mem_cache/README.md) → [RadixCache](https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/mem_cache/radix_cache.py) | 追一次前缀匹配和缓存淘汰。把树状索引与底层 KV 存储分开画。 |
+| [vLLM Production Stack](https://github.com/vllm-project/production-stack/blob/main/tutorials/README.md) 与 [llm-d](https://github.com/llm-d/llm-d) | W12　先看最小 Helm 配置和持久卷，再看[运维说明](https://llm-d.ai/docs/operations) | 在架构图圈出设备分配、模型加载、路由、就绪检查与扩容。没有集群时只做静态设计。 |
+
+## 教材当作查字典
+
+| 遇到的问题 | 只查对应小节 |
+|---|---|
+| tokenizer、数据集、模型接口是什么关系 | [Hugging Face LLM Course 中文版](https://huggingface.co/learn/llm-course/zh-CN/chapter1/1) 从第 1 章开始，按需看第 2、6 章。 |
+| 想按一本书把完整训练再写一次 | Sebastian Raschka 的 [Build a Large Language Model (From Scratch) 配套仓库](https://github.com/rasbt/LLMs-from-scratch)。第 3 章 attention，第 5 章预训练，第 7 章指令微调。仓库提供配套代码。 |
+| 想知道一台机器被算力、带宽还是通信拖慢 | [How To Scale Your Model](https://jax-ml.github.io/scaling-book/) 的 [1 Roofline](https://jax-ml.github.io/scaling-book/roofline)、[5 Training](https://jax-ml.github.io/scaling-book/training)、[7 Inference](https://jax-ml.github.io/scaling-book/inference)、[12 GPUs](https://jax-ml.github.io/scaling-book/gpus)。算例中的 TPU/JAX 条件需单独标注。 |
+| 希望看到并行维度或显存的动态图解 | [Hugging Face Ultra-Scale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook)，先查 DP、TP、PP，遇到分片问题再查 ZeRO。 |
+| 想用中文理清系统分层 | 微软[《人工智能系统》](https://github.com/microsoft/AI-System/blob/main/Textbook/README.md)第 5–8 章，分别查编译、分布式、集群调度和推理。对照当下工具时用官方文档补版本差异。 |
+| 不清楚一台服务器如何扩成机群 | [Machine Learning Systems 第二卷读书卡](https://mlsysbook.ai/vol2/backmatter/studysheets.html)，查计算基础设施、存储、集群编排与规模化服务。 |
+| 想回到一门正式课程做大作业 | [CS336 A1 基础](https://github.com/stanford-cs336/assignment1-basics) · [A2 系统](https://github.com/stanford-cs336/assignment2-systems) · [A4 数据](https://github.com/stanford-cs336/assignment4-data) · [A5 对齐](https://github.com/stanford-cs336/assignment5-alignment)。每次挑一题，先读[课程自学与协作说明](https://cs336.stanford.edu/)。本包的独立题是自拟练习。 |
+
+## 用六篇论文练习追问
+
+每次只花 15–25 分钟。先看报告或摘要，接着只查一张系统图和一张评测表。用“替代了什么基准、代价转移到哪里、我手上的实验能验证哪一点”三句收尾。下表链接指向公开会议页。
+
+| 搭配 | 会议与主题 | 带着一个问题看 |
+|---|---|---|
+| W04 | [OSDI · Weave](https://www.usenix.org/conference/osdi26/presentation/wu-tianyuan) | 采样与更新的空闲时间能被谁利用？ |
+| W06 | [MLSys · FlashAttention-4](https://proceedings.mlsys.org/paper_files/paper/2026/hash/ae8b0b5838ba510daff1198474e7b984-Abstract-Conference.html) | 哪种计算能力增长得更快，为什么需要改流水？ |
+| W07 | [MLSys · veScale-FSDP](https://proceedings.mlsys.org/paper_files/paper/2026/hash/d5cd70b708f726737e2ebace18c3f71b-Abstract-Conference.html) | 分片粒度和通信重叠各自影响什么？ |
+| W09 | [MLSys · ContextPilot](https://proceedings.mlsys.org/paper_files/paper/2026/hash/b0131b6ee02a00b03fc3320176fec8f5-Abstract-Conference.html) | 页面里哪些输入可复用，前缀不完全相同怎么办？ |
+| W11 | [NSDI · FastServe](https://www.usenix.org/conference/nsdi26/presentation/wu-bingyang) · [会议视频](https://www.youtube.com/watch?v=DLDwwYnojKw) | 从整请求等待改为逐轮抢占，需要付出什么代价？ |
+| W12 | [NSDI · JITServe](https://www.usenix.org/conference/nsdi26/presentation/zhang-wei) · [会议视频](https://www.youtube.com/watch?v=2wSboHoW2H4) | 输入信息不精确时，怎样定义和判断请求达标？ |
+
+## 资料筛选和限制
+
+核验日期是 2026-12-24。优先找授课方课程表、发布者播放列表、作者代码仓库、框架官方说明和会议页。按课堂能否直接观看、能否定位到具体函数或章节、是否能在当前设备练习、是否补足训练与推理之间的知识来选，没有用 GitHub 星数排名。
+
+- 主视频按 Stanford Online、CMU CS Learn、MIT HAN Lab、李宏毅、Karpathy、CNCF 和 Neural Magic 的公开播放列表或发布页逐一匹配标题、视频 ID 与时长。长视频的分段以作者章节或本计划选段为准，时间码跳到起点，结尾请自行暂停。没有逐段完整试听。字幕、地区和登录要求可能变化。
+- 中文 B 站备用视频通过[李沐官网课表](https://courses.d2l.ai/zh-v2/)的链接核对。自动访问 B 站返回 412，未独立确认播放状态。必看片段均不依赖 B 站。
+- 源码以核验时的公开分支为准。教程解释概念，具体参数和行为请对照当前安装版本的帮助。GitHub 链接指向活动分支，若某文件移动，可回到该仓库搜索上表的类或方法名。这个计划没有对不同项目做速度排名。
+- 论文仅用于拓展，6 篇均核对过会议页题名与本地笔记。Semantic Scholar 请求受限，改用 USENIX 和 MLSys 会议页复核。阅读问题由 AI 辅助设计，不代表论文的实测结论。
+- 选课、周安排和练习由 AI 辅助整理，本包不含论文、模型权重和课程视频。自拟小模型结果见[运行样例](examples/README.md)。
+
+[开始学习](weeks/01.md) · [返回总指南](README.md)

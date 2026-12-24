@@ -1,0 +1,19 @@
+{
+  "text": "大模型推理为什么慢？",
+  "raw_token_ids": [
+    26288,
+    104949,
+    113272,
+    100678,
+    99843,
+    11319
+  ],
+  "tokens": 6,
+  "roundtrip": "大模型推理为什么慢？",
+  "layers": 24,
+  "q_heads": 14,
+  "kv_heads": 2,
+  "head_dim": 64,
+  "kv_bytes_per_token_16bit": 12288,
+  "kv_4096_MiB_16bit": 48.0
+}

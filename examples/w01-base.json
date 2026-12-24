@@ -1,0 +1,44 @@
+{
+  "week": 1,
+  "params": {
+    "number": 4082
+  },
+  "env": {
+    "torch": "2.11.0",
+    "python": "3.12.0",
+    "os": "Darwin",
+    "arch": "arm64",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "result": {
+    "record": "^4082=4082;",
+    "vocab": "0123456789^=;",
+    "x": "^4082=4082",
+    "y": "4082=4082;",
+    "pairs": [
+      "0 ^→4",
+      "1 4→0",
+      "2 0→8",
+      "3 8→2",
+      "4 2→=",
+      "5 =→4",
+      "6 4→0",
+      "7 0→8",
+      "8 8→2",
+      "9 2→;"
+    ],
+    "input_shape": [
+      2,
+      10
+    ],
+    "logits_shape": [
+      2,
+      10,
+      13
+    ],
+    "first_answer_index": 5,
+    "future_change_max_abs": 0.0,
+    "initial_ce": 3.23911
+  }
+}
