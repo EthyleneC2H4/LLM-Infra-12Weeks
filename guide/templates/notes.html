@@ -1,13 +1,14 @@
+{% from "icons.html" import icon %}
 <section class="notes">
   <h2><label for="notew{{ no }}">第 {{ no }} 周笔记</label></h2>
   <textarea id="notew{{ no }}" data-note="w{{ no }}" rows="5" placeholder="我的预测、改了什么、观察结果、哪些结论还需要证据。也可以记下下次从哪一分开始。"></textarea>
   <div class="under">
     <span class="storage">进度与笔记保存在当前浏览器，建议定期导出。</span>
-    <button type="button" class="export">导出周记</button>
+    <button type="button" class="export">导出全部周记</button>
   </div>
 </section>
 <div class="footbar">
   <a href="#s{{ no }}">本周题解与代码</a>
-  {% if no == '12' %}<a class="primary" href="#review">进行结业验收 →</a>
-  {% else %}<a class="primary" href="#w{{ next_no }}">下一周　{{ next_short }} →</a>{% endif %}
+  {% if no == '12' %}<a class="primary" href="#review">进行结业验收 {{ icon('arrow') }}</a>
+  {% else %}<a class="primary" href="#w{{ next_no }}">下一周　{{ next_short }} {{ icon('arrow') }}</a>{% endif %}
 </div>

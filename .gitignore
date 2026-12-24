@@ -22,3 +22,7 @@ notes/
 .mypy_cache/
 .idea/
 .vscode/
+
+# 交互式指南在浏览器中导出的个人数据
+LLM-Infra-学习备份*.json
+LLM-Infra-周记*.md

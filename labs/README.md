@@ -155,7 +155,7 @@ done
 - **找不到 labs/run.py**　从仓库上一级运行 `python3 LLM-Infra-12Weeks/labs/run.py 01`，或先切到学习包目录。
 - **第 7 周 Gloo 不可用**　在已激活的 Python 环境检查 `torch.distributed.is_available()` 和 `torch.distributed.is_gloo_available()`。换用带 Gloo 的官方 PyTorch 构建。等待排查时先算 2+6 的手算题，保留真跑为待验收。
 - **第 9 或 10 周结果不一样**　先看报告里的 `seed` 和 `base_steps`。运行 `python3 labs/run.py 03` 恢复默认基座，再重跑。输出数值的低位可能随版本与运行环境改变。
-- **第 12 周输出异常**　先按 `request`、`input_tokens`、`concurrency`、`run` 四个字段配对。检查 `token_count` 后才比较时间。长输入的文本质量不在这个实验的考核范围内。
+- **第 12 周输出异常** 先按 `request`、`input_tokens`、`concurrency`、`run` 四个字段配对。检查 `token_count` 后才比较时间。长输入的文本质量不在这个实验的考核范围内。
 - **自测显示尚未动笔**　独立题的空函数是给你写的。先看对应周的题目要求和函数注释，再运行 `python3 labs/check.py 周数`。
 
 [返回总指南](../README.md) · [看一次真实样例](../examples/README.md) · [复盘与验收](../review.md)

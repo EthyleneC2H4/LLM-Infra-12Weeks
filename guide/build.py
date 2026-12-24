@@ -1,6 +1,7 @@
 """Read the lessons and their tested solutions. Build one offline HTML reader."""
 
 import argparse
+import base64
 import json
 import keyword
 import posixpath
@@ -10,7 +11,7 @@ from html import escape
 from io import StringIO
 from pathlib import Path
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markdown_it import MarkdownIt
 
@@ -28,8 +29,8 @@ STAGES = ["训练与后训练", "计算与分布式", "推理与服务"]
 DOCUMENTS = {
     "home": ("README.md", "学习概览"),
     "solutions": ("solutions/README.md", "练习与题解"),
-    "videos": ("videos.md", "视频顺序表"),
-    "resources": ("resources.md", "资料索引"),
+    "videos": ("videos.md", "视频课表"),
+    "resources": ("resources.md", "课程与资源"),
     "labs": ("labs/README.md", "实验手册"),
     "review": ("review.md", "复盘与验收"),
     "evidence": ("examples/README.md", "实测样例"),
@@ -50,10 +51,34 @@ def html(text):
     return BeautifulSoup(text, "html.parser")
 
 
+def icon(name):
+    return html(f'<svg class="ic" aria-hidden="true"><use href="#i-{name}"></use></svg>')
+
+
+def keep_readable_numbers(document):
+    """Keep short numbers such as 45,024 together at high browser zoom."""
+    numeric = re.compile(r"(?<![\w.])([0-9]{1,3}(?:,[0-9]{3}){1,3}|[0-9]{4})(?![0-9])")
+    for text in document.find_all(string=numeric):
+        if text.parent.name not in {"li", "p", "td", "strong"}:
+            continue
+        parts = numeric.split(text)
+        for i, value in enumerate(parts):
+            if i % 2:
+                number = document.new_tag("span", attrs={"class": "numeral"})
+                number.string = value
+                text.insert_before(number)
+            elif value:
+                text.insert_before(NavigableString(value))
+        text.extract()
+
+
 def read_page(path, files):
     """Check per-document relative links before moving a page into index.html."""
     document = html(MARKDOWN.render((ROOT / path).read_text(encoding="utf-8")))
+    keep_readable_numbers(document)
     for a in document.select("a[href]"):
+        if a.parent.name == "p" and len(a.get_text()) <= 11:
+            a["class"] = "short-link"
         href = a["href"]
         if href.startswith("https://"):
             a["target"] = "_blank"
@@ -82,8 +107,54 @@ def read_page(path, files):
     for pre in document.find_all("pre"):
         if pre.select_one("code.language-bash"):
             wrap = pre.wrap(document.new_tag("div", attrs={"class": "cmd"}))
-            wrap.insert(0, html('<button class="copy" type="button">复制命令</button>'))
+            button = html(
+                '<button class="copy" type="button" aria-label="复制命令"><span>复制</span></button>'
+            ).button
+            button.insert(0, icon("copy"))
+            wrap.insert(0, button)
+        else:
+            pre["class"] = (
+                "formula"
+                if "字节 =" in pre.get_text() or "scale =" in pre.get_text()
+                else "diagram"
+            )
+            pre["tabindex"] = "0"
+            pre["aria-label"] = "示例，可横向滚动"
     return document
+
+
+def parse_clips(video_page):
+    """Use video identity and start time as the stable key, not the row number."""
+    items = []
+    table = video_page.table
+    table.thead.tr.append(html('<th scope="col">进度</th>'))
+    for tr in table.select("tbody tr"):
+        unit, lesson = tr.td.get_text().split()
+        cells = tr.select("td")
+        link = cells[1].a
+        href = link["href"]
+        duration = 0
+        for field in cells[3].get_text(strip=True).split(":"):
+            duration = duration * 60 + int(field)
+        key = href.split("?v=")[1].replace("&t=", "_")
+        clip = {
+            "id": key,
+            "week": unit.lower(),
+            "lesson": lesson,
+            "name": link.get_text(strip=True),
+            "span": cells[2].get_text(strip=True),
+            "href": href,
+            "seconds": duration,
+        }
+        tr["data-video-row"] = key
+        tr["data-week"] = unit.lower()
+        tr.append(
+            html(
+                f'<td><button type="button" data-seen="{key}" aria-pressed="false" aria-label="标记已看完 {escape(clip["name"])}"><svg aria-hidden="true" class="ic"><use href="#i-check"></use></svg><span>看完</span></button></td>'
+            )
+        )
+        items.append(clip)
+    return items
 
 
 def format_tables(document, slug):
@@ -109,6 +180,8 @@ def format_tables(document, slug):
                         )
                     )
                 cells[-1].append(html(f'<a href="#w{n:02}-notes">周记</a>'))
+                for cell in cells[1:5]:
+                    cell.input.wrap(html('<label class="cell-check"></label>').label)
         elif slug == "home" and index == 0:
             table["class"] = "rhythm"
         elif "TTFT P95" in headings:
@@ -136,6 +209,7 @@ def week_info(number, row, page):
         "short": cells[1].get_text(strip=True),
         "focus": page.h2.get_text(strip=True),
         "duration": cells[2].get_text(strip=True),
+        "outcome": cells[3].get_text(strip=True),
         "video": first_videos,
     }
 
@@ -219,7 +293,9 @@ def split_solution(page, no):
         "answer",
         no=no,
         title=title,
-        quiz=quiz,
+        quiz=quiz.replace('<h3 class="quiz-question"', '<h2 class="quiz-question"').replace(
+            "</h3>", "</h2>"
+        ),
         highlighted=colored,
         lesson=str(page),
         next_no=f"{int(no) + 1:02}",
@@ -227,42 +303,57 @@ def split_solution(page, no):
     return quiz, content
 
 
-def playlist(heading):
+def playlist(heading, clips):
     items = heading.find_next_sibling("ul")
     items["class"] = "playlist"
-    for row in items.select("li"):
+    for row, clip in zip(items.find_all("li"), clips, strict=True):
         link = row.a.extract()
         span = row.strong.extract().get_text()
+        if (link["href"], span) != (clip["href"], clip["span"]):
+            raise ValueError(f"核对周计划与视频表的时间区间 {clip['name']}")
         cue = row.get_text(strip=True)
-        title = link.get_text()
-        link.clear()
-        link.append(html('<span class="playicon" aria-hidden="true">▶</span>'))
-        link.append(html('<span class="vname"></span>').span)
-        link.select_one(".vname").string = title
-        link.append(html('<span class="timing"></span>').span)
-        link.select_one(".timing").string = span
-        row.clear()
-        row.append(link)
-        row.append(html('<div class="cue"></div>').div)
-        row.div.string = cue
+        row.replace_with(html(template("clip", clip=clip, cue=cue)))
 
 
-def weekly_page(page, week, next_short, quiz):
+def first_lesson(page):
+    """Group the existing 45-minute walkthrough with A, so its sequence is explicit."""
+    start = next(h for h in page.select("h3") if h.get_text().startswith("今天的前"))
+    command = start.find_next_sibling("div", class_="cmd")
+    intro = template("intro", command=str(command))
+    part = start
+    while part.name != "details":
+        next_part = part.find_next_sibling()
+        part.decompose()
+        part = next_part
+    # Keep the original tensor example directly in the lesson.
+    lead = page.h2
+    definition = lead.find_next_sibling("p")
+    prompt = definition.find_next_sibling("p")
+    matrix = prompt.find_next_sibling("pre")
+    explanation = html(
+        '<details class="first-diagram"><summary>先试试看，补全下一词标签</summary></details>'
+    ).details
+    explanation.append(definition.extract())
+    explanation.append(prompt.extract())
+    explanation.append(matrix.extract())
+    lead.insert_after(explanation)
+    return intro
+
+
+def weekly_page(page, week, next_short, quiz, clips):
     no = week["no"]
     heading = page.h1
-    heading.find_next_sibling("p").decompose()  # Markdown navigation
-    heading.find_next_sibling("p").decompose()  # Time budget, repeated above the title
+    heading.find_next_sibling("p").decompose()
+    heading.find_next_sibling("p").decompose()
     heading.string = week["title"]
-    heading.insert_before(
+    heading.insert_after(html(template("lesson-nav", no=no)))
+    heading.insert_after(
         html(
-            f'<div class="kicker">第 {no} 周　/　{week["stage"]}　·　原速视频 {week["duration"]}</div>'
+            f'<div class="week-byline"><span>第 {int(no)} 周</span><span>核心 6 小时</span><span>视频 {week["duration"]}</span><span class="week-count" data-week-count="{no}">0/4 课</span></div>'
         )
     )
-    buttons = "".join(
-        f'<button type="button" data-jump="w{no}{k}"><span>{k}</span>{label}</button>'
-        for k, label in zip("ABCD", ["看片", "精听", "实验", "独立题"], strict=True)
-    )
-    heading.insert_after(html(f'<div class="steps">{buttons}<a href="#s{no}">题解 →</a></div>'))
+    intro = first_lesson(page) if no == "01" else None
+    page.h2["class"] = "focus-question"
     practice = next(p for p in page.select("p") if p.get_text().startswith("先做后看"))
     practice.replace_with(html(template("practice", no=no, quiz=quiz)))
     checklist = next(h for h in page.select("h2") if h.get_text() == "本周进度")
@@ -275,23 +366,41 @@ def weekly_page(page, week, next_short, quiz):
     lessons = []
     for h in page.select("h2,h3"):
         label = h.get_text()
-        if label.startswith("今天的前"):
-            h["id"] = "begin"
         if label == "带着问题看视频":
             h.decompose()
-        if re.match(r"[ABCD] 课 ·", label):
-            h.name = "h2"
-            h["id"] = f"w{no}{label[0]}"
-            h["class"] = "lesson"
-            if label[0] in "AB":
-                playlist(h)
-            lessons.append(h)
+        if not re.match(r"[ABCD] 课 ·", label):
+            continue
+        letter = label[0]
+        if letter in "AB":
+            playlist(h, [v for v in clips if v["week"] == "w" + no and v["lesson"] == letter])
+        h.name = "h2"
+        h["id"] = "w" + no + letter
+        h["tabindex"] = "-1"
+        h["class"] = "lesson"
+        name = {"A": "视频学习", "B": "精听与复述", "C": "对照实验", "D": "独立练习"}[letter]
+        time = {"A": "90", "B": "90", "C": "100", "D": "80"}[letter]
+        h.clear()
+        h.append(
+            html(
+                f'<span class="lesson-letter">{letter}</span><span>{name}</span><small>{time} 分钟</small>'
+            )
+        )
+        lessons.append(h)
+    if intro:
+        lessons[0].insert_after(html(intro))
+        first_list = page.select_one(".playlist")
+        first_list.insert_before(html("<h3>本课视频与时间区间</h3>"))
+        first_list.find_next_sibling("p").replace_with(
+            html(
+                "<p><strong>合上视频</strong>　画出请求经过分词器、模型、采样和回传的四个位置。</p>"
+            )
+        )
     if no in {"09", "11"}:
-        widget = "kv" if no == "09" else "batch"
-        lessons[2].insert_after(html(template(widget)))
+        lessons[2].find_next_sibling("details", class_="recall").insert_after(
+            html(template("kv" if no == "09" else "batch"))
+        )
     for lesson, task in zip(lessons, task_texts, strict=True):
-        boundary = lesson.find_next_sibling("h2")
-        boundary.insert_before(
+        lesson.find_next_sibling("h2").insert_before(
             html(
                 f'<label class="check"><input type="checkbox" data-check="{lesson["id"]}"><span>{task}</span></label>'
             )
@@ -306,6 +415,7 @@ def build():
     docs = {slug: path for slug, (path, _) in DOCUMENTS.items()}
     titles = {slug: title for slug, (_, title) in DOCUMENTS.items()}
     source = {slug: read_page(file, files) for slug, file in docs.items()}
+    clips = parse_clips(source["videos"])
     for slug, page in source.items():
         format_tables(page, slug)
     home = source["home"]
@@ -319,9 +429,12 @@ def build():
     # The generated pathway replaces the Markdown table. Keep the learning and evidence sections.
     roadmap.find_parent("div").decompose()
     next(h for h in home.select("h2") if h.get_text() == "12 周路线").decompose()
-    start = next(h for h in home.select("h2") if h.get_text().startswith("先交自己的答案"))
+    start = next(h for h in home.select("h2") if h.get_text().startswith("先写自己的答案"))
     more = str(start) + "".join(str(sibling) for sibling in start.next_siblings)
     pages = {"home": template("home", weeks=weeks, more=more)}
+    pages["notebook"] = template("notebook", weeks=weeks)
+    docs["notebook"] = "review.md"
+    titles["notebook"] = "学习笔记"
     for i, week in enumerate(weeks):
         no = week["no"]
         w, s = "w" + no, "s" + no
@@ -329,12 +442,20 @@ def build():
         titles[s] = f"W{no}　{week['short']} · 题解"
         quiz, pages[s] = split_solution(source[s], no)
         following = weeks[i + 1]["short"] if i + 1 < len(weeks) else ""
-        pages[w] = weekly_page(source[w], week, following, quiz)
+        pages[w] = weekly_page(source[w], week, following, quiz, clips)
     for slug, part in source.items():
         if slug not in pages:
             part.h1.find_next_sibling("p").decompose()
+            if slug == "videos":
+                part.select_one(".tbl").insert_before(html(template("clip-tools", weeks=weeks)))
+            if slug == "review":
+                part.h1.find_next_sibling(
+                    "p"
+                ).string = "看完视频标记 A、B，运行对照标记 C，独立写完作业并能解释结果再标记 D。点击周记可回到该周。"
+            if slug == "resources":
+                part.select_one('a[href="#home"]')["data-current"] = ""
             pages[slug] = str(part)
-    data = {"titles": titles, "docs": docs, "weeks": weeks, "files": files}
+    data = {"titles": titles, "docs": docs, "weeks": weeks, "files": files, "clips": clips}
     for key, suffix in [("trace", "base"), ("sortedTrace", "sorted")]:
         path = ROOT / f"examples/w11/w11-{suffix}.json"
         data[key] = json.loads(path.read_text(encoding="utf-8"))["result"]
@@ -346,8 +467,16 @@ def build():
             titles=titles,
             pages=pages,
             data=packed,
-            css=(HERE / "style.css").read_text(encoding="utf-8"),
-            javascript=(HERE / "reader.js").read_text(encoding="utf-8"),
+            font=base64.b64encode((HERE / "fonts/latin.woff2").read_bytes()).decode("ascii"),
+            license=(HERE / "fonts/OFL.txt").read_text(encoding="utf-8").strip(),
+            css="\n".join(
+                (HERE / name).read_text(encoding="utf-8")
+                for name in ("style.css", "lessons.css", "responsive.css")
+            ),
+            javascript="\n".join(
+                (HERE / name).read_text(encoding="utf-8")
+                for name in ("reader.js", "widgets.js")
+            ),
         )
         + "\n"
     )

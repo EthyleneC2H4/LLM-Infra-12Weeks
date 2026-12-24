@@ -5,63 +5,114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>大模型系统 · 12 周学习手册</title>
-  <style>{{ css|safe }}</style>
+  <script>try { const theme=localStorage.getItem('llminfra.theme'); document.documentElement.dataset.theme=theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch {}</script>
+  <style>
+  /* {{ license|safe }} */
+  @font-face{font-family:"Instrument Sans";font-display:swap;font-weight:400 700;src:url("data:font/woff2;base64,{{ font|safe }}") format("woff2")}
+  {{ css|safe }}
+  </style>
 </head>
 <body>
+{% from 'icons.html' import icon, library %}
+{{ library() }}
+<a class="skip" href="#book">跳到正文</a>
 <div id="wrap">
-  <aside id="aside">
-    <nav aria-label="课程目录">
-      <a class="brand" href="#home">
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
-            <path d="m2 11 14-7 14 7-14 7z" fill="var(--pale)"/>
-            <path d="m2 16 14 7 14-7M2 21l14 7 14-7"/>
-          </g>
-        </svg>
-        <div><b>大模型系统</b><span>12 周学习手册</span></div>
+  <aside id="aside" aria-label="学习目录">
+    <div class="branding">
+      <a class="brand" href="#home" aria-label="LLM Infra 学习概览">
+        <span class="brand-mark">{{ icon("stack") }}</span>
+        <span>LLM Infra</span>
       </a>
-      <div class="meter">
-        <div>学习进度 <b id="nprogress">0 / 48</b></div>
-        <progress max="48" value="0" id="pg">0</progress>
-      </div>
-      <a href="#home" class="navitem">学习概览</a>
-      <a href="#solutions" class="navitem">练习与题解<span class="pill">12</span></a>
-      {% for week in weeks %}
-      {% if loop.index0 % 4 == 0 %}<div class="group">{{ week.stage }}</div>{% endif %}
-      <a href="#w{{ week.no }}" class="navitem weeklink"><small>{{ week.no }}</small><span>{{ week.short }}</span><i id="dot{{ week.no }}"></i></a>
+      <button class="icon-btn" id="close-nav" aria-label="收起目录">{{ icon('close') }}</button>
+    </div>
+    <nav id="nav" aria-label="课程导航">
+      {% for slug, glyph in [('home','overview'),('videos','video'),('solutions','exercise'),('labs','lab'),('resources','folder'),('notebook','notes')] %}
+        <a href="#{{ slug }}" class="navitem">{{ icon(glyph) }}<span>{{ titles[slug] }}</span></a>
       {% endfor %}
-      <div class="group">查阅与复盘</div>
-      {% for slug in ["videos","resources","labs","review","evidence","capstone","maintain"] %}
-      <a href="#{{ slug }}" class="navitem">{{ titles[slug] }}</a>
+      <div class="nav-line"></div>
+      {% for group in weeks|batch(4) %}
+        <details class="week-group"{% if loop.first %} open{% endif %}>
+          <summary><span>{{ group[0].stage }}</span><span class="group-range">{{ group[0].no|int }}–{{ group[-1].no|int }} 周</span>{{ icon("down") }}</summary>
+          {% for week in group %}
+          <a href="#w{{ week.no }}" class="navitem weeklink">
+            <small>{{ week.no }}</small><span>{{ week.short }}</span>
+            <span class="progress-dot" id="dot{{ week.no }}">{{ icon("check") }}</span>
+          </a>
+          {% endfor %}
+        </details>
       {% endfor %}
-      <p class="asidecredit">资料核对　2026.12.24<br>AI 辅助编写与测试</p>
+      <div class="nav-line"></div>
+      {% for slug, glyph in [('review','review'),('evidence','data'),('capstone','book'),('maintain','help')] %}
+        <a href="#{{ slug }}" class="navitem">{{ icon(glyph) }}<span>{{ titles[slug] }}</span></a>
+      {% endfor %}
     </nav>
+    <a href="#review" class="meter" aria-label="查看学习进度与验收">
+      <span>学习进度 <b id="nprogress">0 / 48</b></span>
+      <progress aria-label="已完成课次" max="48" value="0" id="pg">0</progress>
+    </a>
   </aside>
-  <button id="veil" aria-label="关闭目录" hidden></button>
+  <button id="veil" aria-label="关闭目录" tabindex="-1" hidden></button>
   <main>
-    <header>
-      <button id="menu" aria-label="课程目录" aria-expanded="false" aria-controls="aside">☰　目录</button>
-      <span class="crumb" id="crumb">学习概览</span>
-      <div>
-        <a id="source" href="README.md" target="_blank" rel="noopener">Markdown</a>
-        <button type="button" class="export">
-          <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
-          导出笔记
+    <header id="top">
+      <div class="left-tools">
+        <button id="menu" class="icon-btn" aria-label="展开课程目录" aria-expanded="false" aria-controls="aside">{{ icon('sidebar') }}</button>
+        <button id="collapse" class="icon-btn" aria-label="收起侧栏" title="收起侧栏" aria-expanded="true" aria-controls="aside">{{ icon('sidebar') }}</button>
+        <span class="crumb" id="crumb">学习概览</span>
+      </div>
+      <div class="right-tools">
+        <button id="search" aria-label="搜索课程、视频与代码" title="搜索课程、视频与代码" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog">
+          {{ icon('search') }}<span>搜索课程、视频与代码</span><kbd id="hotkey">⌘ K</kbd>
         </button>
+        <button id="theme" class="icon-btn" aria-label="切换显示主题" title="切换显示主题">{{ icon('moon') }}{{ icon('sun') }}</button>
+        <a id="source" class="icon-btn" href="README.md" target="_blank" rel="noopener" aria-label="查看 Markdown 源文档" title="查看 Markdown 源文档">{{ icon('markdown') }}</a>
+        <button type="button" class="export subtle" title="导出 Markdown 笔记" aria-label="导出 Markdown 笔记">{{ icon('download') }}<span>导出笔记</span></button>
       </div>
     </header>
-    <div id="warning" role="alert" hidden>本浏览器禁止本地存储。进度暂存在当前页面，关闭前请导出笔记。</div>
-    <div id="book">
+    <div id="warning" role="alert" hidden>浏览器未能保存本次更改。请在关闭前导出备份。<button class="backup">导出备份</button></div>
+    <div id="book" tabindex="-1">
       {% for slug, page in pages.items() %}
-      <article data-page="{{ slug }}"{% if slug != "home" %} hidden{% endif %}>{{ page|safe }}</article>
+      <article id="{{ slug }}" data-page="{{ slug }}"{% if slug != "home" %} hidden{% endif %}>{{ page|safe }}</article>
       {% endfor %}
     </div>
-    <footer>本机保存进度　·　视频在新窗口播放　·　<a href="https://github.com/EthyleneC2H4/LLM-Infra-12Weeks" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></footer>
+    <footer><span id="storage-footer">学习记录仅保存在当前浏览器</span>
+      <div><a href="#maintain">使用说明</a><a href="https://github.com/EthyleneC2H4/LLM-Infra-12Weeks" target="_blank" rel="noopener noreferrer">GitHub {{ icon('external') }}</a></div>
+    </footer>
   </main>
 </div>
-<dialog id="preview">
-  <div class="dialoghead"><b id="previewname"></b><button type="button" id="close">关闭 ✕</button></div>
-  <pre><code id="previewbody"></code></pre>
+<dialog id="preview" aria-labelledby="previewname">
+  <div class="dialoghead"><b id="previewname"></b><button class="icon-btn" type="button" id="close" aria-label="关闭预览">{{ icon('close') }}</button></div>
+  <pre tabindex="0" aria-label="文件内容"><code id="previewbody"></code></pre>
+</dialog>
+<dialog id="finder" aria-labelledby="find-title">
+  <h2 class="sr-only" id="find-title">搜索学习指南</h2>
+  <div class="query-box">{{ icon('search') }}<input id="query" autofocus type="search" autocomplete="off" spellcheck="false" aria-label="搜索" placeholder="课程、视频、知识点或文件名" aria-controls="matches">
+    <button class="icon-btn" aria-label="关闭搜索" data-close>{{ icon('close') }}</button>
+  </div>
+  <p class="find-status" id="find-status" role="status"></p>
+  <div id="matches"></div>
+  <div class="shortcut-hint"><kbd>↑</kbd><kbd>↓</kbd>选择 <kbd>Enter</kbd>打开 <kbd>Esc</kbd>关闭</div>
+</dialog>
+<dialog id="stamp" aria-labelledby="stamp-title">
+  <form id="stamp-form">
+    <div class="dialoghead"><b id="stamp-title">记录视频停点</b><button type="button" class="icon-btn" aria-label="关闭" data-close>{{ icon("close") }}</button></div>
+    <div class="pad">
+      <h3 id="stamp-name"></h3>
+      <label for="stamp-time">原片播放时间 <span id="stamp-range"></span></label>
+      <input autocomplete="off" autofocus type="text" maxlength="10" placeholder="如 22:11 或 1:02:00" id="stamp-time" aria-describedby="stamp-help stamp-error" required>
+      <p id="stamp-help" class="tiny">输入播放器显示的时间。保存后，首页和课表会从这里续播。</p>
+      <p id="stamp-error" role="alert" hidden></p>
+      <div class="under"><button type="button" id="clear-stamp">清除停点</button><button class="primary" type="submit" id="save-stamp">保存停点</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="quick" aria-labelledby="quick-title">
+  <div class="dialoghead"><b id="quick-title">周记</b><button type="button" class="icon-btn" aria-label="关闭周记" data-close>{{ icon('close') }}</button></div>
+  <div class="pad">
+    <label for="quick-text" id="quick-caption">这周想记住什么？</label>
+    <textarea autofocus id="quick-text" rows="9" placeholder="记录一个预测、一组结果、一个还没想通的问题。"></textarea>
+    <div class="under"><span class="storage" role="status">自动保存在当前浏览器</span><button type="button" class="primary" data-close>完成</button></div>
+  </div>
 </dialog>
 <div id="toast" role="status" hidden></div>
 <script type="application/json" id="localdata">{{ data|safe }}</script>

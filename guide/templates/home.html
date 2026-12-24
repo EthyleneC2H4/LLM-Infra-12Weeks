@@ -1,43 +1,60 @@
-<div class="kicker">自主学习计划　/　12 周　·　每周 6–8 小时</div>
-<h1>大模型训练、推理与 <span style="white-space:nowrap">AI Infra</span></h1>
-<p class="intro">训练一个小型 Transformer，跟踪 token 的生成过程，再接入流式服务，测量延迟和吞吐。</p>
-<section class="starter">
+{% from 'icons.html' import icon %}
+<div class="cover-title">
+  <h1>大模型训练、推理与 <span>AI Infra</span></h1>
+  <div class="facts">
+    <span>{{ icon('calendar') }}12 周</span><span>{{ icon('clock') }}每周 6–8 小时</span><a href="#videos">{{ icon('video') }}36 段视频</a>
+  </div>
+</div>
+<section class="starter" aria-labelledby="startname">
+  <div class="art">{% include 'processor.svg' %}</div>
   <div class="startbody">
-    <div class="suptitle" id="startphase">第一课　/　45 分钟</div>
+    <div class="lesson-info">
+      <span id="startphase">第 1 周 · A 课</span>
+      <span id="starttime">前 45 分钟</span>
+    </div>
     <h2 id="startname">{{ weeks[0].title }}</h2>
-    <p id="startdetail">先看 14 分钟代码演示，再预测输入和标签怎样错开一位。准备一张纸，打开终端就能开始。</p>
+    <p id="startdetail">跟着 Karpathy 切分文本，预测下一枚 token。</p>
     <div class="actions">
-      <a class="primary" id="startlink" href="#w01">进入第 1 周 <span>→</span></a>
-      <a class="ghost" id="startvideo" href="{{ weeks[0].video[0][0].href }}" target="_blank" rel="noopener noreferrer"><span>▶</span> 播放 07:52–22:11</a>
+      <a class="primary ts-button" id="startlink" href="#w01"><span>开始第一课</span>{{ icon('arrow') }}</a>
+      <a class="ghost" id="startvideo" href="{{ weeks[0].video[0][0].href }}" target="_blank" rel="noopener noreferrer">{{ icon('play') }}<span>播放 07:52–22:11</span></a>
     </div>
   </div>
-  <div class="tokens" aria-label="词元与下一个预测目标">
-    <div class="micro">NEXT TOKEN</div>
-    <div class="tokenrow">{% for c in "^4082=" %}<i>{{ c }}</i>{% endfor %}</div>
-    <div class="tokenrow arrs">{% for i in range(6) %}<i>↓</i>{% endfor %}</div>
-    <div class="tokenrow last">{% for c in "4082=?" %}<i>{{ c }}</i>{% endfor %}</div>
-  </div>
 </section>
-<div class="fastrow">
-  <a href="#videos">视频顺序表 <span>36 段</span></a>
-  <a href="#solutions">练习与题解 <span>12 周</span></a>
-  <a href="#labs">实验手册 ↗</a>
-  <a href="#resources">课程与项目 ↗</a>
-  <a href="#capstone">结业示范 ↗</a>
-</div>
-{% for group in weeks|batch(4) %}
-<section class="road">
-  <div class="roadhead"><span>0{{ loop.index }}</span><h2>{{ group[0].stage }}</h2><small>W{{ group[0].no }} – W{{ group[-1].no }}</small></div>
-  {% for w in group %}
-  <div class="topic">
-    <a class="pathrow" href="#w{{ w.no }}">
-      <small>{{ w.no }}</small>
-      <div><b>{{ w.title }}</b><span>{{ w.focus }}</span></div>
-      <span class="time">▶ {{ w.duration }}</span>
-    </a>
-    <a class="jump-answer" href="#s{{ w.no }}" aria-label="第 {{ w.no }} 周练习与题解">题解 →</a>
+<section id="route" aria-labelledby="route-title">
+  <div class="route-header">
+    <h2 id="route-title">课程路线</h2>
+    <div class="stages" aria-label="按学习阶段筛选" role="group">
+      <button data-phase-filter="all" aria-pressed="true">全部</button>
+      <button data-phase-filter="0" aria-pressed="false">训练</button>
+      <button data-phase-filter="1" aria-pressed="false">计算与分布式</button>
+      <button data-phase-filter="2" aria-pressed="false">推理与服务</button>
+    </div>
   </div>
+  {% for group in weeks|batch(4) %}
+  <section class="road" data-phase="{{ loop.index0 }}">
+    <div class="roadhead"><h3>{{ group[0].stage }}</h3><span>第 {{ group[0].no|int }}–{{ group[-1].no|int }} 周</span><span class="phase-state"></span></div>
+    {% for w in group %}
+    <div class="topic" data-week="{{ w.no }}">
+      <a class="pathrow" href="#w{{ w.no }}">
+        <span class="topic-glyph" aria-hidden="true">{% include 'mini.html' %}</span>
+        <div class="topic-name"><b>{{ w.title }}</b><span>{{ w.focus }}</span></div>
+        <span class="time"><span class="row-number">第 {{ w.no|int }} 周</span>{{ icon('clock') }}{{ w.duration }}</span>
+        <span class="topic-progress" aria-label="本周进度">{% for k in 'ABCD' %}<i data-unit="w{{w.no}}{{k}}"></i>{% endfor %}</span>
+      </a>
+      <a class="jump-answer" href="#s{{ w.no }}" aria-label="第 {{ w.no }} 周练习与题解">{{ icon('code') }}<span>题解</span></a>
+    </div>
+    {% endfor %}
+  </section>
   {% endfor %}
 </section>
-{% endfor %}
-{{ more|safe }}
+<div class="about-course">
+  <h2>怎样用好这 12 周</h2>
+  <p>从训练一个小型 Transformer，到把它接入流式服务。每周看两组视频，做一组对照实验，独立写一个函数。</p>
+  <div class="jump-tools">
+    <a href="#labs">{{ icon('lab') }}配置实验环境</a>
+    <a href="#resources">{{ icon('folder') }}课程与教材</a>
+    <a href="#solutions">{{ icon('code') }}查看练习与题解</a>
+    <a href="#capstone">{{ icon('book') }}看结业报告</a>
+  </div>
+  <details class="more"><summary>学习节奏、验收方式与文件索引</summary>{{ more|safe }}</details>
+</div>

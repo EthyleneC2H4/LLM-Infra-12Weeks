@@ -1,0 +1,14 @@
+{% from "icons.html" import icon %}
+<div class="clip-controls">
+  <label><span class="sr-only">按周筛选</span>
+    <select id="video-week">
+      <option value="all">全部周次</option>
+      {% for w in weeks %}<option value="w{{w.no}}">第 {{ w.no|int }} 周　{{ w.short }}</option>{% endfor %}
+    </select>
+  </label>
+  <label><span class="sr-only">观看状态</span>
+    <select id="video-status"><option value="all">全部状态</option><option value="remaining">未看完</option><option value="seen">已看完</option></select>
+  </label>
+  <span id="video-count" role="status"></span>
+</div>
+<p id="no-videos" hidden>没有符合筛选条件的视频。<button id="clear-videos" class="subtle">清除筛选</button></p>

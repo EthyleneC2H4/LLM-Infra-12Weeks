@@ -1,0 +1,13 @@
+{% from "icons.html" import icon %}
+<section class="walkthrough" id="begin" tabindex="-1">
+  <h3>先上 45 分钟</h3>
+  <p>这段是 A 课的前半节。先看代码，暂停做预测，再回到视频。</p>
+  <ol>
+    <li><time>00–15 分</time><div><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY&amp;t=472s" target="_blank" rel="noopener noreferrer">{{ icon("play") }}播放 07:52–22:11</a><p>看到数据分批结束就暂停。原文是怎样变成一对输入与目标的？</p></div></li>
+    <li><time>15–20 分</time><div>补全 <code>^4082=4082;</code> 的下一词标签。预测等号位置的目标，再写出 logits 的形状。</div></li>
+    <li><time>20–29 分</time><div>在学习包根目录运行第一周实验，检查 <code>pairs</code> 第六项与 <code>future_change_max_abs</code>。{{ command|safe }}</div></li>
+    <li><time>29–42 分</time><div><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY&amp;t=1331s" target="_blank" rel="noopener noreferrer">{{ icon("play") }}续看 22:11–34:53</a><p>找出损失和生成各自怎样使用 logits。</p></div></li>
+    <li><time>42–45 分</time><div>合上视频，用两句话解释输入和目标为什么错开一位。</div></li>
+  </ol>
+  <div class="resume-line"><span>后半节从这里继续</span><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY&amp;t=2093s" target="_blank" rel="noopener noreferrer">{{ icon('play') }}34:53–42:13</a></div>
+</section>

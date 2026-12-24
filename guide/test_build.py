@@ -27,7 +27,9 @@ class BookChecks(unittest.TestCase):
         for link in self.page.select("a[href]"):
             target = link["href"]
             with self.subTest(target=target):
-                if target.startswith("#"):
+                if target == "#book":
+                    self.assertIsNotNone(self.page.select_one("#book[tabindex]"))
+                elif target.startswith("#"):
                     self.assertIn(target[1:].split("-")[0], slugs)
                 elif not target.startswith("https://"):
                     path = (ROOT / target).resolve()
@@ -77,6 +79,46 @@ class BookChecks(unittest.TestCase):
             self.assertIsNotNone(task, lesson)
             self.assertEqual(task["href"], "#s" + lesson[2:4])
             self.assertTrue(task.get_text(strip=True))
+
+    def test_progress_surfaces_share_stable_week_and_video_keys(self):
+        lecture_ids = [b["data-seen"] for b in self.page.select(".playlist [data-seen]")]
+        video_ids = [b["data-seen"] for b in self.page.select(".vids [data-seen]")]
+        self.assertEqual(len(set(lecture_ids)), 36)
+        self.assertEqual(lecture_ids, video_ids)
+        for n in range(1, 13):
+            week = f"w{n:02}"
+            page = self.page.select_one(f'[data-page="{week}"]')
+            self.assertIsNotNone(page.select_one(f'[data-quick-note="{week}"]'))
+            self.assertIsNotNone(
+                self.page.select_one(f'[data-page="notebook"] [data-quick-note="{week}"]')
+            )
+            self.assertIsNotNone(self.page.select_one(f'[data-tile="{week}"]'))
+            for step in "ABCD":
+                self.assertIsNotNone(page.select_one(f'#{week}{step}[tabindex="-1"]'))
+
+    def test_reader_has_labels_and_searchable_lecture_targets(self):
+        dialogs = self.page.select("dialog")
+        self.assertGreaterEqual(len(dialogs), 3)
+        for item in dialogs:
+            self.assertIsNotNone(self.page.find(id=item.get("aria-labelledby")))
+        for slider in self.page.select('input[type="range"]'):
+            self.assertTrue(
+                slider.has_attr("aria-label")
+                or self.page.find("label", attrs={"for": slider["id"]})
+            )
+        self.assertIsNotNone(self.page.select_one('a.skip[href="#book"]'))
+        self.assertIsNotNone(self.page.select_one('[data-page="home"] [data-phase-filter]'))
+
+    def test_lesson_video_metadata_carries_real_times_and_links(self):
+        clips = self.data.get("clips", [])
+        self.assertEqual(len(clips), 36)
+        self.assertEqual(sum(c["seconds"] for c in clips), 106370)
+        self.assertEqual(
+            [v["href"] for v in clips], [a["href"] for a in self.page.select(".playlist a")]
+        )
+        self.assertTrue(all(c["lesson"] in ("A", "B") for c in clips))
+        self.assertEqual(clips[0]["seconds"], 2061)
+        self.assertEqual(clips[-1]["week"], "w12")
 
     def test_check_detects_a_changed_solution_without_leaking_student_work(self):
         with tempfile.TemporaryDirectory() as directory:

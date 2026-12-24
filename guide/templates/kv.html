@@ -25,13 +25,13 @@
     >
   </div>
   <div class="sliders">
-    <label
+    <label for="kv-len"
       >单请求缓存 <output id="kv-len-tag">4,096 token</output
-      ><input type="range" min="7" max="15" step="1" value="12" id="kv-len"
+      ><input type="range" min="7" max="15" step="1" value="12" aria-label="单请求缓存长度" id="kv-len"
     /></label>
-    <label
+    <label for="kv-count"
       >同时驻留 <output id="kv-count-tag">1 条</output
-      ><input type="range" min="1" max="32" step="1" value="1" id="kv-count"
+      ><input type="range" min="1" max="32" step="1" value="1" aria-label="同时驻留的请求数" id="kv-count"
     /></label>
   </div>
   <div class="calc" aria-live="polite">
