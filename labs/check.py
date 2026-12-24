@@ -1,9 +1,10 @@
 """从公开测试复核自己的函数。未完成的题给出提示，不替你填写答案。"""
 
 import argparse
-import importlib
 import math
 import sys
+from pathlib import Path
+from runpy import run_path
 
 import torch
 
@@ -113,20 +114,30 @@ def test(w, f):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("week", help="周数 1–12 或 all")
+    ap.add_argument(
+        "--reference", action="store_true", help="按同样标准检查 solutions/ 中的参考实现"
+    )
     args = ap.parse_args()
+    if not __debug__:
+        ap.error("自测需要开启断言，请移除 -O 或 PYTHONOPTIMIZE")
     if args.week != "all" and (not args.week.isdigit() or not 1 <= int(args.week) <= 12):
         ap.error("请传入周数 1–12 或 all")
-    mod = importlib.import_module("my_lab")
+    root = Path(__file__).resolve().parents[1]
+    print("本次检查参考实现" if args.reference else "本次检查你的 labs/my_lab.py")
+    work = {} if args.reference else run_path(str(root / "labs" / "my_lab.py"))
     tested = list(range(1, 13)) if args.week == "all" else [int(args.week)]
     ok = 0
     for w in tested:
         name = f"w{w:02}"
-        fn = getattr(mod, name)
+        if args.reference:
+            file = root / "solutions" / name / "solution.py"
+            work = run_path(str(file))
+        fn = work[name]
         try:
             test(w, fn)
         except NotImplementedError:
             print(
-                f"{name} 尚未动笔，打开 labs/my_lab.py 找同名函数。\n{fn.__doc__}\n提示：{HINTS[w - 1]}"
+                f"{name} 尚未动笔，打开 labs/my_lab.py 找同名函数。\n{fn.__doc__}\n提示　{HINTS[w - 1]}"
             )
         except (
             AssertionError,
@@ -138,10 +149,10 @@ def main():
             AttributeError,
             KeyError,
         ) as exc:
-            print(f"{name} 待修改 · {type(exc).__name__} {exc}\n提示：{HINTS[w - 1]}")
+            print(f"{name} 待修改 · {type(exc).__name__} {exc}\n提示　{HINTS[w - 1]}")
         else:
             ok += 1
-            print(f"{name} 通过公开样例。请再自造一个边界条件，解释结果。")
+            print(f"{name} 通过公开样例")
     print(f"本次通过 {ok}/{len(tested)}")
     return int(ok != len(tested))
 
