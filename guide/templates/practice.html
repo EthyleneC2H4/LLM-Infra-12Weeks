@@ -1,8 +1,8 @@
+{% from "icons.html" import icon %}
 <div class="exercise">
-  {{ quiz|safe }}
-  <div class="practice-links">
-    <a href="#s{{ no }}" class="primary">查看题解 <span>→</span></a>
-    <a href="#s{{ no }}-code">对照 Python 代码</a>
+  <p class="test-guide">在终端看到 <code>1/1</code> 表示通过公开样例。若是 <code>0/1</code>，先确认保存了 <a href="#w{{ no }}-starter" data-starter="w{{ no }}" aria-haspopup="dialog">my_lab.py 里的 w{{ no }}</a>，再按输出中的提示排查。</p>
+  <div class="practice-links step-links">
+    <a href="#s{{ no }}-d">{{ icon('book') }}查看解题思路</a>
+    <a href="#s{{ no }}-code">{{ icon("code") }}对照 Python 代码</a>
   </div>
-  <p class="tiny">检查自己的作业用 <code>python3 labs/check.py {{ no }}</code>。加 <code>--reference</code> 切到参考实现，进度由你自己勾选。</p>
 </div>

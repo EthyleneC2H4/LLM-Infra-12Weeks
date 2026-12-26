@@ -1,0 +1,90 @@
+{% from "icons.html" import icon %}
+{% macro local_tools() %}
+<div class="local-tools step-links">
+  <a data-editor="vscode" hidden>{{ icon("external") }}VS Code</a>
+  <a data-editor="cursor" hidden>{{ icon("external") }}Cursor</a>
+  <button type="button" data-copy-path>{{ icon("copy") }}<span>复制路径</span></button>
+</div>
+{% endmacro %}
+<dialog id="copy-fallback" aria-labelledby="manual-title">
+  <div class="dialoghead">
+    <b id="manual-title">内容已选中，请用系统复制快捷键</b>
+    <button class="icon-btn" aria-label="关闭" data-close>{{ icon("close") }}</button>
+  </div>
+  <div class="pad"><textarea id="manual-copy" readonly rows="6" aria-label="待复制内容"></textarea></div>
+</dialog>
+
+<dialog id="workspace" aria-labelledby="workspace-title">
+  <div class="dialoghead">
+    <b id="workspace-title">学习包根目录</b>
+    <button class="icon-btn" type="button" aria-label="关闭" data-close>{{ icon('close') }}</button>
+  </div>
+  <div class="pad">
+    <section id="assignment" hidden>
+      <label for="assignment-week" id="choose-week">选择作业
+        <select id="assignment-week">
+          {% for week in weeks %}
+            <option value="w{{ week.no }}">第 {{ week.no|int }} 周 · {{ week.short }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <code id="assignment-name"></code>
+      <p id="assignment-text"></p>
+    </section>
+    <p id="workspace-instructions"></p>
+    <div class="path-box">
+      <code id="workspace-path"></code>
+      {{ local_tools() }}
+      <div id="reindex" hidden>
+        <button type="button" id="choose-starter">更新函数行号</button>
+        <input type="file" id="starter-file" accept=".py" hidden>
+        <span id="index-status" role="status">编辑后若位置偏移，选择 my_lab.py 重新定位。</span>
+      </div>
+    </div>
+    <div id="working-directory" hidden>
+      <p class="tiny">在终端粘贴这一行，即可进入学习包根目录。</p>
+      <div class="cmd">
+        <button class="copy" type="button" aria-label="复制目录命令">{{ icon('copy') }}<span>复制</span></button>
+        <pre><code id="cd-command"></code></pre>
+      </div>
+    </div>
+    <div class="step-links">
+      <a href="#w01-D" id="workspace-task" hidden>{{ icon("exercise") }}回到本题自测</a>
+      <a href="#labs-start" id="workspace-help">{{ icon("help") }}<span>首次运行说明</span></a>
+      <a href="#labs-help">{{ icon("book") }}常见问题</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="labels" aria-labelledby="labels-title">
+  <div class="dialoghead">
+    <b id="labels-title">为每个位置填一个目标</b>
+    <button class="icon-btn" type="button" aria-label="关闭练习" data-close>{{ icon('close') }}</button>
+  </div>
+  <form class="pad" id="label-exercise" autocomplete="off">
+    <p>原文是 <code id="label-record"></code>。每个字符占一个位置，<code>^</code> 表示开头，<code>;</code> 表示结束。</p>
+    <div class="shift-grid" id="alignment" aria-hidden="true"></div>
+    <details class="shift-help">
+      <summary>第一格怎么填？</summary>
+      <p>看原文里的 <code>^</code>，右边紧挨着 <code>4</code>。因此第 0 格填 4。向右移一格再做一次。B 表示样本条数，T 表示每条输入的位置数，V 表示每个位置有多少候选。</p>
+    </details>
+    <label for="shift-labels">下一词标签 <small>按顺序填一整行，空格可省略</small>
+      <input id="shift-labels" autofocus type="text" maxlength="48" spellcheck="false" placeholder="输入 10 个字符" required>
+    </label>
+    <div class="prediction-row">
+      <label for="shift-target">等号的目标
+        <input id="shift-target" type="text" maxlength="1" placeholder="一个字符" required>
+      </label>
+      <label for="shift-shape">logits 形状 <small id="shift-hint"></small>
+        <input id="shift-shape" type="text" maxlength="32" placeholder="[B, T, V]" required>
+      </label>
+    </div>
+    <div id="shift-feedback" role="status" hidden></div>
+    <div class="step-links">
+      <button type="submit" class="primary">{{ icon("check") }}核对答案</button>
+      <a id="shift-next" class="primary" href="#w01-step3" hidden>继续做实验 {{ icon("arrow") }}</a>
+      <button type="reset">重填</button>
+      <a href="#s01-ab">查看图解</a>
+    </div>
+  </form>
+</dialog>

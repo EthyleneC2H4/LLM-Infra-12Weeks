@@ -14,6 +14,7 @@
 </head>
 <body>
 {% from 'icons.html' import icon, library %}
+{% from 'activity-dialogs.html' import local_tools with context %}
 {{ library() }}
 <a class="skip" href="#book">跳到正文</a>
 <div id="wrap">
@@ -81,8 +82,15 @@
 </div>
 <dialog id="preview" aria-labelledby="previewname">
   <div class="dialoghead"><b id="previewname"></b><button class="icon-btn" type="button" id="close" aria-label="关闭预览">{{ icon('close') }}</button></div>
+  <div class="file-strip">
+    <div class="file-position"><span id="preview-context"></span>
+      <button type="button" id="compare-run" hidden></button>
+    </div>
+    {{ local_tools() }}
+  </div>
   <pre tabindex="0" aria-label="文件内容"><code id="previewbody"></code></pre>
 </dialog>
+{% include "activity-dialogs.html" %}
 <dialog id="finder" aria-labelledby="find-title">
   <h2 class="sr-only" id="find-title">搜索学习指南</h2>
   <div class="query-box">{{ icon('search') }}<input id="query" autofocus type="search" autocomplete="off" spellcheck="false" aria-label="搜索" placeholder="课程、视频、知识点或文件名" aria-controls="matches">
@@ -106,13 +114,24 @@
   </form>
 </dialog>
 
+<button type="button" id="return-task" hidden>{{ icon('back') }} 回到这道题继续写</button>
 <dialog id="quick" aria-labelledby="quick-title">
-  <div class="dialoghead"><b id="quick-title">周记</b><button type="button" class="icon-btn" aria-label="关闭周记" data-close>{{ icon('close') }}</button></div>
+  <div class="dialoghead"><b id="quick-title">周记</b><button type="button" class="icon-btn" aria-label="关闭并返回" data-close>{{ icon('close') }}</button></div>
   <div class="pad">
     <label for="quick-text" id="quick-caption">这周想记住什么？</label>
-    <textarea autofocus id="quick-text" rows="9" placeholder="记录一个预测、一组结果、一个还没想通的问题。"></textarea>
-    <div class="under"><span class="storage" role="status">自动保存在当前浏览器</span><button type="button" class="primary" data-close>完成</button></div>
+    <div id="quick-context" hidden></div>
+    <p id="response-guide" class="tiny" hidden>这道题单独保存，可以在「学习笔记」中接着写。</p>
+    <textarea autofocus id="quick-text" rows="6" placeholder="记录一个预测、一组结果、一个还没想通的问题。"></textarea>
+    <details id="task-solution" hidden>
+      <summary>写完再核对本题</summary>
+      <p></p>
+    </details>
+    <div id="task-tools" class="step-links" hidden>
+      <a id="task-lab" href="#labs">{{ icon('lab') }}动手实验</a>
+      <a id="task-answer" href="#solutions">{{ icon('book') }}查看完整解析</a>
+    </div>
   </div>
+  <div class="under"><span class="storage" role="status">自动保存在当前浏览器</span><button type="button" class="primary" data-close>写好了 {{ icon("check") }}</button></div>
 </dialog>
 <div id="toast" role="status" hidden></div>
 <script type="application/json" id="localdata">{{ data|safe }}</script>

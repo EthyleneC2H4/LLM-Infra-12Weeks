@@ -967,7 +967,7 @@
     margin-top: 1.35rem;
     text-wrap: pretty;
   }
-  .walkthrough li {
+  .walkthrough > ol > li {
     grid-template-columns: 5.3rem 1fr;
     gap: 0.65rem;
   }
@@ -1513,14 +1513,14 @@
   .startbody .actions .ghost {
     font-size: 0.82rem;
   }
-  .walkthrough li {
+  .walkthrough > ol > li {
     display: block;
   }
   .walkthrough time {
     display: block;
     margin-bottom: 0.45rem;
   }
-  .walkthrough li a,
+  .walkthrough > ol > li a,
   .resume-line a {
     display: inline;
   }

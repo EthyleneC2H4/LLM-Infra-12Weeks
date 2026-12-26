@@ -21,6 +21,11 @@
 
   // Playback happens on the original site. Store only times the learner enters.
   const clipsById = new Map(clips.map((c) => [c.id, c]));
+  const introTimes = { 1: 472, 4: 1331, 6: 2093 };
+  function segmentAt(stop) {
+    if (stop === undefined) return null;
+    return stop < introTimes[4] ? 1 : stop < introTimes[6] ? 4 : 6;
+  }
   const clipStart = (clip) =>
     parseInt(new URL(clip.href).searchParams.get("t") || "0", 10);
   const validTime = (clip, seconds) =>
@@ -57,6 +62,14 @@
     return url.href;
   }
   function resumeClip() {
+    // A deliberate first-lesson bookmark can be newer than a saved playback time.
+    if (
+      state.warmup.preferred &&
+      state.warmup.step &&
+      !state.done.w01A &&
+      !state.seen[clips[0].id]
+    )
+      return;
     const id = Object.keys(state.stops)
       .reverse()
       .find((key) => {
@@ -66,13 +79,48 @@
     return clipsById.get(id);
   }
 
-  const fields = ["done", "notes", "answers", "seen", "stops"];
+  // The schedule and lesson share a question key. Weekly notes remain a separate document.
+  const questions = new Map();
+  for (const week of weekIds) {
+    const triggers = all("[data-entry], [data-task]", get(week));
+    triggers.push(...all('#review [data-write="' + week + '"]'));
+    for (const trigger of triggers) {
+      const d = trigger.dataset;
+      const clip = clipsById.get(d.task);
+      const key = d.entry || d.task;
+      questions.set(key, {
+        key,
+        week,
+        clip,
+        title: clip?.task || d.topic,
+        prompt: clip?.prompt || d.prompt,
+      });
+    }
+  }
+  const fields = [
+    "done",
+    "notes",
+    "answers",
+    "seen",
+    "stops",
+    "warmup",
+    "responses",
+  ];
   const validKeys = {
     done: new Set(weekIds.flatMap((id) => letters.map((k) => id + k))),
     stops: new Set(clipsById.keys()),
     notes: new Set(weekIds),
     answers: new Set(weekIds),
     seen: new Set(clips.map((v) => v.id)),
+    warmup: new Set([
+      "labels",
+      "shape",
+      "target",
+      "checked",
+      "step",
+      "preferred",
+    ]),
+    responses: new Set(questions.keys()),
   };
   const empty = () => ({
     done: {},
@@ -80,7 +128,19 @@
     answers: {},
     seen: {},
     stops: {},
+    warmup: {},
+    responses: {},
   });
+  function validWarmup(key, value) {
+    if (key === "checked" || key === "preferred")
+      return typeof value === "boolean";
+    if (key === "step")
+      return Number.isInteger(value) && value >= 1 && value <= 6;
+    return (
+      typeof value === "string" &&
+      value.length <= { labels: 48, shape: 32, target: 1 }[key]
+    );
+  }
   function readState(value, strict = false) {
     if (!value || typeof value !== "object" || !value.done || !value.notes)
       throw new Error("无法识别进度文件");
@@ -92,7 +152,9 @@
       for (const [key, v] of Object.entries(bucket)) {
         const valid =
           validKeys[field].has(key) &&
-          (field === "notes"
+          (field === "warmup"
+            ? validWarmup(key, v)
+            : field === "notes" || field === "responses"
             ? typeof v === "string"
             : field === "answers"
             ? ["A", "B", "C"].includes(v)
@@ -145,7 +207,7 @@
     }
     showSaveStatus();
   }
-  function change(field, key, value) {
+  function latestBeforeEdit() {
     // Another tab may have just written another week. Only apply this specific edit.
     if (canSave) {
       try {
@@ -154,11 +216,22 @@
         canSave = false;
       }
     }
+  }
+  function change(field, key, value) {
+    latestBeforeEdit();
     if (field === "stops") {
       delete state.stops[key]; // reinserting records the newest stop
-      if (value !== null) delete state.seen[key];
+      if (value !== null) {
+        delete state.seen[key];
+        delete state.warmup.preferred;
+      }
     }
-    if (field === "seen" && value) delete state.stops[key];
+    if (field === "warmup" && key === "step")
+      state.warmup.preferred = value !== null;
+    if (field === "seen" && value) {
+      delete state.stops[key];
+      if (key === clips[0].id) delete state.warmup.preferred;
+    }
     if (value === null) delete state[field][key];
     else state[field][key] = value;
     writeState();
@@ -261,7 +334,10 @@
         (v) => v.week === id && v.lesson === letter,
       );
       const video = paused || candidates.find((v) => !state.seen[v.id]);
-      const kickoff = first && !paused && video === clips[0];
+      const intro = first && !paused && video === clips[0];
+      const step = intro ? state.warmup.step : null;
+      const kickoff = intro && !step;
+      const recap = candidates.length && !video;
       const section = letters.indexOf(letter);
       phase.textContent = "第 " + Number(week.no) + " 周 · " + letter + " 课";
       clock.textContent = kickoff
@@ -269,7 +345,7 @@
         : labels[section] + " " + [90, 90, 100, 80][section] + " 分钟";
       title.textContent = week.title;
       desc.textContent = kickoff
-        ? "跟着 Karpathy 切分文本，预测下一枚 token。"
+        ? "先看 14 分钟视频，试着预测下一个字符，再用小实验核对。"
         : candidates.length && !video
         ? "本课视频已看完。合上视频，试着回答本课问题。"
         : letter === "D"
@@ -284,7 +360,7 @@
           " 的 " +
           printTime(state.stops[paused.id]) +
           "。";
-      start.href = "#" + id + (kickoff ? "" : "-" + letter);
+      start.href = "#" + id + "-" + letter;
       primary.textContent = kickoff ? "开始第一课" : "继续 " + letter + " 课";
       watch.hidden = !video;
       if (video) {
@@ -296,9 +372,99 @@
           : "播放本段视频";
         watch.title = video.name + "　" + video.span;
       }
+      if (step) {
+        const titles = [
+          "看视频，找出输入和目标",
+          "补全下一词标签",
+          "运行第一次实验",
+          "对照损失和生成",
+          "写两句复述",
+          "从 34:53 接着看",
+        ];
+        start.href = "#w01-step" + step;
+        primary.textContent = "继续学习";
+        desc.textContent = titles[step - 1] + "。";
+        clock.textContent =
+          step === 6 ? "后 45 分钟" : "前 45 分钟 · 第 " + step + "/5 步";
+        const startTime = introTimes[step];
+        watch.hidden = !startTime;
+        if (startTime) {
+          watch.href = atSecond(video, startTime);
+          secondary.textContent = "播放 " + printTime(startTime) + " 起";
+        }
+      } else if (paused === clips[0]) {
+        start.href = "#w01-step" + segmentAt(state.stops[paused.id]);
+      } else if (recap) {
+        start.href = "#" + id + "-task" + letter;
+        primary.textContent = "复述并完成 " + letter + " 课";
+      } else if (video && (paused || video !== candidates[0])) {
+        start.href = "#" + video.route.replace("-q", "-v");
+        if (!paused) desc.textContent = "接着看 " + video.name + "。";
+      }
     }
     for (const link of all("[data-current]"))
       link.href = start.getAttribute("href");
+  }
+  function atSecond(clip, seconds) {
+    const url = new URL(clip.href);
+    url.searchParams.set("t", seconds + "s");
+    return url.href;
+  }
+  function paintPlace() {
+    for (const button of all("[data-place]")) {
+      const chosen =
+        Number(button.dataset.place) === state.warmup.step && !resumeClip();
+      button.setAttribute("aria-pressed", String(chosen));
+      button.title = chosen ? "取消这个续学位置" : "下次从这里继续";
+    }
+    const clip = clips[0];
+    const stop = state.warmup.preferred ? undefined : state.stops[clip.id];
+    const segment = segmentAt(stop);
+    for (const step of [1, 4]) {
+      const row = get("w01-step" + step);
+      const link = one(".intro-media a", row);
+      const current = segment === step;
+      const from = current ? stop : introTimes[step];
+      const until = step === 1 ? introTimes[4] : introTimes[6];
+      link.href = atSecond(clip, from);
+      one("span", link).textContent =
+        (current ? "续播 " : step === 1 ? "播放 " : "续看 ") +
+        printTime(from) +
+        "–" +
+        printTime(until);
+      one("[data-intro-stamp] span", row).textContent = current
+        ? "修改停点"
+        : "记录停点";
+    }
+    const last = one("#w01 .video-link");
+    const at = segment === 6 ? stop : introTimes[6];
+    last.href = atSecond(clip, at);
+    one(".timing", last).textContent = printTime(at) + "–42:13";
+  }
+  const restoreWarmup = setupWarmup(data, (draft, passed) => {
+    latestBeforeEdit();
+    state.warmup = { ...draft, step: passed ? 3 : 2, preferred: true };
+    writeState();
+    paintPlace();
+  });
+  get("labels").addEventListener("close", () => progress());
+  for (const button of all("[data-place]")) {
+    button.onclick = () => {
+      const step = Number(button.dataset.place);
+      const clear = button.getAttribute("aria-pressed") === "true";
+      change("warmup", "step", clear ? null : step);
+      paintPlace();
+      progress();
+      toast(
+        clear
+          ? "已取消续学位置"
+          : !canSave
+          ? "只在当前页面暂存"
+          : state.done.w01A || state.seen[clips[0].id]
+          ? "保留本页书签，首页继续未完成的内容"
+          : "已记下位置，可从首页继续",
+      );
+    };
   }
   function progress() {
     const last = resumeClip();
@@ -312,8 +478,27 @@
         : null;
     for (const el of all("[data-check]"))
       el.checked = !!state.done[el.dataset.check];
-    for (const el of all("[data-jump]"))
-      el.classList.toggle("complete", !!state.done[el.dataset.jump]);
+    for (const el of all("[data-jump]")) {
+      const done = !!state.done[el.dataset.jump];
+      el.classList.toggle("complete", done);
+      el.setAttribute(
+        "aria-label",
+        el.dataset.jump.at(-1) +
+          " 课，" +
+          el.lastElementChild.textContent +
+          (done ? "，已完成" : ""),
+      );
+    }
+    for (const counter of all("[data-video-count]")) {
+      const items = clips.filter(
+        (c) => c.week + c.lesson === counter.dataset.videoCount,
+      );
+      counter.textContent =
+        items.filter((c) => state.seen[c.id]).length +
+        "/" +
+        items.length +
+        " 段";
+    }
     for (const week of weeks) {
       const id = "w" + week.no;
       const mask = letters.map((k) => !!state.done[id + k]);
@@ -409,7 +594,7 @@
       one("span", button).textContent = label;
       button.classList.toggle("saved", stop !== undefined);
       button.setAttribute("aria-label", label + " " + clip.name);
-      const link = one("a", button.closest(".clip"));
+      const link = one(".video-link", button.closest(".clip"));
       const row = one('[data-video-row="' + clip.id + '"]');
       const inTable = one("td:nth-child(2) a", row);
       link.href = inTable.href = playback(clip);
@@ -432,6 +617,7 @@
         ? "标记看完"
         : "看完";
     }
+    paintPlace();
     filterVideos();
   }
   for (const btn of all("[data-seen]")) {
@@ -456,9 +642,10 @@
   let editingClip;
   const stamp = get("stamp"),
     stampInput = get("stamp-time");
-  for (const b of all("[data-stamp]")) {
+  for (const b of all("[data-stamp],[data-intro-stamp]")) {
     b.onclick = () => {
-      editingClip = clipsById.get(b.dataset.stamp);
+      const part = Number(b.dataset.introStamp);
+      editingClip = part ? clips[0] : clipsById.get(b.dataset.stamp);
       const start = clipStart(editingClip);
       get("stamp-name").textContent = editingClip.name;
       get("stamp-range").textContent =
@@ -466,7 +653,10 @@
       const current = state.stops[editingClip.id];
       stampInput.value = current === undefined ? "" : printTime(current);
       stampInput.placeholder =
-        "如 " + printTime(start + Math.min(120, editingClip.seconds - 1));
+        "如 " +
+        printTime(
+          (introTimes[part] || start) + Math.min(120, editingClip.seconds - 1),
+        );
       get("stamp-error").hidden = true;
       stampInput.removeAttribute("aria-invalid");
       get("clear-stamp").hidden = current === undefined;
@@ -518,7 +708,42 @@
         : "写笔记";
     }
     if (editing && document.activeElement !== get("quick-text"))
-      get("quick-text").value = state.notes[editing] || "";
+      get("quick-text").value = state[editing.field][editing.key] || "";
+  }
+  function replies(week) {
+    return [...questions.values()].filter(
+      (q) => q.week === week && state.responses[q.key]?.trim(),
+    );
+  }
+  function syncResponses() {
+    for (const a of all("[data-task],[data-entry]")) {
+      const key = a.dataset.task || a.dataset.entry;
+      const hasText = !!state.responses[key]?.trim();
+      a.classList.toggle("answered", hasText);
+      if (hasText)
+        a.setAttribute("aria-label", a.textContent + "，已写回答，点击修改");
+      else a.removeAttribute("aria-label");
+    }
+    for (const panel of all("[data-responses]")) {
+      const entries = replies(panel.dataset.responses);
+      panel.hidden = entries.length === 0;
+      one("summary", panel).textContent =
+        "已写 " + entries.length + " 份练习回答";
+      const list = one("div", panel);
+      list.replaceChildren();
+      for (const q of entries) {
+        const button = document.createElement("button");
+        button.type = "button";
+        const title = document.createElement("b"),
+          excerpt = document.createElement("span");
+        title.textContent = q.title;
+        excerpt.textContent = state.responses[q.key];
+        button.append(title, excerpt);
+        button.setAttribute("aria-haspopup", "dialog");
+        button.onclick = () => openNote(q.week, q.key);
+        list.append(button);
+      }
+    }
   }
   for (const note of all("[data-note]")) {
     note.addEventListener("input", () => {
@@ -526,27 +751,125 @@
       syncNotes();
     });
   }
-  for (const button of all("[data-quick-note]")) {
-    button.onclick = () => {
-      editing = button.dataset.quickNote;
-      const week = weeks[weekIds.indexOf(editing)];
-      get("quick-title").textContent =
-        "第 " + Number(week.no) + " 周　" + week.short;
-      get("quick-caption").textContent = week.focus;
-      get("quick-text").value = state.notes[editing] || "";
-      get("quick").showModal();
-      get("quick-text").focus();
-    };
+  function showQuestionContext(id, key) {
+    const context = get("quick-context");
+    context.replaceChildren();
+    if (key === id + "-gate") {
+      const index = Number(id.slice(1)) / 4 - 1;
+      const tasks = all(".gate-steps", get("review"))[index];
+      const panel = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "查看本关 3 项要求";
+      const list = document.createElement("ol");
+      for (const source of all("li", tasks)) {
+        const item = document.createElement("li");
+        item.textContent = source.textContent;
+        list.append(item);
+      }
+      panel.append(summary, list);
+      context.append(panel);
+      context.hidden = false;
+      return;
+    }
+    context.hidden = key !== id + "-observe";
+    if (context.hidden) return;
+    const old = state.responses[id + "-predict"];
+    if (old?.trim()) {
+      const prior = document.createElement("p");
+      prior.textContent = "我的预测　" + old;
+      context.append(prior);
+    }
+    const panel = one(".readout", get(id));
+    const title = document.createElement("b");
+    title.textContent = one(".sample-kind", panel).textContent;
+    context.append(title, one(".run-table", panel).cloneNode(true));
   }
+  function openNote(id, key) {
+    const question = questions.get(key);
+    const clip = question?.clip;
+    editing = question
+      ? { field: "responses", key }
+      : { field: "notes", key: id };
+    const week = weeks[weekIds.indexOf(id)];
+    const text = get("quick-text");
+    get("quick-title").textContent =
+      "第 " +
+      Number(week.no) +
+      " 周　" +
+      (question?.title || week.short + " · 周记");
+    get("quick-caption").textContent = question?.prompt || week.focus;
+    get("task-tools").hidden = !clip;
+    const reviewing = key === id + "-observe";
+    get("response-guide").hidden = !question || reviewing;
+    showQuestionContext(id, key);
+    const check = get("task-solution");
+    check.open = false;
+    check.hidden = !clip;
+    one("p", check).textContent = clip?.explanation || "";
+    if (clip) {
+      get("task-answer").href = "#" + clip.answer;
+      get("task-lab").href =
+        "#" + id + (clip.answer.endsWith("-d") ? "-D" : "-C");
+      get("task-lab").lastChild.textContent = clip.answer.endsWith("-d")
+        ? "独立作业"
+        : "动手实验";
+    }
+    text.placeholder = reviewing
+      ? "记下数字，再试着解释。这份观察会单独保存在「学习笔记」里。"
+      : question
+      ? "写下你的想法，或先记一个没想明白的地方。"
+      : "记录一个预测、一组结果、一个还没想通的问题。";
+    text.value = state[editing.field][editing.key] || "";
+    get("quick").showModal();
+    text.focus();
+    text.setSelectionRange(text.value.length, text.value.length);
+    text.scrollTop = text.scrollHeight;
+    const pad = one(".pad", get("quick"));
+    // Leave the table above the answer, but don't focus a field outside a short screen.
+    pad.scrollTop = Math.max(
+      0,
+      text.offsetTop + text.offsetHeight + 12 - pad.clientHeight,
+    );
+  }
+  let solutionVisit = null;
+  get("task-answer").onclick = (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    solutionVisit = { to: event.currentTarget.hash, key: editing.key };
+  };
+  get("return-task").onclick = () => {
+    const q = questions.get(solutionVisit.key);
+    window.addEventListener("hashchange", () => openNote(q.week, q.key), {
+      once: true,
+    });
+    history.back();
+  };
+  for (const button of all("[data-quick-note]"))
+    button.onclick = () => openNote(button.dataset.quickNote);
   get("quick-text").oninput = (e) => {
     if (editing) {
-      change("notes", editing, e.target.value);
-      syncNotes();
+      change(editing.field, editing.key, e.target.value || null);
+      if (editing.field === "notes") syncNotes();
     }
   };
+  one(".primary", get("quick")).addEventListener("click", () => {
+    if (
+      editing?.key === "w01-first" &&
+      get("quick-text").value.trim() &&
+      !state.done.w01A
+    ) {
+      change("warmup", "step", 6);
+      paintPlace();
+      progress();
+      if (canSave) toast("复述已保存，下次从 34:53 续看");
+    }
+  });
   get("quick").addEventListener("close", () => {
+    if (get("quick").open) return;
     editing = null;
+    get("quick-context").replaceChildren();
     syncNotes();
+    syncResponses();
   });
   function download(name, text, type) {
     const file = new Blob([text], { type });
@@ -606,7 +929,30 @@
             (state.answers[id] === q.dataset.correct ? "已答对" : "还需复盘"),
         );
       }
-      lines.push("", state.notes[id] || "（本周尚无笔记）", "");
+      if (id === "w01" && state.warmup.labels) {
+        const { labels, target, shape } = state.warmup;
+        lines.push(
+          "",
+          "### 热身 · 我的预测",
+          "",
+          "标签 " + labels,
+          "等号的目标 " + (target || "未填"),
+          "logits 形状 " + (shape || "未填"),
+          "",
+        );
+      }
+      for (const q of replies(id)) {
+        lines.push(
+          "",
+          "### " + q.title,
+          "",
+          q.prompt,
+          "",
+          state.responses[q.key],
+          "",
+        );
+      }
+      lines.push("", "### 周记", "", state.notes[id] || "（本周尚无笔记）", "");
     }
     download(
       "LLM-Infra-周记.md",
@@ -645,7 +991,9 @@
             count +
             " 个已完成课次、" +
             notes +
-            " 份周记。导入将替换当前浏览器的学习记录，是否继续？",
+            " 份周记、" +
+            Object.keys(imported.responses).length +
+            " 份练习回答。导入将替换当前浏览器的学习记录，是否继续？",
         )
       )
         return;
@@ -660,6 +1008,8 @@
     }
   };
   function renderState() {
+    restoreWarmup(state.warmup);
+    syncResponses();
     paintQuizzes();
     syncNotes();
     paintClips();
@@ -769,7 +1119,8 @@
   }
   window.addEventListener("scroll", observeScroll, { passive: true });
   window.addEventListener("resize", observeScroll);
-  function go() {
+  function go(event) {
+    if (event) one("dialog[open]")?.close();
     const [id, place] = (location.hash.slice(1) || "home").split("-");
     active = Object.hasOwn(data.titles, id) ? id : "home";
     menu(false, false);
@@ -780,7 +1131,12 @@
     get("crumb").textContent = data.titles[active];
     document.title = data.titles[active] + " · 大模型系统学习手册";
     get("source").href = data.docs[active];
-    let target = null;
+    let target = place ? get(active + "-" + place) : null;
+    if (target && !page.contains(target)) target = null;
+    const returning = solutionVisit?.to === location.hash && !!target;
+    get("return-task").hidden = !returning;
+    if (returning) target.after(get("return-task"));
+    else solutionVisit = null;
     if (place === "code" && /^s\d{2}$/.test(active)) {
       const panel = get("code-" + active);
       panel.open = true;
@@ -789,8 +1145,17 @@
       if (place === "notes") target = get("note" + active);
       if (letters.includes(place)) target = get(active + place);
     }
-    if (target) focusAt(target);
-    else {
+    const previous = event && history.state?.guide;
+    if (previous && previous.hash === location.hash) {
+      const from = page.querySelectorAll("a, button, textarea")[previous.index];
+      (from || get("book")).focus({ preventScroll: true });
+      window.scrollTo({ top: previous.y, behavior: "instant" });
+      if (from && previous.width !== innerWidth)
+        from.scrollIntoView({ block: "center" });
+    } else if (target) {
+      focusAt(target);
+      openActivity(target);
+    } else {
       window.scrollTo({ top: 0, behavior: "instant" });
       const title = one("h1", page);
       title.tabIndex = -1;
@@ -802,15 +1167,49 @@
   }
   function follow(hash) {
     if (hash === location.hash) go();
-    else location.hash = hash;
+    else {
+      // Browser Back should land beside the exact task, even within a long lesson.
+      try {
+        const index = all("a, button, textarea", get(active)).indexOf(
+          document.activeElement,
+        );
+        history.replaceState(
+          {
+            guide: {
+              hash: location.hash,
+              y: window.scrollY,
+              width: innerWidth,
+              index,
+            },
+          },
+          "",
+        );
+      } catch {
+        /* Some file viewers disable history state. Hash routes still work. */
+      }
+      location.hash = hash;
+    }
+  }
+  function openActivity(link) {
+    const d = link.dataset;
+    if (d.task) {
+      const clip = clipsById.get(d.task);
+      openNote(clip.week, clip.id);
+    } else if (d.write) openNote(d.write, d.entry);
+    else if (link.hasAttribute("data-labels")) get("labels").showModal();
+    else if (d.starter || link.hasAttribute("data-root"))
+      openWorkspace(d.starter);
+    else return false;
+    return true;
   }
   window.addEventListener("hashchange", go);
   document.addEventListener("click", (e) => {
     const link = e.target.closest('a[href^="#"]');
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    if (link.closest("#finder")) get("finder").close();
+    link.closest("dialog")?.close();
     if (link.closest("#aside")) menu(false, false);
+    if (openActivity(link)) return;
     if (link.classList.contains("skip")) {
       focusAt(get("book"));
       return;
@@ -823,18 +1222,208 @@
       follow("#" + t.slice(0, 3) + "-" + t[3]);
     };
   }
+  // The clone can be renamed or moved. A server URL never tells us the reader's disk path.
+  function projectDirectory() {
+    if (location.protocol !== "file:") return null;
+    try {
+      const root = new URL("./", document.baseURI);
+      if (
+        root.protocol !== "file:" ||
+        /[\0\r\n]/.test(decodeURIComponent(root.pathname))
+      )
+        return null;
+      return root;
+    } catch {
+      return null;
+    }
+  }
+  const root = projectDirectory();
+  const local = !!root;
+  const windows = local
+    ? !!root.hostname || /^\/[a-z]:\//i.test(root.pathname)
+    : /^Win/.test(navigator.platform);
+  // Preserve URL escaping for editors. Decode only when showing a native file name.
+  function editorPath(path) {
+    const file = new URL(path, root);
+    return (file.hostname ? "//" + file.hostname : "") + file.pathname;
+  }
+  function localPath(path) {
+    if (!local) return path;
+    const name = decodeURIComponent(editorPath(path));
+    return windows
+      ? name.replace(/^\/(?=[a-z]:\/)/i, "").replaceAll("/", "\\")
+      : name;
+  }
+  function enterDirectory() {
+    const dir = localPath("./");
+    return windows
+      ? "Set-Location -LiteralPath '" +
+          dir.replaceAll("'", "''") +
+          "' -ErrorAction Stop"
+      : "cd '" + dir.replaceAll("'", "'\\''") + "'";
+  }
+  function withDirectory(lines) {
+    if (!windows) return [enterDirectory(), ...lines].join(" &&\n");
+    // Windows PowerShell 5.1 does not have &&. Stop if any command fails.
+    const steps = lines.join("\n  if (-not $?) { return }\n  ");
+    return "& {\n  " + enterDirectory() + "\n  " + steps + "\n}";
+  }
+  if (local) {
+    get("run-instruction").textContent =
+      "复制含路径命令，在" +
+      (windows ? " PowerShell " : "终端") +
+      "中粘贴并回车。它会先进入";
+  }
+  function localTools(dialog, path, line) {
+    const fullPath = localPath(path);
+    const copy = one("[data-copy-path]", dialog);
+    if (!local) one("span", copy).textContent = "复制相对路径";
+    copy.onclick = () => copyText(copy, fullPath);
+    for (const editor of all("[data-editor]", dialog)) {
+      editor.hidden = !local;
+      if (!local) continue;
+      const name = editorPath(path);
+      editor.href =
+        editor.dataset.editor + "://file" + name + (line ? ":" + line : "");
+      editor.title = "在 " + editor.textContent.trim() + " 打开 " + fullPath;
+    }
+  }
+  const assignmentWeek = get("assignment-week");
+  assignmentWeek.onchange = () => openWorkspace(assignmentWeek.value);
+  get("choose-starter").onclick = () => get("starter-file").click();
+  get("starter-file").onchange = async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    event.target.value = "";
+    const status = get("index-status");
+    if (file.name !== "my_lab.py" || file.size > 1_000_000) {
+      status.textContent = "请选择 labs 目录下的 my_lab.py。";
+      return;
+    }
+    try {
+      // Keep line numbers only in this tab. The file is never evaluated, saved or sent.
+      const lines = (await file.text()).split(/\r?\n/);
+      const positions = weekIds.map(
+        (id) =>
+          lines.findIndex((line) =>
+            new RegExp("^def\\s+" + id + "\\s*\\(").test(line),
+          ) + 1,
+      );
+      if (!positions.every(Boolean)) {
+        status.textContent = "没有找到完整的 12 个作业函数，原定位未更改。";
+        return;
+      }
+      weeks.forEach((week, i) => {
+        week.starter.line = positions[i];
+      });
+      status.textContent = "已按当前作业定位，行号仅在此页面有效。";
+      if (get("workspace").open && !get("assignment").hidden)
+        openWorkspace(assignmentWeek.value);
+    } catch {
+      status.textContent = "读取失败，原定位未更改。";
+    }
+  };
+  function openWorkspace(id) {
+    if (id === "current")
+      id = weekIds.find((w) => !state.done[w + "D"]) || weekIds[0];
+    const week = weeks[weekIds.indexOf(id)];
+    const path = week ? "labs/my_lab.py" : "./";
+    const dialog = get("workspace");
+    get("workspace-title").textContent = week
+      ? "第 " + Number(week.no) + " 周 · 独立作业"
+      : "学习包根目录";
+    get("assignment").hidden = !week;
+    get("workspace-task").hidden = !week;
+    get("reindex").hidden = !week || !local;
+    if (week) {
+      assignmentWeek.value = id;
+      get("workspace-task").href = "#" + id + "-D";
+      get("assignment-name").textContent = week.starter.signature;
+      get("assignment-text").textContent = week.starter.prompt;
+    }
+    get("workspace-instructions").textContent = week
+      ? "在 my_lab.py 里替换本题的 raise NotImplementedError。"
+      : "这里是 index.html 和 labs 文件夹所在的目录。";
+    if (!local) {
+      get("workspace-instructions").textContent +=
+        "网页中显示仓库相对路径。双击本地 index.html 可获取实际路径和编辑器入口。";
+    }
+    get("workspace-path").textContent = localPath(path);
+    get("working-directory").hidden = !!week || !local;
+    get("cd-command").textContent = local ? enterDirectory() : "";
+    get("workspace-help").href = week ? "#labs-tests" : "#labs-start";
+    one("span", get("workspace-help")).textContent = week
+      ? "自测说明"
+      : "首次运行说明";
+    localTools(dialog, path, week?.starter.line);
+    if (!dialog.open) dialog.showModal();
+  }
+
   const preview = get("preview");
-  function openPreview(path) {
+  function openPreview(path, line, label, alternate, swapped = false) {
+    const source = data.files[path];
+    const body = get("previewbody");
+    const pre = body.parentElement;
+    const toggle = get("compare-run");
+    toggle.hidden = !alternate?.peer;
+    if (alternate?.peer) {
+      toggle.textContent =
+        "切换到" + (swapped ? alternate.currentRun : alternate.toggle);
+      toggle.onclick = () =>
+        openPreview(
+          swapped ? alternate.file : alternate.peer,
+          Number(swapped ? alternate.line : alternate.peerLine),
+          label,
+          alternate,
+          !swapped,
+        );
+    }
     get("previewname").textContent = path;
-    get("previewbody").textContent = data.files[path] || "";
-    preview.showModal();
-    get("previewbody").parentElement.scrollTo(0, 0);
+    const type = path.startsWith("examples/") ? "随附样例" : "源码预览";
+    get("preview-context").textContent = [
+      type,
+      label,
+      line && "第 " + line + " 行",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    localTools(preview, path, line);
+    let mark;
+    if (line) {
+      const lines = source.split("\n");
+      mark = document.createElement("mark");
+      mark.textContent = lines[line - 1];
+      const above = lines.slice(0, line - 1);
+      const below = lines.slice(line);
+      let header = "";
+      if (above.length && path.endsWith(".csv")) {
+        header = document.createElement("span");
+        header.className = "csv-head";
+        header.textContent = above.shift() + "\n";
+      }
+      body.replaceChildren(
+        header,
+        above.length ? above.join("\n") + "\n" : "",
+        mark,
+        below.length ? "\n" + below.join("\n") : "",
+      );
+    } else body.textContent = source;
+    if (!preview.open) preview.showModal();
+    preview.scrollTop = 0;
+    // Measure within the scroll container, independent of the previous file's scroll offset.
+    pre.scrollLeft = 0;
+    pre.scrollTop = mark ? mark.offsetTop - pre.clientHeight * 0.22 : 0;
   }
   for (const a of all("[data-file]")) {
     a.onclick = (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
-      openPreview(a.dataset.file);
+      openPreview(
+        a.dataset.file,
+        Number(a.dataset.line),
+        a.dataset.field,
+        a.dataset,
+      );
     };
   }
   get("close").onclick = () => preview.close();
@@ -852,33 +1441,65 @@
     });
     for (const b of all("[data-close]", d)) b.onclick = () => d.close();
   }
+  async function copyText(button, content, message = "路径已复制") {
+    try {
+      await navigator.clipboard.writeText(content);
+    } catch {
+      // A file: reader may have no clipboard permission. Keep the full command selectable.
+      const field = get("manual-copy");
+      field.value = content;
+      get("copy-fallback").showModal();
+      field.select();
+      return;
+    }
+    const label = one("span", button) || button;
+    const original = (button.dataset.original ||= label.textContent);
+    label.textContent = "已复制";
+    button.classList.add("copied");
+    if (!button.closest("dialog")) toast(message);
+    clearTimeout(button.feedbackTimer);
+    button.feedbackTimer = setTimeout(() => {
+      button.classList.remove("copied");
+      label.textContent = original;
+    }, 1500);
+  }
   for (const b of all(".copy")) {
-    b.addEventListener("click", async () => {
-      const code = one("code", b.closest(".cmd,.inline-source"));
-      try {
-        await navigator.clipboard.writeText(code.textContent.trim());
-        toast(
-          code.classList.contains("language-python")
-            ? "完整代码已复制"
-            : "命令已复制",
+    const block = b.closest(".cmd,.inline-source");
+    const code = one("code", block);
+    const content = () => code.textContent.trim();
+    const python = code.classList.contains("language-python");
+    b.onclick = () =>
+      copyText(b, content(), python ? "完整代码已复制" : "命令已复制");
+    const script =
+      code.classList.contains("language-bash") &&
+      content()
+        .split("\n")
+        .every(
+          (line) =>
+            /^python3(?:\.12)? /.test(line) ||
+            line === "source .venv/bin/activate",
         );
-        const text = one("span", b) || b;
-        text.textContent = "已复制";
-        b.classList.add("copied");
-        clearTimeout(b.feedbackTimer);
-        b.feedbackTimer = setTimeout(() => {
-          b.classList.remove("copied");
-          text.textContent = one("span", b) ? "复制" : "复制代码";
-        }, 1500);
-      } catch {
-        const r = document.createRange();
-        r.selectNodeContents(code);
-        const selected = window.getSelection();
-        selected.removeAllRanges();
-        selected.addRange(r);
-        toast("内容已选中，可用系统复制快捷键");
-      }
-    });
+    if (!script) continue;
+    if (windows) {
+      code.textContent = code.textContent
+        .replace(/^python3\.12 /gm, "py -3.12 ")
+        .replace(
+          /^source \.venv\/bin\/activate$/gm,
+          ".\\.venv\\Scripts\\Activate.ps1",
+        )
+        .replace(/^python3 /gm, "python ");
+    }
+    if (local) {
+      const withPath = document.createElement("button");
+      withPath.type = "button";
+      withPath.className = "with-path";
+      withPath.textContent = "复制含路径命令";
+      const command = withDirectory(content().split("\n"));
+      withPath.title = command;
+      withPath.onclick = () =>
+        copyText(withPath, command, "已复制目录和命令，可在终端粘贴");
+      block.prepend(withPath);
+    }
   }
   function checkOverflows() {
     for (const el of all(
@@ -937,6 +1558,13 @@
     const id = "w" + week.no,
       first = one('[data-page="' + id + '"]');
     entries.push({
+      name: "my_lab.py · " + id + " " + week.short,
+      kind: "独立作业",
+      to: id + "-starter",
+      more:
+        "labs/my_lab.py " + week.starter.signature + " " + week.starter.prompt,
+    });
+    entries.push({
       name: week.title,
       kind: "第 " + Number(week.no) + " 周",
       to: id,
@@ -974,13 +1602,20 @@
         one('[data-page="' + solution + '"]').textContent,
     });
   }
-  for (const clip of clips)
+  for (const clip of clips) {
     entries.push({
       name: clip.name,
       kind: "视频 · " + clip.week.toUpperCase() + " " + clip.lesson,
       to: clip.week + "-" + clip.lesson,
       more: clip.span,
     });
+    entries.push({
+      name: clip.task,
+      kind: "课后题 · " + clip.week.toUpperCase() + " " + clip.lesson,
+      to: clip.route,
+      more: clip.prompt + " " + clip.name,
+    });
+  }
   for (const [slug, title] of Object.entries(data.titles)) {
     if (!/^[ws]\d{2}$/.test(slug))
       entries.push({

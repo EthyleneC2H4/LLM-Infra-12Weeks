@@ -273,7 +273,7 @@ pre code {
   list-style: none;
   margin-top: 1rem;
 }
-.walkthrough li {
+.walkthrough > ol > li {
   display: grid;
   grid-template-columns: 6.4rem 1fr;
   gap: 1.25rem;
@@ -281,10 +281,10 @@ pre code {
   padding: 0.75rem 0;
   border-bottom: 1px solid var(--separator);
 }
-.walkthrough li > div {
+.walkthrough > ol > li > div {
   min-width: 0;
 }
-.walkthrough li p {
+.walkthrough > ol > li p {
   margin: 0.2rem 0 0.1rem;
   color: var(--muted);
   font-size: 0.94rem;

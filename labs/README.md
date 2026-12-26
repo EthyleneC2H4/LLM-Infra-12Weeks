@@ -6,17 +6,16 @@
 
 ## 开始运行
 
-若在仓库上一级，先进入解压或克隆后的文件夹。已在仓库里可跳过第一行。之后每周命令都从学习包根目录执行。
+在解压或克隆后的文件夹里打开终端。看到 `index.html` 和 `labs/` 就到了学习包根目录，文件夹叫什么都可以。本地双击 [index.html](../index.html) 后可用“复制含路径命令”，自动切到实际目录。通过浏览器访问托管的网页时，请先在终端进入自己的克隆目录。
 
 ```bash
-cd LLM-Infra-12Weeks
 python3 -c "import torch; print(torch.__version__, torch.distributed.is_gloo_available())"
 python3 labs/run.py 01
 ```
 
 本机测试环境是 Python 3.12.0、PyTorch 2.11.0、macOS arm64，Gloo 可用。[默认运行记录](../examples/w01/w01-base.json) 里的 `env` 可作对照。若能看到形状和配对结果，直接回到周指南。**已有可用环境就跳过安装。**
 
-如果缺少 PyTorch，在学习包里建立独立环境。下例需要本机已安装 Python 3.12。安装时需要网络和磁盘空间。[PyTorch 官方安装说明](https://pytorch.org/get-started/locally/)
+如果缺少 PyTorch，可用 Python 3.12 建立独立环境。安装时需要网络和磁盘空间。[PyTorch 官方安装说明](https://pytorch.org/get-started/locally/)
 
 ```bash
 python3.12 -m venv .venv
@@ -24,6 +23,8 @@ source .venv/bin/activate
 python3 -m pip install -r labs/requirements.txt
 python3 labs/run.py 01
 ```
+
+终端命令按 macOS 和 Linux 编写。Windows 本地打开交互指南时，核心 Python 命令会切换为 PowerShell 写法。直接读 Markdown 时，可用 `py -3.12 -m venv .venv` 建立环境，运行 `.\.venv\Scripts\Activate.ps1` 激活后用 `python` 代替 `python3`。如果不能激活，直接用 `.\.venv\Scripts\python.exe` 安装依赖并运行脚本。每次新开终端，请确认在使用装过依赖的 Python 环境。
 
 ## 基准、改变量、独立测试
 
@@ -152,7 +153,7 @@ done
 
 ## 常见卡点
 
-- **找不到 labs/run.py**　从仓库上一级运行 `python3 LLM-Infra-12Weeks/labs/run.py 01`，或先切到学习包目录。
+- **找不到 labs/run.py**　在包含 `index.html` 的目录中运行 `python3 labs/run.py 01`，或从本地指南复制含路径命令。
 - **第 7 周 Gloo 不可用**　在已激活的 Python 环境检查 `torch.distributed.is_available()` 和 `torch.distributed.is_gloo_available()`。换用带 Gloo 的官方 PyTorch 构建。等待排查时先算 2+6 的手算题，保留真跑为待验收。
 - **第 9 或 10 周结果不一样**　先看报告里的 `seed` 和 `base_steps`。运行 `python3 labs/run.py 03` 恢复默认基座，再重跑。输出数值的低位可能随版本与运行环境改变。
 - **第 12 周输出异常** 先按 `request`、`input_tokens`、`concurrency`、`run` 四个字段配对。检查 `token_count` 后才比较时间。长输入的文本质量不在这个实验的考核范围内。

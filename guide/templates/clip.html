@@ -1,12 +1,13 @@
 {% from "icons.html" import icon %}
-<li class="clip" data-clip-key="{{ clip.id }}">
-  <a href="{{ clip.href }}" target="_blank" rel="noopener noreferrer">
+<li class="clip" id="{{ clip.route|replace('-q', '-v') }}" tabindex="-1" data-clip-key="{{ clip.id }}">
+  <a class="video-link" href="{{ clip.href }}" target="_blank" rel="noopener noreferrer">
     <span class="playicon">{{ icon('play') }}</span>
     <span class="vname">{{ clip.name }}</span>
     <span class="timing">{{ clip.span }}</span>
   </a>
   <div class="cue">{{ cue }}</div>
   <div class="clip-actions">
+    <a id="{{ clip.route }}" class="clip-task" href="#{{ clip.route }}" data-task="{{ clip.id }}" aria-haspopup="dialog">{{ icon('exercise') }}{{ clip.task }}</a>
     <button type="button" data-stamp="{{ clip.id }}">{{ icon('clock') }}<span>记录停点</span></button>
     <button type="button" data-seen="{{ clip.id }}" aria-pressed="false" aria-label="标记已看完 {{ clip.name }}">{{ icon('check') }}<span>标记看完</span></button>
   </div>

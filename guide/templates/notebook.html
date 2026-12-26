@@ -1,7 +1,7 @@
 {% from 'icons.html' import icon %}
 <div class="page-head">
   <h1>学习笔记</h1>
-  <p>每周留一份观察记录。课堂里随时可以记一笔，回来后从这里继续。</p>
+  <p>每道题的回答都会按周收在这里。展开可继续作答，周记留给自己的总结。</p>
 </div>
 <div class="notebook-tools">
   <button class="primary export">{{ icon('download') }}导出 Markdown</button>
@@ -16,7 +16,8 @@
     <h2><a href="#w{{ w.no }}-notes"><span>第 {{ w.no|int }} 周</span>{{ w.short }}</a></h2>
     <p class="note-summary">还没有笔记</p>
     <button class="subtle" data-quick-note="w{{ w.no }}">{{ icon("exercise") }}<span>写笔记</span></button>
+    <details class="responses" data-responses="w{{ w.no }}" hidden><summary></summary><div></div></details>
   </section>
   {% endfor %}
 </div>
-<p class="tiny">Markdown 适合阅读。JSON 备份包含 48 个课次的勾选、各段视频标记、停点、预测题选择和周记，可在新设备恢复。导入前会核对内容并请你确认。</p>
+<p class="tiny">Markdown 适合阅读。JSON 备份包含课次勾选、视频标记和停点、热身进度、练习回答、预测题选择和周记，可在新设备恢复。导入前会核对内容并请你确认。</p>

@@ -1,13 +1,65 @@
 {% from "icons.html" import icon %}
 <section class="walkthrough" id="begin" tabindex="-1">
-  <h3>先上 45 分钟</h3>
-  <p>这段是 A 课的前半节。先看代码，暂停做预测，再回到视频。</p>
+  <h3>前 45 分钟 · 试着预测下一个字符</h3>
+  <p>先看 14 分钟，再填标签、跑实验。用书签记学习步骤，用“记录停点”记原片时间。</p>
   <ol>
-    <li><time>00–15 分</time><div><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY&amp;t=472s" target="_blank" rel="noopener noreferrer">{{ icon("play") }}播放 07:52–22:11</a><p>看到数据分批结束就暂停。原文是怎样变成一对输入与目标的？</p></div></li>
-    <li><time>15–20 分</time><div>补全 <code>^4082=4082;</code> 的下一词标签。预测等号位置的目标，再写出 logits 的形状。</div></li>
-    <li><time>20–29 分</time><div>在学习包根目录运行第一周实验，检查 <code>pairs</code> 第六项与 <code>future_change_max_abs</code>。{{ command|safe }}</div></li>
-    <li><time>29–42 分</time><div><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY&amp;t=1331s" target="_blank" rel="noopener noreferrer">{{ icon("play") }}续看 22:11–34:53</a><p>找出损失和生成各自怎样使用 logits。</p></div></li>
-    <li><time>42–45 分</time><div>合上视频，用两句话解释输入和目标为什么错开一位。</div></li>
+    <li id="w01-step1" tabindex="-1">
+      <button type="button" data-place="1" aria-pressed="false" aria-label="下次从 00–15 分继续">{{ icon("bookmark") }}00–15 分</button>
+      <div>
+        <div class="intro-media">
+          <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY&amp;t=472s" target="_blank" rel="noopener noreferrer">{{ icon("play") }}<span>播放 07:52–22:11</span></a>
+          <button type="button" data-intro-stamp="1" aria-haspopup="dialog">{{ icon("clock") }}<span>记录停点</span></button>
+        </div>
+        <p>看到数据分批结束就暂停。原文是怎样变成一对输入与目标的？</p>
+      </div>
+    </li>
+    <li id="w01-step2" tabindex="-1">
+      <button type="button" data-place="2" aria-pressed="false" aria-label="下次从 15–20 分继续">{{ icon("bookmark") }}15–20 分</button>
+      <div>
+        <a id="w01-labels" href="#w01-labels" data-labels aria-haspopup="dialog">{{ icon("exercise") }}动手填标签与形状</a>
+        <p>补全 <code>^4082=4082;</code> 的标签，预测等号位置的目标，再写出 logits 的形状。<a href="labs/tiny.py" data-find="def targets(">查看切片代码</a></p>
+      </div>
+    </li>
+    <li id="w01-step3" tabindex="-1">
+      <button type="button" data-place="3" aria-pressed="false" aria-label="下次从 20–29 分继续">{{ icon("bookmark") }}20–29 分</button>
+      <div>
+        <a href="labs/training.py" data-find="def w01(">{{ icon("code") }}第一周实验源码</a>
+        <p><span id="run-instruction">执行下方命令前，请在终端中进入本地</span><a href="#labs-root" data-root aria-haspopup="dialog">学习包目录</a>。请核对样例中的
+          <a href="examples/w01/w01-base.json" data-find="5 =→" data-field="pairs[5]">pairs 第 6 项</a> 和
+          <a href="examples/w01/w01-base.json" data-find="future_change_max_abs" data-field="future_change_max_abs">future_change_max_abs</a>。</p>
+        {{ command|safe }}
+        <div class="step-links">
+          <a href="examples/w01/w01-base.json" data-find="&quot;result&quot;:">{{ icon("data") }}查看完整样例</a>
+          <a href="#labs-start">{{ icon("help") }}配置实验环境</a>
+        </div>
+        <details class="run-help">
+          <summary>第一次用终端，或命令报错了？</summary>
+          <p>macOS 和 Linux 打开终端，Windows 打开 PowerShell。执行后看到 <code>已写入 results/w01-base.json</code>，就可以向上查看同一窗口的输出。</p>
+          <p>出现 <code>ModuleNotFoundError</code> 且缺少 torch，先看<a href="#labs-start">安装步骤</a>。找不到 <code>labs/run.py</code> 时，确认终端当前目录里有 <code>index.html</code> 和 <code>labs/</code>。</p>
+          <p>暂时不能运行也可以用<a href="examples/w01/w01-base.json" data-find="5 =→">随附样例</a>先学会读表，再到 C 课亲自运行。</p>
+        </details>
+      </div>
+    </li>
+    <li id="w01-step4" tabindex="-1">
+      <button type="button" data-place="4" aria-pressed="false" aria-label="下次从 29–42 分继续">{{ icon("bookmark") }}29–42 分</button>
+      <div>
+        <div class="intro-media">
+          <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY&amp;t=1331s" target="_blank" rel="noopener noreferrer">{{ icon("play") }}<span>续看 22:11–34:53</span></a>
+          <button type="button" data-intro-stamp="4" aria-haspopup="dialog">{{ icon("clock") }}<span>记录停点</span></button>
+        </div>
+        <p>对照 <a href="labs/tiny.py" data-find="def loss(">损失函数 loss</a> 和 <a href="labs/tiny.py" data-find="def stream(">生成循环 stream</a>，找出它们各自怎样使用 logits。</p>
+      </div>
+    </li>
+    <li id="w01-step5" tabindex="-1">
+      <button type="button" data-place="5" aria-pressed="false" aria-label="下次从 42–45 分继续">{{ icon("bookmark") }}42–45 分</button>
+      <div>
+        <div class="step-links">
+          <a href="#w01-notes" data-write="w01" data-entry="w01-first" data-topic="热身 · 两句复述" data-prompt="用两句话解释输入和目标为什么错开一位。" aria-haspopup="dialog">{{ icon("notes") }}写下两句复述</a>
+          <a href="#s01-ab">{{ icon("book") }}核对错位图</a>
+        </div>
+        <p>合上视频，解释输入和目标为什么错开一位。</p>
+      </div>
+    </li>
   </ol>
-  <div class="resume-line"><span>后半节从这里继续</span><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY&amp;t=2093s" target="_blank" rel="noopener noreferrer">{{ icon('play') }}34:53–42:13</a></div>
+  <div class="resume-line"><span>今天只学 45 分钟？</span><button type="button" data-place="6" aria-pressed="false">{{ icon('bookmark') }}下次从 34:53 续看</button></div>
 </section>

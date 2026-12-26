@@ -1,0 +1,20 @@
+{% from "icons.html" import icon %}
+{% if key=="D" and gate %}
+  <section class="gate-callout" aria-label="阶段验收">
+    <h3>{{ icon('review') }}第 {{ gate }} 关 · {{ ['训练与后训练','计算与分布式','推理与服务'][gate-1] }}</h3>
+    <p>把 D 课的后半段留给验收。{{ ['用新种子复现恢复实验，再检查倒序标签。','算算矩阵的读写量，解释梯度加权和模型切分。','估算缓存、复算首字延迟，用自己的数据完成一页报告。'][gate-1] }}</p>
+    <div class="step-links">
+      <a href="#review-gate{{ gate }}">完成 3 项验收 {{ icon('arrow') }}</a>
+      {% if gate==3 %}<a href="#review-report">一页报告模板</a>{% endif %}
+      <a href="#s{{ no }}-more">验收示范</a>
+    </div>
+  </section>
+{% endif %}
+<div class="lesson-end" id="w{{ no }}-{{ 'finish' if key=='D' else 'end'+key }}" tabindex="-1">
+  <label class="check"><input type="checkbox" data-check="w{{ no }}{{ key }}"><span>{{ task }}</span></label>
+  {% if key=='D' %}
+    <a href="#w{{ no }}-notes" class="advance">整理本周笔记 {{ icon("arrow") }}</a>
+  {% else %}
+    <a href="#w{{ no }}-{{ next }}" class="advance">下一课 · {{ next }} {{ {"B":"精听与复述","C":"对照实验","D":"独立练习"}[next] }} {{ icon("arrow") }}</a>
+  {% endif %}
+</div>

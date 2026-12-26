@@ -38,7 +38,7 @@
       <a class="pathrow" href="#w{{ w.no }}">
         <span class="topic-glyph" aria-hidden="true">{% include 'mini.html' %}</span>
         <div class="topic-name"><b>{{ w.title }}</b><span>{{ w.focus }}</span></div>
-        <span class="time"><span class="row-number">第 {{ w.no|int }} 周</span>{{ icon('clock') }}{{ w.duration }}</span>
+        <span class="time" title="本周视频时长，含实验与练习共 6 小时"><span class="row-number">第 {{ w.no|int }} 周</span>{{ icon('video') }}<span class="sr-only">视频时长</span>{{ w.duration }}</span>
         <span class="topic-progress" aria-label="本周进度">{% for k in 'ABCD' %}<i data-unit="w{{w.no}}{{k}}"></i>{% endfor %}</span>
       </a>
       <a class="jump-answer" href="#s{{ w.no }}" aria-label="第 {{ w.no }} 周练习与题解">{{ icon('code') }}<span>题解</span></a>

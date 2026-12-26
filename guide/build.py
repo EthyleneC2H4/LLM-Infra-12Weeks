@@ -11,9 +11,18 @@ from html import escape
 from io import StringIO
 from pathlib import Path
 
+from activities import QUESTIONS
 from bs4 import BeautifulSoup, NavigableString
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from lesson_links import (
+    anchor_sections,
+    connect_lessons,
+    connect_review,
+    locate_files,
+    starter_info,
+)
 from markdown_it import MarkdownIt
+from observations import HAND_CHECKS, lab_info
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -84,9 +93,10 @@ def read_page(path, files):
             a["target"] = "_blank"
             a["rel"] = "noopener noreferrer"
             continue
-        ref = posixpath.normpath(posixpath.join(posixpath.dirname(path), href))
+        location, _, fragment = href.partition("#")
+        ref = posixpath.normpath(posixpath.join(posixpath.dirname(path), location))
         if ref == "index.html":
-            a["href"] = "#home"
+            a["href"] = "#" + (fragment or "home")
         elif ref in ROUTES:
             a["href"] = "#" + ROUTES[ref]
         else:
@@ -137,6 +147,12 @@ def parse_clips(video_page):
         for field in cells[3].get_text(strip=True).split(":"):
             duration = duration * 60 + int(field)
         key = href.split("?v=")[1].replace("&t=", "_")
+        answer, prompt, explanation = QUESTIONS[key]
+        task = cells[4].a
+        route = f"{unit.lower()}-q{1 + sum(c['week'] == unit.lower() for c in items)}"
+        task["href"] = "#" + route
+        task["data-task"] = key
+        task["aria-haspopup"] = "dialog"
         clip = {
             "id": key,
             "week": unit.lower(),
@@ -145,6 +161,11 @@ def parse_clips(video_page):
             "span": cells[2].get_text(strip=True),
             "href": href,
             "seconds": duration,
+            "task": task.get_text(strip=True),
+            "route": route,
+            "prompt": prompt,
+            "explanation": explanation,
+            "answer": answer if "-" in answer else "s" + unit[1:] + "-" + answer,
         }
         tr["data-video-row"] = key
         tr["data-week"] = unit.lower()
@@ -331,11 +352,16 @@ def first_lesson(page):
     prompt = definition.find_next_sibling("p")
     matrix = prompt.find_next_sibling("pre")
     explanation = html(
-        '<details class="first-diagram"><summary>先试试看，补全下一词标签</summary></details>'
+        '<details class="first-diagram"><summary>用一张图看懂今天的任务</summary></details>'
     ).details
     explanation.append(definition.extract())
     explanation.append(prompt.extract())
     explanation.append(matrix.extract())
+    explanation.append(
+        html(
+            '<a href="#w01-labels" data-labels aria-haspopup="dialog">填写标签与形状，核对预测</a>'
+        )
+    )
     lead.insert_after(explanation)
     return intro
 
@@ -355,7 +381,7 @@ def weekly_page(page, week, next_short, quiz, clips):
     intro = first_lesson(page) if no == "01" else None
     page.h2["class"] = "focus-question"
     practice = next(p for p in page.select("p") if p.get_text().startswith("先做后看"))
-    practice.replace_with(html(template("practice", no=no, quiz=quiz)))
+    practice.replace_with(html(template("practice", no=no)))
     checklist = next(h for h in page.select("h2") if h.get_text() == "本周进度")
     tasks = checklist.find_next_sibling("ul")
     task_texts = [li.get_text(strip=True).removeprefix("[ ] ") for li in tasks.select("li")]
@@ -385,25 +411,50 @@ def weekly_page(page, week, next_short, quiz, clips):
                 f'<span class="lesson-letter">{letter}</span><span>{name}</span><small>{time} 分钟</small>'
             )
         )
+        if letter in "AB":
+            h.small.insert_before(html(f'<small data-video-count="w{no}{letter}"></small>'))
         lessons.append(h)
+    glossary = next(
+        item
+        for item in page.select("details")
+        if item.summary and item.summary.get_text().startswith("听课前速查")
+    )
+    glossary["class"] = "terms"
     if intro:
         lessons[0].insert_after(html(intro))
         first_list = page.select_one(".playlist")
-        first_list.insert_before(html("<h3>本课视频与时间区间</h3>"))
+        first_list.insert_before(
+            html(
+                '<h3 id="w01-step6" tabindex="-1">后 45 分钟 · 看完两段视频</h3><p class="tiny">从 34:53 继续第一段，再看 CMU。每段看完后可做下面的小题。最后完成复述并勾选 A 课。</p>'
+            )
+        )
+        page.select_one("#begin > p").insert_after(glossary.extract())
         first_list.find_next_sibling("p").replace_with(
             html(
                 "<p><strong>合上视频</strong>　画出请求经过分词器、模型、采样和回传的四个位置。</p>"
             )
         )
+    else:
+        lessons[0].insert_after(glossary.extract())
     if no in {"09", "11"}:
         lessons[2].find_next_sibling("details", class_="recall").insert_after(
             html(template("kv" if no == "09" else "batch"))
         )
-    for lesson, task in zip(lessons, task_texts, strict=True):
+    connect_lessons(page, no, lessons, week["lab"]["prediction"])
+    lessons[3].insert_after(html(quiz))
+    page.select_one(".starter-links").insert_before(
+        html(template("hand-check", example=HAND_CHECKS[no]))
+    )
+    page.select_one(".lab-links").insert_after(
+        html(template("readout", no=no, lab=week["lab"]))
+    )
+    for lesson, task, following in zip(lessons, task_texts, "BCDN", strict=True):
+        key = lesson["id"][-1]
+        gate = int(no) // 4 if int(no) % 4 == 0 else None
+        if gate and key == "D":
+            task = "D 课完成，已独立自测并做完阶段验收"
         lesson.find_next_sibling("h2").insert_before(
-            html(
-                f'<label class="check"><input type="checkbox" data-check="{lesson["id"]}"><span>{task}</span></label>'
-            )
+            html(template("lesson-end", no=no, key=key, next=following, task=task, gate=gate))
         )
     return str(page) + template(
         "notes", no=no, next_no=f"{int(no) + 1:02}", next_short=next_short
@@ -418,6 +469,8 @@ def build():
     clips = parse_clips(source["videos"])
     for slug, page in source.items():
         format_tables(page, slug)
+        anchor_sections(page, slug)
+    connect_review(source["review"])
     home = source["home"]
     roadmap = home.find_all("table")[1]
     weeks = [
@@ -438,6 +491,8 @@ def build():
     for i, week in enumerate(weeks):
         no = week["no"]
         w, s = "w" + no, "s" + no
+        week["starter"] = starter_info(source[w], ROOT, w)
+        week["lab"] = lab_info(no)
         titles[w] = f"W{no}　{week['short']}"
         titles[s] = f"W{no}　{week['short']} · 题解"
         quiz, pages[s] = split_solution(source[s], no)
@@ -455,6 +510,10 @@ def build():
             if slug == "resources":
                 part.select_one('a[href="#home"]')["data-current"] = ""
             pages[slug] = str(part)
+    for slug, markup in pages.items():
+        page = html(markup)
+        locate_files(page, slug, files, ROOT)
+        pages[slug] = str(page)
     data = {"titles": titles, "docs": docs, "weeks": weeks, "files": files, "clips": clips}
     for key, suffix in [("trace", "base"), ("sortedTrace", "sorted")]:
         path = ROOT / f"examples/w11/w11-{suffix}.json"
@@ -471,11 +530,17 @@ def build():
             license=(HERE / "fonts/OFL.txt").read_text(encoding="utf-8").strip(),
             css="\n".join(
                 (HERE / name).read_text(encoding="utf-8")
-                for name in ("style.css", "lessons.css", "responsive.css")
+                for name in (
+                    "style.css",
+                    "lessons.css",
+                    "responsive.css",
+                    "activities.css",
+                    "path.css",
+                )
             ),
             javascript="\n".join(
                 (HERE / name).read_text(encoding="utf-8")
-                for name in ("reader.js", "widgets.js")
+                for name in ("reader.js", "widgets.js", "readout.js")
             ),
         )
         + "\n"

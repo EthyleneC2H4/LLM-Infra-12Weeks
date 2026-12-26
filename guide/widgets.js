@@ -1,4 +1,116 @@
 // Numerical teaching widgets use only the supplied experiment traces.
+function setupWarmup(data, save) {
+  "use strict";
+  const get = (id) => document.getElementById(id);
+  // The example, the exercise and the highlighted output share the same run.
+  const sample = JSON.parse(data.files["examples/w01/w01-base.json"]).result;
+  const exercise = get("label-exercise");
+  const labels = get("shift-labels"),
+    target = get("shift-target"),
+    shape = get("shift-shape");
+  const feedback = get("shift-feedback");
+  const normalize = (text) => text.normalize("NFKC").replace(/\s+/g, "");
+  get("label-record").textContent = sample.record;
+  get("shift-hint").textContent =
+    sample.input_shape[0] + " 条样本，词表 " + sample.vocab.length + " 项";
+  function alignment(value) {
+    const grid = get("alignment");
+    grid.replaceChildren();
+    const row = (title, values) => {
+      const heading = document.createElement("b");
+      heading.textContent = title;
+      grid.append(heading);
+      for (let i = 0; i < sample.x.length; i++) {
+        const cell = document.createElement("span");
+        cell.textContent = values[i] ?? "?";
+        if (i === sample.first_answer_index) cell.className = "at-equals";
+        grid.append(cell);
+      }
+    };
+    row(
+      "位置",
+      Array.from(sample.x, (_, i) => i),
+    );
+    row("输入", sample.x);
+    row("标签", value);
+  }
+  function redraw(value) {
+    feedback.hidden = true;
+    get("shift-next").hidden = true;
+    exercise.querySelector("[type=submit]").hidden = false;
+    for (const field of [labels, target, shape])
+      field.removeAttribute("aria-invalid");
+    alignment(value);
+  }
+  function persist(checked, passed) {
+    save(
+      {
+        labels: labels.value,
+        target: target.value,
+        shape: shape.value,
+        checked,
+      },
+      passed,
+    );
+  }
+  exercise.addEventListener("input", () => {
+    redraw(normalize(labels.value));
+    persist(false, false);
+  });
+  exercise.addEventListener("reset", () => {
+    redraw("");
+    save({}, false);
+    labels.focus();
+  });
+  function check() {
+    const row = normalize(labels.value);
+    const guess = normalize(target.value);
+    const dims = shape.value
+      .normalize("NFKC")
+      .trim()
+      .replace(/^\[([^\]]*)\]$|^\(([^)]*)\)$/, "$1$2")
+      .trim()
+      .split(/\s*[,xX×]\s*|\s+/)
+      .map(Number);
+    const mismatch = Array.from(sample.y).findIndex((ch, i) => row[i] !== ch);
+    const messages = [];
+    function warn(field, message) {
+      field.setAttribute("aria-invalid", "true");
+      messages.push(message);
+    }
+    if (row.length !== sample.y.length)
+      warn(labels, "标签要和输入一样长，结束符也算一个位置。");
+    else if (mismatch >= 0)
+      warn(labels, "再看下标 " + mismatch + "，目标取原文中它右边的字符。");
+    if (guess !== sample.y[sample.first_answer_index])
+      warn(target, "等号下方要预测答案的第一位。");
+    if (dims.join(",") !== sample.logits_shape.join(","))
+      warn(shape, "按批大小、输入位置数、词表大小依次填入三个数字。");
+    feedback.classList.toggle("correct", !messages.length);
+    feedback.textContent =
+      messages.join(" ") ||
+      "全部正确。输入去掉末字符，标签去掉首字符，十个位置各预测一次。";
+    feedback.hidden = false;
+    get("shift-next").hidden = messages.length > 0;
+    exercise.querySelector("[type=submit]").hidden = !messages.length;
+    return !messages.length;
+  }
+  exercise.onsubmit = (event) => {
+    event.preventDefault();
+    const passed = check();
+    persist(true, passed);
+    if (passed) get("shift-next").focus({ preventScroll: true });
+    feedback.scrollIntoView({ block: "nearest" });
+  };
+  return (draft) => {
+    if (get("labels").open) return;
+    labels.value = draft.labels || "";
+    target.value = draft.target || "";
+    shape.value = draft.shape || "";
+    redraw(normalize(labels.value));
+    if (draft.checked) check();
+  };
+}
 (() => {
   "use strict";
   const get = (id) => document.getElementById(id);

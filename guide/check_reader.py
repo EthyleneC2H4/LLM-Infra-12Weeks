@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+import check_location
+import check_path
 from playwright.sync_api import Page, expect, sync_playwright
 
 BOOK = (Path(__file__).resolve().parents[1] / "index.html").as_uri()
@@ -50,6 +52,112 @@ def check_keyboard(page: Page) -> None:
     expect(page.locator("#previewname")).to_have_text("labs/systems.py")
     page.keyboard.press("Escape")
     print("目录焦点、课次跳转和源码搜索正常")
+
+
+def check_walkthrough(page: Page) -> None:
+    page.set_viewport_size({"width": 390, "height": 844})
+    show(page, "w01-A")
+    page.locator("#w01-labels").click()
+    expect(page.locator("#labels")).to_be_visible()
+    page.locator("#shift-labels").fill("^4082=4082")
+    page.locator("#shift-target").fill("=")
+    page.locator("#shift-shape").fill("[2,11,13]")
+    page.locator("#labels [type=submit]").click()
+    expect(page.locator('#labels [aria-invalid="true"]')).to_have_count(3)
+    page.locator("#shift-labels").fill("4 0 8 2 = 4 0 8 2 ;")
+    page.locator("#shift-target").fill("4")
+    page.locator("#shift-shape").fill("2 × 10 × 13")
+    page.locator("#labels [type=submit]").click()
+    expect(page.locator("#shift-feedback")).to_contain_text("全部正确")
+    page.keyboard.press("Escape")
+    for selector, marker in [
+        ('[data-field="pairs[5]"]', "5 =→4"),
+        ('[data-field="future_change_max_abs"]', "future_change_max_abs"),
+        ('[href="labs/training.py"]', "def w01("),
+        ('[href="labs/tiny.py"]:has-text("切片")', "def targets("),
+        ('[href="labs/tiny.py"]:has-text("损失")', "def loss("),
+        ('[href="labs/tiny.py"]:has-text("生成")', "def stream("),
+    ]:
+        page.locator("#begin " + selector).click()
+        mark = page.locator("#previewbody mark")
+        expect(mark).to_contain_text(marker)
+        expect(mark).to_be_in_viewport()
+        page.keyboard.press("Escape")
+    page.locator("#begin [data-write]").click()
+    expect(page.locator("#quick-caption")).to_contain_text("错开一位")
+    page.locator("#quick-text").fill("先保留这条原有周记")
+    page.keyboard.press("Escape")
+    page.locator("#w01-q1").click()
+    expect(page.locator("#quick-text")).to_have_value("")
+    page.locator("#quick-text").fill("我写下的第一道练习")
+    page.locator("#task-answer").click()
+    expect(page.locator("#s01-lab")).to_be_focused()
+    expect(page.locator("#quick")).not_to_be_visible()
+    expect(page.locator("#nprogress")).to_have_text("0 / 48")
+    page.go_back()
+    expect(page.locator("#w01-q1")).to_be_in_viewport()
+    page.locator("#begin [data-write]").click()
+    expect(page.locator("#quick-text")).to_have_value("先保留这条原有周记")
+    page.keyboard.press("Escape")
+    show(page, "w02-C")
+    page.locator('#w02 .metric[data-field="train.exact"]').click()
+    expect(page.locator("#previewbody mark")).to_contain_text('"exact": 1.0')
+    page.locator("#compare-run").click()
+    expect(page.locator("#previewname")).to_contain_text("w02-freeze.json")
+    expect(page.locator("#previewbody mark")).to_contain_text('"exact": 0.0')
+    page.locator("#compare-run").click()
+    expect(page.locator("#previewbody mark")).to_contain_text('"exact": 1.0')
+    page.keyboard.press("Escape")
+    print("标签练习、字段定位、复述、原周记与解析跳转正常")
+
+
+def check_direct_links(page: Page) -> None:
+    page.set_viewport_size({"width": 1180, "height": 840})
+    show(page, "videos")
+    tasks = page.locator(".vids [data-task]")
+    for task in tasks.all():
+        task.click()
+        expect(page.locator("#quick-title")).to_contain_text(task.inner_text())
+        expect(page.locator("#task-answer")).to_be_visible()
+        page.keyboard.press("Escape")
+    for n in range(1, 13):
+        w = f"w{n:02}"
+        show(page, f"{w}-C")
+        for a in page.locator(f"#{w} .lab-links [data-file], #{w} .metric").all():
+            a.click()
+            expect(page.locator("#previewname")).to_have_text(a.get_attribute("data-file"))
+            expect(page.locator("#previewbody mark")).to_be_in_viewport()
+            assert page.evaluate("""() => document.getElementById("previewbody").textContent ===
+                JSON.parse(document.getElementById("localdata").textContent).files[
+                  document.getElementById("previewname").textContent]""")
+            page.keyboard.press("Escape")
+        page.locator(f"#{w}-starter").click()
+        expect(page.locator("#assignment-name")).to_contain_text("def " + w + "(")
+        for scheme in ("vscode", "cursor"):
+            href = page.locator(f'#workspace [data-editor="{scheme}"]').get_attribute("href")
+            assert href.startswith(scheme + "://file/") and href.endswith(
+                "my_lab.py:" + str(n * 5 + 5)
+            )
+        page.keyboard.press("Escape")
+        page.locator(f"#{w} .starter-links [data-file]").click()
+        expect(page.locator("#previewbody mark")).to_contain_text(f"if w == {n}:")
+        page.keyboard.press("Escape")
+    page.locator("#w12-starter").click()
+    # An invented starter file, never the student's actual copy.
+    sample = "\n\n".join(f"def w{i:02}():\n    pass" for i in range(1, 13))
+    page.locator("#starter-file").set_input_files(
+        {"name": "my_lab.py", "mimeType": "text/plain", "buffer": sample.encode()}
+    )
+    expect(page.locator('#workspace [data-editor="vscode"]')).to_have_attribute(
+        "href", re.compile(r"my_lab\.py:34$")
+    )
+    page.keyboard.press("Escape")
+    show(page, "s12-lab")
+    page.locator('#s12 [href$="cached-raw.csv"]').first.click()
+    expect(page.locator("#previewbody mark")).to_contain_text("1,64,4,True,31,")
+    expect(page.locator("#previewbody mark")).to_be_in_viewport()
+    page.keyboard.press("Escape")
+    print("36 道视频题、12 周实验与作业、行号校准和 P95 日志定位正常")
 
 
 def check_progress(page: Page) -> None:
@@ -113,7 +221,38 @@ def main() -> None:
         page.goto(BOOK)
         check_layout(page)
         check_keyboard(page)
+        check_walkthrough(page)
+        check_direct_links(page)
         check_progress(page)
+        context.close()
+        for check in (
+            check_location.check_relocated,
+            check_location.check_served,
+            check_location.check_windows_url,
+            check_path.check_first_session,
+            check_path.check_video_continuity,
+            check_path.check_response_isolation,
+            check_path.check_next_action,
+            check_path.check_comparison,
+            check_path.check_gates_and_handoffs,
+            check_path.check_assignment_help,
+            check_path.check_full_path,
+            check_path.check_explanation_and_retry,
+            check_path.check_prediction_visible_while_reviewing,
+            check_path.check_existing_records,
+            check_path.check_help_near_first_run,
+            check_path.check_early_stop,
+            check_path.check_long_response_controls,
+            check_path.check_narrow_observation,
+        ):
+            context = browser.new_context(locale="zh-CN", reduced_motion="reduce")
+            context.route(re.compile(r"^https?://"), lambda route: route.abort())
+            page = context.new_page()
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.set_default_timeout(4500)
+            check(page)
+            print(check.__name__, "通过")
+            context.close()
         assert not errors, errors
         browser.close()
 
