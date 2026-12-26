@@ -1,0 +1,50 @@
+{
+  "week": 6,
+  "params": {
+    "tile": 127,
+    "profile": true
+  },
+  "env": {
+    "torch": "2.11.0",
+    "python": "3.12.0",
+    "os": "Darwin",
+    "arch": "arm64",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "result": {
+    "seq": 127,
+    "dim": 32,
+    "tile": 127,
+    "full_score_elements": 16129,
+    "largest_score_tile_elements": 16129,
+    "max_abs": 4.172325134277344e-07,
+    "cpu_profile": [
+      {
+        "op": "aten::mm",
+        "calls": 2,
+        "self_us": 599.11
+      },
+      {
+        "op": "aten::full",
+        "calls": 1,
+        "self_us": 119.62
+      },
+      {
+        "op": "aten::slice",
+        "calls": 2,
+        "self_us": 28.58
+      },
+      {
+        "op": "aten::exp",
+        "calls": 2,
+        "self_us": 25.79
+      },
+      {
+        "op": "aten::arange",
+        "calls": 4,
+        "self_us": 21.33
+      }
+    ]
+  }
+}

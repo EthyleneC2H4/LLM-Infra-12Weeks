@@ -51,6 +51,12 @@
     if (report?.week !== example.week || !report.params || !report.result)
       return false;
     const params = { ...report.params };
+    // The training gate uses a new seed. Match the two runs to one another below.
+    if (example.week === 3) {
+      if (!Number.isInteger(params.seed) || params.seed !== report.result.seed)
+        return false;
+      delete params.seed;
+    }
     if (example.week === 11) {
       // The initial W11 samples predate the optional request-order argument.
       if (
@@ -60,9 +66,11 @@
         return false;
       if (params.lengths == null) delete params.lengths;
     }
+    const expected = { ...example.params };
+    if (example.week === 3) delete expected.seed;
     return (
-      Object.keys(params).length === Object.keys(example.params).length &&
-      Object.entries(example.params).every(([key, v]) => params[key] === v)
+      Object.keys(params).length === Object.keys(expected).length &&
+      Object.entries(expected).every(([key, v]) => params[key] === v)
     );
   }
 
@@ -97,12 +105,30 @@
         body.append(tr);
       }
       find("tbody").replaceChildren(body);
-      find(".sample-kind").textContent = own ? "我的结果" : "随附样例";
+      const seed = no === "03" ? " · 种子 " + runs[0].result.seed : "";
+      find(".sample-kind").textContent = (own ? "我的结果" : "随附样例") + seed;
       panel.classList.toggle("own-runs", own);
       reset.hidden = !own;
       error.hidden = true;
     }
     function order(reports) {
+      if (
+        no === "09" &&
+        reports.some(
+          (r) =>
+            r?.week === 9 && r.params?.prompt === 64 && r.params?.new === 8,
+        )
+      )
+        throw new Error(
+          "这份长提示报告生成了 8 枚，属于第 7 小时的变式。核心实验两组都生成 5 枚，请使用 w09-base.json 和 w09-p64.json。",
+        );
+      if (
+        no === "06" &&
+        reports.some((r) => r?.week === 6 && r.params?.profile === false)
+      )
+        throw new Error(
+          "两组都要开启 CPU 采样。请运行本页命令，选择 w06-t16.json 和 w06-t7.json。",
+        );
       const runs = examples.map((example, i) => {
         const run = reports.find((report) => matches(example, report));
         if (!run)

@@ -1,5 +1,5 @@
 {% from 'icons.html' import icon %}
-<details class="readout" data-lab="{{ no }}">
+<details class="readout" id="w{{ no }}-readout" data-lab="{{ no }}">
   <summary>并排核对实验结果 <span class="sample-kind">随附样例</span></summary>
   <div class="reading">
     <div class="run-table">
@@ -18,7 +18,7 @@
       <a href="#w{{ no }}-notes" data-entry="w{{ no }}-observe" data-topic="C 课 · 实验观察" data-write="w{{ no }}" data-prompt="实际读到的两个数字是什么？对照你刚才的预测，解释它们能说明什么，还有哪些因素没有控制。" aria-haspopup="dialog">{{ icon('notes') }}记录观察</a>
     </div>
     <div role="alert" hidden></div>
-    <p class="tiny run-files">从 <code>results/</code> 一次选中{% for filename in lab.filenames %} <code>{{ filename }}</code>{% if not loop.last %}、{% endif %}{% endfor %}。只在本页读取，刷新即清除。</p>
+    <p class="tiny run-files">从 <code>results/</code> 一次选中{% for filename in lab.filenames %} <code>{{ filename }}</code>{% if not loop.last %}、{% endif %}{% endfor %}。{% if no=='03' %}验收时也可以选择同一个新种子的两组报告。{% endif %}只在本页读取，刷新即清除。</p>
     <span class="sr-only" role="status"></span>
   </div>
 </details>

@@ -60,6 +60,24 @@ class Experiments(unittest.TestCase):
         self.assertEqual(result["static"]["trace"], result["continuous"]["trace"])
         self.assertEqual(result["continuous"]["first_ticks"], [1, 1, 2, 2, 4, 4])
 
+    def test_one_plus_seven_still_weights_the_global_gradient(self):
+        if not torch.distributed.is_gloo_available():
+            self.skipTest("需要 PyTorch Gloo")
+        report = self.lab(7, "--rank0", "1", tag="one")
+        self.assertEqual([r["n"] for r in report["ranks"]], [1, 7])
+        for rank in report["ranks"]:
+            self.assertGreater(rank["naive_max_abs"], 1e-4)
+            self.assertLess(rank["weighted_max_abs"], 2e-6)
+
+    def test_quantization_outlier_only_changes_shared_scale_for_the_other_row(self):
+        self.invoke("labs/outlier.py")
+        data = json.loads((self.sandbox / "results/outlier.json").read_text(encoding="utf-8"))
+        small, large = data["cases"]
+        self.assertEqual([small["peak"], large["peak"]], [1, 32])
+        self.assertEqual(small["per_row"], large["per_row"])
+        self.assertNotEqual(small["per_tensor"], large["per_tensor"])
+        self.assertEqual(large["per_tensor"], [0.0] * 4)
+
     def test_device_add_reports_error_and_separate_timings(self):
         data = json.loads(
             self.invoke("labs/device_add.py", "--device", "cpu", "--length", "1003")
@@ -84,6 +102,20 @@ class Experiments(unittest.TestCase):
         self.assertLess(base["resume_max_abs"], 1e-6)
         self.assertGreater(reset["resume_max_abs"], 1e-5)
         self.assertEqual(base["validation"], reset["validation"])
+
+    def test_stage_rehearsal_keeps_the_shared_checkpoint(self):
+        self.lab(3, "--steps", "10", "--seed", "42")
+        folder = self.sandbox / "results"
+        protected = {
+            p: p.read_bytes()
+            for p in (folder / "w03-mid.pt", folder / "w03-base.pt", folder / "w03-base.json")
+        }
+        trial = self.lab(3, "--steps", "10", "--seed", "73", "--isolated", tag="gate")
+        self.assertEqual(trial["seed"], 73)
+        self.assertEqual(trial["checkpoint"], "results/runs/w03-gate/w03-base.pt")
+        self.assertTrue((self.sandbox / trial["checkpoint"]).is_file())
+        for path, data in protected.items():
+            self.assertTrue(path.read_bytes() == data, path.name)
 
     def test_two_processes_agree_with_global_average_after_weighting(self):
         if not torch.distributed.is_gloo_available():

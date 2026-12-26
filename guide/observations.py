@@ -1,6 +1,6 @@
 """每周先问一个可检验的问题。表中数字从教学样例或本次选取的实验报告读取。"""
 
-from activities import LABS
+from activities import LABS, baseline_tag
 
 # 列名、预测、读表方法、逐行观察量。字段相对于 labs/run.py 输出的 result。
 OBSERVATIONS = {
@@ -63,7 +63,7 @@ OBSERVATIONS = {
     "06": (
         ["块长 16", "块长 7"],
         "127 行查询保持不变，块长缩到 7，最大的中间分数块有多少个元素？",
-        "比较单块与完整分数表的元素数，再检查和全量计算的误差。第二组还开启了 CPU 采样，不能直接用运行时间判断加速。",
+        "两组都采集 CPU 算子。先检查与全量计算的数值误差，再看最大单块的元素数。一次采样不能证明硬件提速。",
         [
             ("全量分数元素数", "full_score_elements", "number"),
             ("最大单块元素数", "largest_score_tile_elements", "number"),
@@ -93,13 +93,14 @@ OBSERVATIONS = {
         ],
     ),
     "09": (
-        ["6 入 · 5 出", "64 入 · 8 出"],
-        "加长提示和输出后，复用 KV 时每步还要送入多少个 token？每新增一枚，缓存增加多少字节？",
-        "同一列内比较开启与关闭缓存。再跨列看每 token 的字节数。两组的输入与生成长度都变了，长提示只做形状测试。",
+        ["6 入 · 5 出", "64 入 · 5 出"],
+        "都生成 5 枚 token，只把提示从 6 枚加到 64 枚。第二步送入的长度和最后一次前向的 KV 字节数分别怎么变？",
+        "先在同一列内比较两条计算路径，再跨列看末次 KV。两组相差 58 个提示位置，每个位置的字节数不变。长提示只检查形状和数值。",
         [
             ("第二步重算长度", "full_lengths.1", "number"),
             ("第二步缓存路径长度", "cache_lengths.1", "number"),
             ("每 token 缓存 / B", "kv_bytes_per_token", "number"),
+            ("末次前向缓存 / B", "kv_bytes_after_each_forward.4", "number"),
             ("两路径生成相同", "same_tokens", "bool"),
             ("最大分数差", "logit_max_abs", "number"),
         ],
@@ -142,7 +143,7 @@ OBSERVATIONS = {
 
 def lab_info(no):
     columns, prediction, hint, metrics = OBSERVATIONS[no]
-    tags = ["cached" if no == "12" else "base", LABS[no][1]]
+    tags = [baseline_tag(no), LABS[no][1]]
     if no == "11":
         tags.append("b8")
     return {

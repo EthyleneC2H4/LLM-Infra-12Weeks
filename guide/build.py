@@ -10,6 +10,7 @@ import tokenize
 from html import escape
 from io import StringIO
 from pathlib import Path
+from urllib.parse import unquote
 
 from activities import QUESTIONS
 from bs4 import BeautifulSoup, NavigableString
@@ -99,6 +100,11 @@ def read_page(path, files):
             a["href"] = "#" + (fragment or "home")
         elif ref in ROUTES:
             a["href"] = "#" + ROUTES[ref]
+            if fragment:
+                # Markdown file anchors and the single-page reader share the same destination.
+                anchor = unquote(fragment)
+                section = "transfer" if anchor == "有余力再做" else anchor
+                a["href"] += "-" + section
         else:
             # Only bundle teaching materials, never the student's working file or cache.
             local = (ROOT / ref).resolve()
@@ -213,7 +219,7 @@ def format_tables(document, slug):
                     cell["data-label"] = label
 
 
-def week_info(number, row, page):
+def week_info(number, row, page, clips):
     """Use the plan table and each week’s own links as the course metadata."""
     cells = row.select("td")
     first_videos = []
@@ -223,7 +229,38 @@ def week_info(number, row, page):
             first_videos.append([{"href": first["href"]}])
     if len(first_videos) != 2:
         raise ValueError(f"W{number:02} 缺少 A 或 B 课视频")
+    # Each week is the source of its four budgets. Check the actual playlist, including pauses.
+    minutes = []
+    reserves = []
+    for letter in "ABCD":
+        title = next(
+            h.get_text()
+            for h in page.select("h2,h3")
+            if h.get_text().startswith(letter + " 课 ·")
+        )
+        budget = int(re.search(r"(\d+) 分钟", title)[1])
+        minutes.append(budget)
+        if letter in "AB":
+            seconds = sum(
+                v["seconds"]
+                for v in clips
+                if v["week"] == f"w{number:02}" and v["lesson"] == letter
+            )
+            announced = 0
+            for part in title.split("含视频 ")[1].split(":"):
+                announced = announced * 60 + int(part)
+            if seconds != announced or budget * 60 - seconds < 720:
+                raise ValueError(
+                    f"W{number:02} {letter} 请核对片长，至少留 12 分钟用于回想、暂停和复述"
+                )
+            reserves.append((budget * 60 - seconds) // 60)
+    if sum(minutes) != 360:
+        raise ValueError(f"W{number:02} 四课应合计 360 分钟")
     return {
+        "minutes": minutes,
+        "reserves": reserves,
+        "transfer": page.select_one(".transfer summary").get_text().split(" · ", 1)[1],
+        "extra": page.select_one(".deepening summary").get_text().split(" · ", 1)[1],
         "no": f"{number:02}",
         "title": page.h1.get_text().split(" · ", 1)[1],
         "stage": STAGES[(number - 1) // 4],
@@ -372,12 +409,7 @@ def weekly_page(page, week, next_short, quiz, clips):
     heading.find_next_sibling("p").decompose()
     heading.find_next_sibling("p").decompose()
     heading.string = week["title"]
-    heading.insert_after(html(template("lesson-nav", no=no)))
-    heading.insert_after(
-        html(
-            f'<div class="week-byline"><span>第 {int(no)} 周</span><span>核心 6 小时</span><span>视频 {week["duration"]}</span><span class="week-count" data-week-count="{no}">0/4 课</span></div>'
-        )
-    )
+    heading.insert_after(html(template("lesson-nav", no=no, week=week)))
     intro = first_lesson(page) if no == "01" else None
     page.h2["class"] = "focus-question"
     practice = next(p for p in page.select("p") if p.get_text().startswith("先做后看"))
@@ -404,7 +436,8 @@ def weekly_page(page, week, next_short, quiz, clips):
         h["tabindex"] = "-1"
         h["class"] = "lesson"
         name = {"A": "视频学习", "B": "精听与复述", "C": "对照实验", "D": "独立练习"}[letter]
-        time = {"A": "90", "B": "90", "C": "100", "D": "80"}[letter]
+        index = "ABCD".index(letter)
+        time = week["minutes"][index]
         h.clear()
         h.append(
             html(
@@ -413,6 +446,13 @@ def weekly_page(page, week, next_short, quiz, clips):
         )
         if letter in "AB":
             h.small.insert_before(html(f'<small data-video-count="w{no}{letter}"></small>'))
+            if not (no == "01" and letter == "A"):
+                reserve = week["reserves"][index]
+                h.find_next_sibling("ul").insert_before(
+                    html(
+                        f'<p class="watch-time">按原速播放，预留 {reserve} 分钟回想、暂停和复述。片段题可以并入复述。</p>'
+                    )
+                )
         lessons.append(h)
     glossary = next(
         item
@@ -474,7 +514,7 @@ def build():
     home = source["home"]
     roadmap = home.find_all("table")[1]
     weeks = [
-        week_info(i, tr, source[f"w{i:02}"])
+        week_info(i, tr, source[f"w{i:02}"], clips)
         for i, tr in enumerate(roadmap.select("tbody tr"), 1)
     ]
     if len(weeks) != 12:
@@ -536,6 +576,7 @@ def build():
                     "responsive.css",
                     "activities.css",
                     "path.css",
+                    "plan.css",
                 )
             ),
             javascript="\n".join(

@@ -51,6 +51,6 @@
       "exact": 1.0,
       "example": "^6599=6599;"
     },
-    "checkpoint": "results/w03-base.pt"
+    "checkpoint": "results/runs/w03-altreset/w03-base.pt"
   }
 }

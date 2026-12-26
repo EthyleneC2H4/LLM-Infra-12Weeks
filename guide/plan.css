@@ -1,0 +1,326 @@
+/* One compact weekly timetable, shared between the start page and the lessons. */
+#week-plan {
+  margin: 1.6rem 0 0;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--line);
+}
+#week-plan + #route .route-header {
+  margin-top: 1.5rem;
+}
+.plan-head,
+.week-meta,
+.budget,
+.week-plan {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.plan-head,
+.week-meta {
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.plan-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.budget {
+  gap: 0.12rem;
+  padding: 0.19rem;
+  background: var(--rail);
+  border-radius: 0.65rem;
+}
+.budget button {
+  font-size: 0.87rem;
+  font-weight: 540;
+  color: var(--muted);
+  padding: 0.3rem 0.9rem;
+  min-height: 2.12rem;
+  border-radius: 0.46rem;
+  white-space: nowrap;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease;
+}
+.budget button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--brand);
+  font-weight: 640;
+  box-shadow:
+    0 1px 5px #021d1715,
+    0 0 0 1px var(--line);
+}
+#plan-days {
+  display: grid;
+  grid-template-columns: repeat(var(--days, 4), minmax(0, 1fr));
+  gap: 1px;
+  margin: 0.88rem 0 0.58rem;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 0.78rem;
+  overflow: hidden;
+}
+#plan-days:has([data-slot="transfer"]:not([hidden])) {
+  --days: 5;
+}
+#plan-days:has([data-slot="extra"]:not([hidden])) {
+  --days: 6;
+}
+#plan-days a {
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  text-decoration: none;
+  gap: 0.52rem;
+  min-height: 3.4rem;
+  padding: 0.47rem 0.62rem;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  font-weight: 550;
+}
+#plan-days a b {
+  color: var(--brand);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+#plan-days small {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#plan-days a[aria-current] {
+  background: var(--soft);
+  color: var(--brand);
+}
+#plan-days a.finished b::after {
+  content: " ✓";
+  font-size: 0.76rem;
+}
+#plan-days a:focus-visible {
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  .budget button:hover {
+    color: var(--brand);
+    background: var(--hover);
+  }
+  #plan-days a:hover {
+    background: var(--pale);
+    color: var(--brand);
+  }
+}
+.plan-hint,
+.week-plan {
+  color: var(--muted);
+  font-size: 0.905rem;
+  line-height: 1.6;
+}
+.plan-hint {
+  margin: 0.32rem 0 0;
+}
+.week-meta .week-byline {
+  margin: 0;
+}
+.week-plan {
+  gap: 0.36rem 1rem;
+  margin-top: 0.52rem;
+}
+.week-plan a {
+  font-weight: 540;
+}
+.steps .step-duration {
+  font-size: 0.74rem;
+  font-weight: 480;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.93;
+}
+.steps button[data-jump] {
+  padding-inline: 0.65rem;
+}
+.watch-time {
+  color: var(--muted);
+  font-size: 0.895rem;
+  margin: 1rem 0 0.5rem;
+}
+article details.bridge {
+  margin: 0.9rem 0;
+}
+article details.transfer,
+article details.deepening {
+  margin-block: 1.05rem;
+}
+article .trial-key {
+  background: var(--surface);
+  border-color: var(--separator);
+}
+article .trial-key[open] > summary {
+  background: var(--pale);
+}
+article .trial-key[open] {
+  padding-bottom: 0.1rem;
+}
+article details.transfer .cmd {
+  background: var(--block);
+}
+article details.transfer .cmd pre {
+  padding-top: 2.15rem;
+}
+article details.transfer .cmd code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+article .bridge summary,
+article .transfer summary,
+article .deepening summary {
+  text-wrap: pretty;
+}
+article .transfer,
+article .deepening {
+  overflow-wrap: anywhere;
+}
+article .transfer .trial-links,
+article .deepening .extra-links {
+  margin-top: 0.66rem;
+}
+@media (max-width: 82em) {
+  #plan-days:has([data-slot="transfer"]:not([hidden])) a {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.15rem 0.51rem;
+  }
+  #plan-days:has([data-slot="transfer"]:not([hidden])) a small {
+    grid-column: 2;
+  }
+}
+@media (max-width: 68em) {
+  .steps .step-duration {
+    display: none;
+  }
+  .steps button[data-jump] {
+    padding-inline: 0.6rem;
+  }
+}
+@media (max-width: 48em) {
+  #week-plan {
+    margin-top: 1.35rem;
+    padding-bottom: 1.1rem;
+  }
+  .budget button {
+    padding: 0.27rem 0.72rem;
+    min-height: 2.45rem;
+  }
+  #plan-days,
+  #plan-days:has([data-slot="transfer"]:not([hidden])) {
+    --days: 2;
+  }
+  #plan-days a,
+  #plan-days:has([data-slot="transfer"]:not([hidden])) a {
+    display: flex;
+    justify-content: start;
+    gap: 0.42rem;
+    min-height: 2.93rem;
+    font-size: 0.9rem;
+    padding-inline: 0.8rem;
+  }
+  #plan-days a small {
+    margin-left: auto;
+    font-size: 0.78rem;
+  }
+  #plan-days:has([data-slot="extra"][hidden]) a[data-slot="transfer"] {
+    grid-column: 1/-1;
+  }
+  .week-meta {
+    gap: 0.42rem 0.78rem;
+  }
+  .week-meta .week-byline {
+    gap: 0.78rem;
+  }
+  .week-plan {
+    font-size: 0.87rem;
+  }
+  .week-plan span {
+    flex-basis: 100%;
+  }
+  .steps button[data-jump] {
+    padding-inline: 0.38rem;
+  }
+  .plan-hint {
+    font-size: 0.85rem;
+  }
+  article .trial-key > p,
+  article .trial-key > .cmd {
+    margin: 0.7rem 0.82rem;
+  }
+  article .trial-key > summary {
+    padding-left: 0.8rem;
+  }
+  article details.transfer .cmd pre {
+    padding-top: 2.4rem;
+  }
+}
+@media (max-width: 32em) {
+  .plan-head {
+    gap: 0.5rem;
+  }
+  .plan-head h2 {
+    font-size: 1.1rem;
+  }
+  .budget button {
+    padding: 0.32rem 0.58rem;
+    font-size: 0.825rem;
+  }
+  .week-meta .budget {
+    margin-top: 0.25rem;
+  }
+  #plan-days a,
+  #plan-days:has([data-slot="transfer"]:not([hidden])) a {
+    gap: 0.32rem;
+    padding-inline: 0.58rem;
+    font-size: 0.855rem;
+  }
+  .steps button[data-jump] {
+    padding-inline: 0.25rem;
+  }
+  article details.transfer > .trial-key {
+    margin-inline: 0.55rem;
+  }
+}
+@media (max-width: 23em) {
+  .plan-head h2 {
+    font-size: 1rem;
+  }
+  .budget button {
+    padding-inline: 0.44rem;
+  }
+  #plan-days a,
+  #plan-days:has([data-slot="transfer"]:not([hidden])) a {
+    gap: 0.24rem;
+    padding-inline: 0.47rem;
+    font-size: 0.81rem;
+  }
+  #plan-days a small {
+    font-size: 0.725rem;
+  }
+  #plan-days .finished b::after {
+    display: none;
+  }
+  article details.transfer > .trial-key > .cmd {
+    margin-inline: 0.35rem;
+  }
+}
+@media (max-width: 19em) {
+  #plan-days,
+  #plan-days:has([data-slot="transfer"]:not([hidden])) {
+    --days: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .budget button {
+    transition: none;
+  }
+}

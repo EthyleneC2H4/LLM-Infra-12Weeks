@@ -194,8 +194,13 @@ LABS = {
     "06": ("systems", "t7", "块长 7", "full_score_elements", "cpu_profile"),
     "07": ("systems", "unequal", "2 + 6 条", "local_ce", "weighted_max_abs"),
     "08": ("systems", "p4", "4 片", "partial_shape", "routes"),
-    "09": ("inference", "long", "长前缀", "full_lengths", "kv_bytes_after_each_forward"),
+    "09": ("inference", "p64", "长前缀", "full_lengths", "kv_bytes_after_each_forward"),
     "10": ("inference", "four", "4 位", "comparisons", "answer_ce"),
     "11": ("inference", "s3", "3 个槽", "trace", "pages"),
     "12": ("service", "plain", "关闭缓存", "results", "csv"),
 }
+
+
+def baseline_tag(no):
+    """同一周的读表、源码链接与对照切换使用同一个基准文件。"""
+    return {"06": "t16", "12": "cached"}.get(no, "base")

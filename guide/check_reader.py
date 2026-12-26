@@ -7,6 +7,7 @@ from pathlib import Path
 
 import check_location
 import check_path
+import check_plan
 from playwright.sync_api import Page, expect, sync_playwright
 
 BOOK = (Path(__file__).resolve().parents[1] / "index.html").as_uri()
@@ -244,6 +245,9 @@ def main() -> None:
             check_path.check_early_stop,
             check_path.check_long_response_controls,
             check_path.check_narrow_observation,
+            check_plan.check_weekly_choice,
+            check_plan.check_trial_route,
+            check_plan.check_controlled_trials,
         ):
             context = browser.new_context(locale="zh-CN", reduced_motion="reduce")
             context.route(re.compile(r"^https?://"), lambda route: route.abort())

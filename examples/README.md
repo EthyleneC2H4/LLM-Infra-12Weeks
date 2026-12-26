@@ -47,17 +47,17 @@
 
 | 周 | 基准 | 对照 |
 |---|---|---|
-| [W01](../weeks/01.md) | [默认输出](w01/w01-base.json) | [zero](w01/w01-zero.json) · [中](w01/qwen-tokenizer.json) · [英](w01/qwen-en.json) |
+| [W01](../weeks/01.md) | [默认输出](w01/w01-base.json) | [zero](w01/w01-zero.json) · [中](w01/qwen-tokenizer.json) · [英](w01/qwen-en.json) · [变式练习](w01/w01-n9000.json) |
 | [W02](../weeks/02.md) | [默认输出](w02/w02-base.json) | [freeze](w02/w02-freeze.json) · [低学习率](w02/w02-slow.json) |
 | [W03](../weeks/03.md) | [默认输出](w03/w03-base.json) | [alt](w03/w03-alt.json) · [noopt](w03/w03-noopt.json) · [第二组重置](w03/w03-altreset.json) · [预算曲线](w03/budget.json) |
-| [W04](../weeks/04.md) | [默认输出](w04/w04-base.json) | [r2](w04/w04-r2.json) |
-| [W05](../weeks/05.md) | [默认输出](w05/w05-base.json) | [t64](w05/w05-t64.json) · [CPU 加法](w05/device-cpu.json) |
-| [W06](../weeks/06.md) | [默认输出](w06/w06-base.json) | [t7](w06/w06-t7.json) · [图捕获](w06/compile-eager.json) · [编译](w06/compile-inductor.json) |
-| [W07](../weeks/07.md) | [默认输出](w07/w07-base.json) | [unequal](w07/w07-unequal.json) |
-| [W08](../weeks/08.md) | [默认输出](w08/w08-base.json) | [p4](w08/w08-p4.json) |
-| [W09](../weeks/09.md) | [默认输出](w09/w09-base.json) | [long](w09/w09-long.json) |
-| [W10](../weeks/10.md) | [默认输出](w10/w10-base.json) | [four](w10/w10-four.json) |
+| [W04](../weeks/04.md) | [默认输出](w04/w04-base.json) | [r2](w04/w04-r2.json) · [变式练习](w04/w04-r4.json) |
+| [W05](../weeks/05.md) | [默认输出](w05/w05-base.json) | [t64](w05/w05-t64.json) · [CPU 加法](w05/device-cpu.json) · [变式练习](w05/w05-t100.json) |
+| [W06](../weeks/06.md) | [16 列采样](w06/w06-t16.json) · [无采样](w06/w06-base.json) | [t7](w06/w06-t7.json) · [图捕获](w06/compile-eager.json) · [编译](w06/compile-inductor.json) · [变式练习](w06/w06-t127.json) |
+| [W07](../weeks/07.md) | [默认输出](w07/w07-base.json) | [unequal](w07/w07-unequal.json) · [变式练习](w07/w07-one.json) |
+| [W08](../weeks/08.md) | [默认输出](w08/w08-base.json) | [p4](w08/w08-p4.json) · [变式练习](w08/w08-p8.json) |
+| [W09](../weeks/09.md) | [默认输出](w09/w09-base.json) | [64 入、5 出](w09/w09-p64.json) · [64 入、8 出](w09/w09-long.json) |
+| [W10](../weeks/10.md) | [默认输出](w10/w10-base.json) | [four](w10/w10-four.json) · [变式练习](w10/outlier.json) |
 | [W11](../weeks/11.md) | [默认输出](w11/w11-base.json) | [b8](w11/w11-b8.json) · [s3](w11/w11-s3.json) · [短请求优先](w11/w11-sorted.json) |
-| [W12](../weeks/12.md) | [默认输出](w12/w12-base.json) | [cached](w12/w12-cached.json) · [plain](w12/w12-plain.json) · [并发 2](w12/w12-pair.json) · [默认原始行](w12/w12-base-raw.csv) · [逐组结果](w12/w12-base-summary.csv) |
+| [W12](../weeks/12.md) | [默认输出](w12/w12-base.json) | [cached](w12/w12-cached.json) · [plain](w12/w12-plain.json) · [并发 2](w12/w12-pair.json) · [默认原始行](w12/w12-base-raw.csv) · [逐组结果](w12/w12-base-summary.csv) · [变式练习](w12/w12-pair-summary.csv) |
 
 这些记录是课程示例，不代表学习者已经完成验收。学习日志可写在[复盘页](../review.md)。

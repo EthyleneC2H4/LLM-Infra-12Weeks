@@ -38,7 +38,9 @@ python3 labs/run.py 01
 | 复核参考实现 | `python3 labs/check.py 02 --reference`。对所有周用 `python3 labs/check.py all --reference`。不导入和覆盖你的作业。 |
 | 看一个小例子 | `python3 solutions/w02/solution.py`。详细推导看[全部题解](../solutions/README.md)，数值证据看[测量记录](../examples/README.md)。 |
 
-默认 W03 会生成 `results/w03-mid.pt` 与 `results/w03-base.pt`，每次运行 W03 都会重写这两个文件。想保留不同种子的权重时先另存。W04、09、10、12 需要基座，缺失时自动训练一次。W04 只在内存里加载低秩适配器，推理和结业压测用的是复制任务的基座。样本都由程序生成。[训练实现](training.py)
+默认 W03 会写入 `results/w03-mid.pt` 与 `results/w03-base.pt`，再次运行会更新它们。W04、09、10、12 复用默认基座，缺失时自动训练一次。W04 只在内存里加载低秩适配器，推理和结业压测仍用复制任务的基座。[训练实现](training.py)
+
+**换种子时保留基座。** 单独指定 `--tag` 只改变报告名。第 3 周可同时加 `--isolated` 和非默认标签，例如 `python3 labs/run.py 03 --seed 73 --isolated --tag gate`。该轮权重写到 `results/runs/w03-gate/`，报告写到 `results/w03-gate.json`。要保留多次测量，请换标签。两组验收命令见[第 1 关](../index.html#review-gate1)。
 
 ### 把一周浓缩成一次可复现的实验
 
@@ -49,10 +51,10 @@ python3 labs/run.py 01
 | [03](../weeks/03.md) | [save、restored](training.py) | 恢复分支与连续分支的最大参数差 | `--reset-opt` |
 | [04](../weeks/04.md) | [LowRank](training.py) | 两个任务各自的整串正确率 | `--rank 2` |
 | [05](../weeks/05.md) | [w05](systems.py) | 不足一块的位置数 | `--tile 64` |
-| [06](../weeks/06.md) | [tiled_attention](systems.py) | 各块与全量基准的最大绝对误差 | `--tile 7 --profile` |
-| [07](../weeks/07.md) | [_ddp_worker](systems.py) | 与全局梯度的误差 | `--uneven` |
+| [06](../weeks/06.md) | [tiled_attention](systems.py) | 各块与全量基准的最大绝对误差 | 两组都加 `--profile`，只改变 `--tile` |
+| [07](../weeks/07.md) | [_ddp_worker](systems.py) | 与全局梯度的误差 | `--uneven` 对应 2 + 6，另可用 `--rank0 1` 指定 1 + 7 |
 | [08](../weeks/08.md) | [w08](systems.py) | 局部结果相加的重建误差 | `--parts 4` |
-| [09](../weeks/09.md) | [stream](tiny.py) | 每次前向的输入长度和 KV 占用 | `--prompt 64` |
+| [09](../weeks/09.md) | [stream](tiny.py) | 每次前向的输入长度和 KV 占用 | `--prompt 64`，两组都生成 5 枚 |
 | [10](../weeks/10.md) | [fake_quant](inference.py) | 反量化后 logits 均方根误差 | `--bits 4` |
 | [11](../weeks/11.md) | [schedule](inference.py) | 占满槽位的时间和首轮号 | `--slots 3` 或 `--block 8` 分开改 |
 | [12](../weeks/12.md) | [handler、request、w12](service.py) | 配对请求的 TTFT、TPOT 和服务端排队 | `--no-cache` |

@@ -53,12 +53,11 @@ python3 labs/check.py 03 --reference
 第二行答案 CE 甚至更小，却没有沿原轨迹继续。做恢复测试时，先检查相同起点与下一批样本，再比较更新后的参数。只加载模型适合开启新的优化过程。继续原训练则应保存模型、优化器、步数、随机数与采样器状态。若使用调度器、梯度缩放器或断在梯度累积中途，还要保存其状态或从完整更新边界恢复。[本地保存与恢复](../../labs/training.py) · [PyTorch 指南](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html) · [TorchTitan 的 Trainer.train](https://github.com/pytorch/torchtitan/blob/main/torchtitan/trainer.py)
 
 ```bash
-python3 labs/run.py 03 --seed 7 --tag alt
-python3 labs/run.py 03 --seed 7 --reset-opt --tag altreset
-python3 labs/run.py 03
+python3 labs/run.py 03 --seed 7 --tag alt --isolated
+python3 labs/run.py 03 --seed 7 --reset-opt --tag altreset --isolated
 ```
 
-第三行把下游共用的基座重建为默认种子。`--tag` 只区分日志。
+这两次把权重分别存入 `results/runs/w03-alt/` 和 `results/runs/w03-altreset/`。共用基座保持原样，报告仍在 `results/`。可以把两个 JSON 一起放进[实验对照表](../../index.html#w03-readout)。
 
 ## 加练 · 对齐横轴再画训练曲线
 

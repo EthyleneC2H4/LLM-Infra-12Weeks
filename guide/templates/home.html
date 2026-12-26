@@ -1,4 +1,5 @@
 {% from 'icons.html' import icon %}
+{% from 'budget.html' import budget %}
 <div class="cover-title">
   <h1>大模型训练、推理与 <span>AI Infra</span></h1>
   <div class="facts">
@@ -19,6 +20,22 @@
       <a class="ghost" id="startvideo" href="{{ weeks[0].video[0][0].href }}" target="_blank" rel="noopener noreferrer">{{ icon('play') }}<span>播放 07:52–22:11</span></a>
     </div>
   </div>
+</section>
+<section id="week-plan" aria-labelledby="plan-title">
+  <div class="plan-head">
+    <h2 id="plan-title">第 1 周安排</h2>
+    {{ budget("home") }}
+  </div>
+  <nav id="plan-days" aria-label="按时间安排本周学习">
+    {% for code, name in [('A','看视频'),('B','听后复述'),('C','对照实验'),('D','独立作业'),('transfer','变式练习'),('extra','进阶追问')] %}
+      <a data-slot="{{ code }}" href="#w01-{{ code }}"{% if loop.index>4 %} hidden{% endif %}>
+        <b>{{ code if loop.index<=4 else '+' }}</b>
+        <span>{{ name }}</span>
+        <small>{{ weeks[0].minutes[loop.index0] if loop.index<=4 else 60 }} 分</small>
+      </a>
+    {% endfor %}
+  </nav>
+  <p class="plan-hint" id="plan-hint" aria-live="polite"></p>
 </section>
 <section id="route" aria-labelledby="route-title">
   <div class="route-header">

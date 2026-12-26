@@ -59,7 +59,9 @@ python3 labs/check.py 09 --reference
 
 [默认日志](../../examples/w09/w09-base.json) 两条路径产生相同 token，逐步 logits 最大差约 1.43 × 10⁻⁶。若输入已经缓存 6 位，下一枚查询的绝对位置是 6。直接拿普通的 1×7 左上角三角掩码会错误地挡住历史。读 [Block.forward](../../labs/tiny.py) 的 `qi`，再看 [nanochat 的 KVCache](https://github.com/karpathy/nanochat/blob/master/nanochat/engine.py) 如何追踪位置。
 
-[长输入样例](../../examples/w09/w09-long.json) 处理 64 位提示、8 位输出，最后一轮已有 71 个位置，共 54,528 B。即使输出不合复制规则，这个实验依然能检验两条路径是否一致。
+先只改提示长度。两组都生成 5 枚 token。提示从 6 枚变成 64 枚时，末次前向的缓存从 10 个位置升至 68 个位置，占用从 7,680 B 升至 52,224 B。差值正好是 `58 × 768 B`。[64 入、5 出](../../examples/w09/w09-p64.json)
+
+第 7 小时再固定提示长度 64，把输出改为 8 枚。最后一轮已有 71 个位置，共 54,528 B。长提示只用于检查形状和路径一致性。[64 入、8 出](../../examples/w09/w09-long.json)
 
 ## 加练 · 比较误差的来源
 

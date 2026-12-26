@@ -105,6 +105,7 @@
     "stops",
     "warmup",
     "responses",
+    "hours",
   ];
   const validKeys = {
     done: new Set(weekIds.flatMap((id) => letters.map((k) => id + k))),
@@ -121,6 +122,7 @@
       "preferred",
     ]),
     responses: new Set(questions.keys()),
+    hours: new Set(weekIds),
   };
   const empty = () => ({
     done: {},
@@ -130,6 +132,7 @@
     stops: {},
     warmup: {},
     responses: {},
+    hours: {},
   });
   function validWarmup(key, value) {
     if (key === "checked" || key === "preferred")
@@ -152,7 +155,9 @@
       for (const [key, v] of Object.entries(bucket)) {
         const valid =
           validKeys[field].has(key) &&
-          (field === "warmup"
+          (field === "hours"
+            ? [6, 7, 8].includes(v)
+            : field === "warmup"
             ? validWarmup(key, v)
             : field === "notes" || field === "responses"
             ? typeof v === "string"
@@ -342,7 +347,7 @@
       phase.textContent = "第 " + Number(week.no) + " 周 · " + letter + " 课";
       clock.textContent = kickoff
         ? "前 45 分钟"
-        : labels[section] + " " + [90, 90, 100, 80][section] + " 分钟";
+        : labels[section] + " " + week.minutes[section] + " 分钟";
       title.textContent = week.title;
       desc.textContent = kickoff
         ? "先看 14 分钟视频，试着预测下一个字符，再用小实验核对。"
@@ -466,6 +471,71 @@
       );
     };
   }
+  // An extra hour does not add a required lesson or change previous checkmarks.
+  function showPlan(next) {
+    const home = get("week-plan");
+    home.hidden = !next;
+    for (const picker of all("[data-hours]")) {
+      const onHome = picker.dataset.hours === "home";
+      const week = onHome
+        ? next?.week
+        : weeks[weekIds.indexOf(picker.dataset.hours)];
+      if (!week) continue;
+      const id = "w" + week.no;
+      const hours = state.hours[id] || 6;
+      picker.dataset.weekId = id;
+      for (const button of all("[data-budget]", picker)) {
+        button.setAttribute(
+          "aria-pressed",
+          String(Number(button.dataset.budget) === hours),
+        );
+      }
+      if (onHome) {
+        get("plan-title").textContent = "第 " + Number(week.no) + " 周安排";
+        for (const link of all("[data-slot]", home)) {
+          const slot = link.dataset.slot;
+          const index = letters.indexOf(slot);
+          link.href = "#" + id + "-" + slot;
+          link.hidden =
+            (slot === "transfer" && hours < 7) ||
+            (slot === "extra" && hours < 8);
+          if (index >= 0) {
+            one("small", link).textContent = week.minutes[index] + " 分";
+            link.classList.toggle("finished", !!state.done[id + slot]);
+          }
+          if (slot === next.letter) link.setAttribute("aria-current", "step");
+          else link.removeAttribute("aria-current");
+        }
+        get("plan-hint").textContent =
+          hours === 6
+            ? "本周交付　" + week.outcome
+            : "变式练习　" +
+              week.transfer +
+              (hours === 8 ? "　·　进阶追问　" + week.extra : "");
+      } else {
+        const page = get(id);
+        for (const link of all("[data-option]", page))
+          link.hidden = Number(link.dataset.option) > hours;
+        const nextLink = one(".advance", get(id + "-finish"));
+        nextLink.href = "#" + id + (hours > 6 ? "-transfer" : "-notes");
+        nextLink.firstChild.textContent =
+          hours > 6 ? "进入第 7 小时 · 变式练习 " : "整理本周笔记 ";
+        one(".trial-links a:last-child", page).href =
+          "#" + id + (hours === 8 ? "-extra" : "-notes");
+        one(".trial-links a:last-child", page).lastChild.textContent =
+          hours === 8 ? "继续第 8 小时" : "本周笔记";
+      }
+    }
+  }
+  for (const button of all("[data-budget]")) {
+    button.onclick = () => {
+      const id = button.closest("[data-hours]").dataset.weekId;
+      const hours = Number(button.dataset.budget);
+      change("hours", id, hours);
+      progress();
+      if (!canSave) toast("本周时长仅在当前页面暂存");
+    };
+  }
   function progress() {
     const last = resumeClip();
     let finished = 0,
@@ -536,6 +606,7 @@
     get("nprogress").textContent = finished + " / 48";
     get("pg").value = finished;
     updateStart(next);
+    showPlan(next);
   }
   for (const el of all("[data-check]")) {
     el.addEventListener("change", () => {
@@ -891,6 +962,8 @@
     for (const week of weeks) {
       const id = "w" + week.no;
       lines.push("## " + id.toUpperCase() + " · " + week.title, "");
+      const hours = state.hours[id] || 6;
+      lines.push("本周计划 " + hours + " 小时 · 核心 6 小时", "");
       letters.forEach((k, i) =>
         lines.push(
           "- [" +
@@ -898,9 +971,14 @@
             "] " +
             k +
             " 课 · " +
-            labels[i],
+            labels[i] +
+            " · " +
+            week.minutes[i] +
+            " 分钟",
         ),
       );
+      if (hours >= 7) lines.push("- 变式练习 · 60 分钟 · " + week.transfer);
+      if (hours === 8) lines.push("- 进阶追问 · 60 分钟 · " + week.extra);
       lines.push("");
       for (const clip of clips.filter((c) => c.week === id)) {
         lines.push(
@@ -1133,6 +1211,10 @@
     get("source").href = data.docs[active];
     let target = place ? get(active + "-" + place) : null;
     if (target && !page.contains(target)) target = null;
+    if (target?.matches("details.transfer,details.deepening,details.readout")) {
+      target.open = true;
+      target = one("summary", target);
+    }
     const returning = solutionVisit?.to === location.hash && !!target;
     get("return-task").hidden = !returning;
     if (returning) target.after(get("return-task"));

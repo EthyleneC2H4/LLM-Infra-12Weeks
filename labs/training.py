@@ -113,7 +113,7 @@ def restored(path, reset_opt=False):
     return net, opt, rng, ck["step"]
 
 
-def w03(steps=140, seed=42, reset_opt=False):
+def w03(steps=140, seed=42, reset_opt=False, save_to=None):
     init(seed)
     pool, held_out = corpus(seed)
     boundary = len(pool)
@@ -127,8 +127,10 @@ def w03(steps=140, seed=42, reset_opt=False):
     net = TinyLM()
     opt = torch.optim.AdamW(net.parameters(), lr=0.003)
     rng = torch.Generator().manual_seed(seed + 1)
-    OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / "w03-mid.pt"
+    # 阶段验收可另存一套权重，让下游课程继续使用默认基座。
+    directory = OUT if save_to is None else save_to
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / "w03-mid.pt"
 
     def run(net, opt, rng, start, end):
         for step in range(start, end):
@@ -145,7 +147,7 @@ def w03(steps=140, seed=42, reset_opt=False):
     if not reset_opt:
         assert err < 1e-6, f"恢复误差过大 {err}"
     # 下游使用连续训练所得权重。故障注入只影响对照分支。
-    final = OUT / "w03-base.pt"
+    final = directory / "w03-base.pt"
     save(final, net, opt, rng, steps, seed)
     return {
         "steps": steps,
@@ -162,7 +164,7 @@ def w03(steps=140, seed=42, reset_opt=False):
         "reset_opt": reset_opt,
         "resume_max_abs": err,
         "resumed_validation": evaluate(other, valid),
-        "checkpoint": "results/" + final.name,
+        "checkpoint": final.relative_to(OUT.parent).as_posix(),
     }
 
 

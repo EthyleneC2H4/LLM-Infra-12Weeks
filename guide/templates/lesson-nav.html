@@ -1,7 +1,9 @@
 {% from "icons.html" import icon %}
+{% from "budget.html" import week_header %}
+{{ week_header(week) }}
 <nav class="steps" aria-label="本周课次">
   {% for k, label in [('A','看片'),('B','精听'),('C','实验'),('D','独立题')] %}
-  <button type="button" data-jump="w{{ no }}{{ k }}"><span>{{ k }}</span><span>{{ label }}</span></button>
+  <button type="button" data-jump="w{{ no }}{{ k }}"><span>{{ k }}</span><span>{{ label }}<small class="step-duration"> {{ week.minutes[loop.index0] }} 分</small></span></button>
   {% endfor %}
   <button type="button" class="write-note" data-quick-note="w{{ no }}" aria-label="记一笔" title="记一笔">{{ icon('notes') }}<span>记一笔</span></button>
   <a href="#s{{ no }}" aria-label="本周题解" title="本周题解">{{ icon('code') }}<span>题解</span></a>

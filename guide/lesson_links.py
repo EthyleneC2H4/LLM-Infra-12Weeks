@@ -3,7 +3,7 @@
 import ast
 import re
 
-from activities import LABS
+from activities import LABS, baseline_tag
 from bs4 import BeautifulSoup
 
 
@@ -184,7 +184,7 @@ def pair_sample(a, files, week):
     key = a["data-field"]
     if no == "11" and key == "pages":
         variant, label = "b8", "页长 8"
-    base = "cached" if no == "12" else "base"
+    base = baseline_tag(no)
     prefix = f"examples/{week}/{week}-"
     is_base = a["href"] == prefix + base + ".json"
     other = prefix + (variant if is_base else base) + ".json"
@@ -205,7 +205,7 @@ def connect_fields(page, week, files):
     control = "b8" if no == "11" else variant
     rows = page.select(".lab-steps > li")
     for i, row in enumerate(rows):
-        tag = "base" if i == 0 or no == "02" else control
+        tag = baseline_tag(no) if i == 0 or no == "02" else control
         path = f"examples/{week}/{week}-{tag}.json"
         for code in row.select("code"):
             if code.parent.name == "a":
@@ -221,7 +221,9 @@ def connect_fields(page, week, files):
                 continue
             action = link(path, "", field=key, line=str(line))
             action["class"] = "metric"
-            action["title"] = "在" + ("基准" if tag == "base" else "对照") + "样例中查看 " + key
+            action["title"] = (
+                "在" + ("基准" if tag == baseline_tag(no) else "对照") + "样例中查看 " + key
+            )
             code.wrap(action)
         if row.select_one(".metric"):
             for extra in row.select("a[data-find]"):
@@ -302,12 +304,7 @@ def connect_lessons(page, no, lessons, question):
     plan = command.find_previous_sibling("p")
     if "写出本次预测" not in plan.get_text():
         raise ValueError(f"{w} 找不到实验前的预测说明")
-    plan.clear()
-    plan.append(
-        "先用 3 分钟回想，7 分钟写预测。用 55 分钟跑基准、20 分钟做对照，留 15 分钟记观察。命令从"
-    )
-    plan.append(link("#labs-root", "学习包根目录", root=""))
-    plan.append("运行。")
+    plan.select_one('a[href="#labs-root"]')["data-root"] = ""
     prediction = fragment('<p class="prediction"><b>先猜一下</b></p>').p
     prediction.append(question + "　")
     prediction.append(
@@ -322,7 +319,7 @@ def connect_lessons(page, no, lessons, question):
     )
     plan.insert_after(prediction)
     module, variant, label, first, second = LABS[no]
-    base = "cached" if no == "12" else "base"
+    base = baseline_tag(no)
     prefix = f"examples/{w}/{w}-"
 
     def result(tag, label, key):
@@ -342,7 +339,7 @@ def connect_lessons(page, no, lessons, question):
     items["class"] = "lab-steps"
     one, two, third, *more_steps = items.find_all("li", recursive=False)
     for item in more_steps:
-        item.append(link(s + "-lab", "恢复默认基座的命令"))
+        item.append(link(s + "-lab", "查看隔离权重示例"))
     if no == "12":
         one.append(link("#labs-bench", "完整压测步骤"))
         column = next(c for c in two.select("code") if c.get_text() == "queue_ms")
@@ -397,9 +394,30 @@ def connect_lessons(page, no, lessons, question):
         write(w, "先写我的回答", prompt.get_text().strip(), "self", "D 课 · 闭卷自测")
     )
     extra = next(h for h in page.select("h2") if h.get_text() == "有余力再做")
-    anchor(extra, w + "-extra")
-    extra_text = extra.find_next_sibling("p")
+    extra.string = "按可用时间加练"
+    trial = page.select_one("details.transfer")
+    deep = page.select_one("details.deepening")
+    anchor(trial, w + "-transfer")
+    anchor(deep, w + "-extra")
+    trial.append(
+        links(
+            "trial-links",
+            write(
+                w,
+                "写下我的实验结论",
+                trial.p.get_text().split("　", 1)[-1]
+                + " 哪个变量改变了？记录两组读数和结论的适用条件。",
+                "transfer",
+                "变式练习",
+            ),
+            link("#" + w + "-notes", "本周笔记", "notes"),
+        )
+    )
+    extra_text = deep.find_all("p")[-1]
     after = links("extra-links")
+    after.append(
+        write(w, "记下进阶收获", extra_text.get_text().split("　", 1)[-1], "deep", "进阶追问")
+    )
     if no not in {"04", "08", "12"}:
         after.append(link(s + "-more", "加练示范", "book"))
     if no == "01":
@@ -426,6 +444,12 @@ def connect_lessons(page, no, lessons, question):
 
 
 def connect_review(page):
+    # The Markdown entry points are attached to the headings below in the reader.
+    for jump in page.select("a[name]"):
+        parent = jump.parent
+        jump.decompose()
+        if parent.name == "p" and not parent.get_text(strip=True):
+            parent.decompose()
     for n in (1, 2, 3):
         heading = next(h for h in page.select("h3") if h.get_text().startswith(f"第 {n} 关"))
         anchor(heading, f"review-gate{n}")

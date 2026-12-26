@@ -1,0 +1,21 @@
+{% macro budget(id) -%}
+  <div class="budget" role="group" aria-label="设置这一周的学习时长" data-hours="{{ id }}">
+    {% for h in [6,7,8] %}
+      <button type="button" data-budget="{{ h }}" aria-pressed="{{ 'true' if h==6 else 'false' }}">{{ h }} 小时</button>
+    {% endfor %}
+  </div>
+{%- endmacro %}
+{% macro week_header(week) %}
+<div class="week-meta">
+  <div class="week-byline">
+    <span>第 {{ week.no|int }} 周</span><span>视频 {{ week.duration }}</span>
+    <span class="week-count" data-week-count="{{ week.no }}">0/4 课</span>
+  </div>
+  {{ budget("w"+week.no) }}
+</div>
+<div class="week-plan">
+  <span>本周交付　{{ week.outcome }}</span>
+  <a href="#w{{ week.no }}-transfer" data-option="7" hidden>变式练习 · 60 分</a>
+  <a href="#w{{ week.no }}-extra" data-option="8" hidden>进阶追问 · 60 分</a>
+</div>
+{% endmacro %}

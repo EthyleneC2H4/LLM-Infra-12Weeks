@@ -1,0 +1,44 @@
+{
+  "week": 1,
+  "params": {
+    "number": 9000
+  },
+  "env": {
+    "torch": "2.11.0",
+    "python": "3.12.0",
+    "os": "Darwin",
+    "arch": "arm64",
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "result": {
+    "record": "^9000=9000;",
+    "vocab": "0123456789^=;",
+    "x": "^9000=9000",
+    "y": "9000=9000;",
+    "pairs": [
+      "0 ^→9",
+      "1 9→0",
+      "2 0→0",
+      "3 0→0",
+      "4 0→=",
+      "5 =→9",
+      "6 9→0",
+      "7 0→0",
+      "8 0→0",
+      "9 0→;"
+    ],
+    "input_shape": [
+      2,
+      10
+    ],
+    "logits_shape": [
+      2,
+      10,
+      13
+    ],
+    "first_answer_index": 5,
+    "future_change_max_abs": 0.0,
+    "initial_ce": 2.91719
+  }
+}

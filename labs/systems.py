@@ -127,7 +127,7 @@ def w06(tile=16, profile=False):
     return out
 
 
-def _ddp_worker(rank, directory, uneven):
+def _ddp_worker(rank, directory, split):
     init(1)
     path = Path(directory)
     dist.init_process_group(
@@ -140,7 +140,6 @@ def _ddp_worker(rank, directory, uneven):
     try:
         ddp = torch.nn.parallel.DistributedDataParallel(TinyLM())
         data = rows([1234, 5762, 9912, 8367, 3542, 2201, 8123, 7108])
-        split = 2 if uneven else 4
         local = data[:split] if rank == 0 else data[split:]
 
         def backward(net, batch, weight=1.0):
@@ -174,18 +173,21 @@ def _ddp_worker(rank, directory, uneven):
         dist.destroy_process_group()
 
 
-def w07(uneven=False):
+def w07(uneven=False, rank0=None):
+    if rank0 is not None and (uneven or not 1 <= rank0 <= 7):
+        raise ValueError("rank0 必须在 1 到 7 之间，并且不能同时指定 uneven")
+    split = rank0 if rank0 is not None else (2 if uneven else 4)
     if not (dist.is_available() and dist.is_gloo_available()):
         raise RuntimeError("本实验需要带 Gloo 后端的 PyTorch。请参考 labs/README.md。")
     with tempfile.TemporaryDirectory() as directory:
         torch.multiprocessing.spawn(
-            _ddp_worker, args=(str(Path(directory).resolve()), uneven), nprocs=2, join=True
+            _ddp_worker, args=(str(Path(directory).resolve()), split), nprocs=2, join=True
         )
         reports = [
             json.loads((Path(directory) / f"{rank}.json").read_text()) for rank in range(2)
         ]
     assert reports[0]["ddp_grad_norm"] == reports[1]["ddp_grad_norm"]
-    return {"backend": "gloo", "world_size": 2, "uneven": uneven, "ranks": reports}
+    return {"backend": "gloo", "world_size": 2, "uneven": split != 4, "ranks": reports}
 
 
 def w08(parts=2):
