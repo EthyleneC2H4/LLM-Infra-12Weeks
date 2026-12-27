@@ -14,6 +14,7 @@ from urllib.parse import unquote
 
 from activities import QUESTIONS
 from bs4 import BeautifulSoup, NavigableString
+from deepinfer_page import TOPICS, render_deepinfer
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from lesson_links import (
     anchor_sections,
@@ -42,6 +43,7 @@ DOCUMENTS = {
     "videos": ("videos.md", "视频课表"),
     "resources": ("resources.md", "课程与资源"),
     "labs": ("labs/README.md", "实验手册"),
+    "deepinfer": ("DeepInfer.md", "DeepInfer 专题"),
     "review": ("review.md", "复盘与验收"),
     "evidence": ("examples/README.md", "实测样例"),
     "capstone": ("solutions/capstone.md", "结业报告示范"),
@@ -95,6 +97,9 @@ def read_page(path, files):
             a["rel"] = "noopener noreferrer"
             continue
         location, _, fragment = href.partition("#")
+        if not location and fragment:
+            a["href"] = "#" + ROUTES[path] + "-" + unquote(fragment)
+            continue
         ref = posixpath.normpath(posixpath.join(posixpath.dirname(path), location))
         if ref == "index.html":
             a["href"] = "#" + (fragment or "home")
@@ -116,7 +121,7 @@ def read_page(path, files):
             if (
                 ref.startswith(("examples/", "labs/", "solutions/", "tests/", "guide/"))
                 and ref != "labs/my_lab.py"
-                and local.suffix in {".json", ".py", ".csv", ".txt"}
+                and local.suffix in {".json", ".jsonl", ".py", ".csv", ".txt"}
             ):
                 files[ref] = local.read_text(encoding="utf-8")
                 a["data-file"] = ref
@@ -261,6 +266,7 @@ def week_info(number, row, page, clips):
         "reserves": reserves,
         "transfer": page.select_one(".transfer summary").get_text().split(" · ", 1)[1],
         "extra": page.select_one(".deepening summary").get_text().split(" · ", 1)[1],
+        "deepinfer": TOPICS.get(f"{number:02}"),
         "no": f"{number:02}",
         "title": page.h1.get_text().split(" · ", 1)[1],
         "stage": STAGES[(number - 1) // 4],
@@ -507,6 +513,7 @@ def build():
     titles = {slug: title for slug, (_, title) in DOCUMENTS.items()}
     source = {slug: read_page(file, files) for slug, file in docs.items()}
     clips = parse_clips(source["videos"])
+    di_clips = []
     for slug, page in source.items():
         format_tables(page, slug)
         anchor_sections(page, slug)
@@ -541,6 +548,8 @@ def build():
     for slug, part in source.items():
         if slug not in pages:
             part.h1.find_next_sibling("p").decompose()
+            if slug == "deepinfer":
+                di_clips = render_deepinfer(part, template)
             if slug == "videos":
                 part.select_one(".tbl").insert_before(html(template("clip-tools", weeks=weeks)))
             if slug == "review":
@@ -554,7 +563,14 @@ def build():
         page = html(markup)
         locate_files(page, slug, files, ROOT)
         pages[slug] = str(page)
-    data = {"titles": titles, "docs": docs, "weeks": weeks, "files": files, "clips": clips}
+    data = {
+        "titles": titles,
+        "docs": docs,
+        "weeks": weeks,
+        "files": files,
+        "clips": clips,
+        "diClips": di_clips,
+    }
     for key, suffix in [("trace", "base"), ("sortedTrace", "sorted")]:
         path = ROOT / f"examples/w11/w11-{suffix}.json"
         data[key] = json.loads(path.read_text(encoding="utf-8"))["result"]
@@ -577,11 +593,12 @@ def build():
                     "activities.css",
                     "path.css",
                     "plan.css",
+                    "deepinfer.css",
                 )
             ),
             javascript="\n".join(
                 (HERE / name).read_text(encoding="utf-8")
-                for name in ("reader.js", "widgets.js", "readout.js")
+                for name in ("reader.js", "widgets.js", "readout.js", "deepinfer.js")
             ),
         )
         + "\n"

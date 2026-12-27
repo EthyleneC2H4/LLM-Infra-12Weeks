@@ -1,0 +1,2 @@
+{"teaching_example":true,"model_name":"synthetic-example","ep_size":8,"cp":2,"dp_size":4,"context_length":32768,"non_cached_tokens":4096,"decode_num_requests":8,"nextn":5,"mtp_varlen":false,"decode_avg_sps":20.0,"decode_tokens_per_s_per_gpu":480.0}
+{"teaching_example":true,"model_name":"synthetic-example","ep_size":8,"cp":2,"dp_size":4,"context_length":32768,"non_cached_tokens":4096,"decode_num_requests":16,"nextn":5,"mtp_varlen":false,"decode_avg_sps":15.0,"decode_tokens_per_s_per_gpu":720.0}

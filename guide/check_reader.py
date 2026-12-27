@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+import check_deepinfer
 import check_location
 import check_path
 import check_plan
@@ -248,6 +249,10 @@ def main() -> None:
             check_plan.check_weekly_choice,
             check_plan.check_trial_route,
             check_plan.check_controlled_trials,
+            check_deepinfer.check_deepinfer,
+            check_deepinfer.check_di_stops,
+            check_deepinfer.check_di_lab,
+            check_deepinfer.check_di_editor,
         ):
             context = browser.new_context(locale="zh-CN", reduced_motion="reduce")
             context.route(re.compile(r"^https?://"), lambda route: route.abort())

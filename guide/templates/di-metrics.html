@@ -1,0 +1,18 @@
+<section class="sandbox di-metrics" aria-label="估算单卡吞吐和每用户速度">
+  <div class="suptitle">固定步速的教学算例 · 无设备实测</div>
+  <h3>请求翻倍，用户会等得更久吗？</h3>
+  <label class="di-selection">每个 DP rank 的请求数
+    <select id="di-load"><option value="8">8 条 · 20 步/秒</option><option value="16">16 条 · 15 步/秒</option></select>
+  </label>
+  <div class="di-slider">
+    <label for="di-rate">假设草稿接受率</label><output id="di-pct" for="di-rate">40%</output>
+    <input type="range" min="0" max="100" value="40" step="5" id="di-rate">
+  </div>
+  <label class="di-variable"><input type="checkbox" id="di-varlen">改用变长验证，检查公式适用范围</label>
+  <div class="calc" aria-live="polite">
+    <div>满接受 · 每卡<b id="di-full">480</b></div>
+    <div>估算 · 每卡<b id="di-tps">240</b></div>
+    <div>估算 · 每用户<b id="di-speed">60</b></div>
+  </div>
+  <p class="tiny" id="di-calc-info"></p>
+</section>

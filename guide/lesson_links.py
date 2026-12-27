@@ -132,7 +132,7 @@ def locate_files(page, slug, files, root):
             if (
                 not local.is_relative_to(root)
                 or not path.startswith(("examples/", "labs/", "solutions/"))
-                or local.suffix not in {".py", ".json", ".csv"}
+                or local.suffix not in {".py", ".json", ".jsonl", ".csv"}
                 or local == root / "labs/my_lab.py"
             ):
                 raise ValueError(f"无效的预览路径 {path}")

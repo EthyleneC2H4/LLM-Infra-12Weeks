@@ -4,6 +4,8 @@
 
 这些是 AI 助手在测试用 Apple M2、16 GB Mac 上执行得到的参考记录。模型主要计算使用单个 CPU 线程，Python 3.12.0，PyTorch 2.11.0。第 7 周实际启动两个 Gloo 进程，第 12 周包含 HTTP 和客户端线程。计时随机器状态改变。请先写下自己的猜测再展开结果。
 
+**[DeepInfer 专题](../DeepInfer.md)**　[并行](deepinfer/w08.json) · [前缀](deepinfer/w09.json) · [字节数](deepinfer/w10.json) · [接受率](deepinfer/w11.json) · [吞吐量](deepinfer/w12.json) 是本地算术练习。[调用点](deepinfer/trace.json)来自固定提交的静态解析。[两条 JSONL](deepinfer/teaching.jsonl) 为绘图和复算构造，不能用作真机性能证据。
+
 ## 可以先核对这 5 个现象
 
 | 观察 | 本机结果 | 怎样理解 |

@@ -4,6 +4,10 @@
 
 只想知道今天做什么，直接打开[当周指南](README.md)。这页用来解决“没听懂找谁讲”“想读真实代码从哪进”“还有时间可以学什么”。**优先级是针对这套 12 周计划的建议。** 每周主课已经配好，下面的同主题资源可以替换或选读，无需累加。
 
+## DeepSeek 的推理框架
+
+从 [DeepInfer 专题](DeepInfer.md) 跟踪一条请求，再用[官方离线入口](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/offline_inference.py#L32-L60)和[生产部署问答](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md)分清代码覆盖范围。先看[中文源码课的请求路径](https://www.bilibili.com/video/BV1214q6nE1m/?t=2603)，需要完整架构背景再看 [vLLM 社区分享](https://www.bilibili.com/video/BV1cgHP6BEp1/)。技术细节请以固定版本的源码为准。
+
 ## 先认准这几位老师
 
 | 课程与年份 | 在这里学什么 | 推荐打开方式 |

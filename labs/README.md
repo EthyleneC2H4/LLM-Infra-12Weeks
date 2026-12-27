@@ -4,6 +4,8 @@
 
 **从小处开始。** 核心代码使用 Python 和 PyTorch。新环境的依赖清单也装入 NumPy，以便 PyTorch 初始化。程序在 CPU 上运行，不下载数据、不开云资源。第 7 周会启动两个本机进程，第 12 周短暂监听本机回环地址，完成压测后关闭。选修实验单独列在后面。[运行入口](run.py) · [通信代码](systems.py) · [本地服务](service.py)
 
+**[DeepInfer 实验](../DeepInfer.md)**　只需 Python 标准库即可在仓库根目录运行 `python3 labs/deepinfer_lab.py 08`。这是[离线入口的参数验算](deepinfer_lab.py)。准备好[上游源码](../DeepInfer.md#start)后，还能用[静态定位脚本](deepinfer_trace.py)追踪请求。启动完整引擎前先检查[官方环境与设备](../DeepInfer.md#hardware)。
+
 ## 开始运行
 
 在解压或克隆后的文件夹里打开终端。看到 `index.html` 和 `labs/` 就到了学习包根目录，文件夹叫什么都可以。本地双击 [index.html](../index.html) 后可用“复制含路径命令”，自动切到实际目录。通过浏览器访问托管的网页时，请先在终端进入自己的克隆目录。

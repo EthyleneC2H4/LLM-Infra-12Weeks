@@ -4,6 +4,8 @@
 
 按周次和观看状态找片段。打开原片后，请在本段结束处暂停。若要从中途续看，在对应周课的“记录停点”里填入原片时间。表中的时长按原速计算。
 
+**[DeepInfer 专题视频](DeepInfer.md)**　另选九段中文走读，共 1:25:09，计入第 8–12 周的选修时段。先看[请求入口 43:23–54:51](https://www.bilibili.com/video/BV1214q6nE1m/?t=2603)。[并行](DeepInfer.md#08) · [缓存](DeepInfer.md#09) · [精度](DeepInfer.md#10) · [调度](DeepInfer.md#11) · [压测](DeepInfer.md#12)。这九段单独记录，下面 36 段核心视频保持原来的顺序。
+
 | 周与课次 | 直接播放 | 原片区间 | 本段长度 | 看完做一道 |
 |---|---|---|---:|---|
 | [W01 A](weeks/01.md) | [Karpathy · 写一个 GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=472s) | 07:52–42:13 | 34:21 | [为 0017 写输入和目标](solutions/w01/README.md) |

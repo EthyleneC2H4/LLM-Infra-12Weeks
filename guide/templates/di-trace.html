@@ -1,0 +1,8 @@
+<div id="di-route">
+  <div role="group" aria-label="选择请求经过的步骤">
+    {% for label in buttons %}
+    <button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}"><small>{{ loop.index }}</small>{{ label }}</button>
+    {% endfor %}
+  </div>
+  <div aria-live="polite">{{ items|safe }}</div>
+</div>

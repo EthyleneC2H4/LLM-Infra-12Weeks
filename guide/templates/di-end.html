@@ -1,0 +1,9 @@
+{% from 'icons.html' import icon %}
+<div class="di-end">
+  <label class="check"><input type="checkbox" data-di-check="w{{ no }}"><span>已做完实验，能解释结果和限制</span></label>
+  <div class="step-links">
+    <a href="#deepinfer">专题目录</a>
+    <a href="#w{{ no }}-notes">回到周记</a>
+    <a href="#deepinfer-{{ following }}">{{ "下一节" if no!="12" else "专题验收" }} {{ icon("arrow") }}</a>
+  </div>
+</div>

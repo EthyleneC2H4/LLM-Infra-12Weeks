@@ -1,0 +1,86 @@
+[
+  {
+    "stage": "提交提示",
+    "file": "examples/offline_inference.py",
+    "function": "main",
+    "call": "llm.generate",
+    "line": 92
+  },
+  {
+    "stage": "拆成请求",
+    "file": "deepinfer/entrypoints/llm.py",
+    "function": "LLM.generate",
+    "call": "self._add_request",
+    "line": 137
+  },
+  {
+    "stage": "交给引擎",
+    "file": "deepinfer/entrypoints/llm.py",
+    "function": "LLM._add_request",
+    "call": "self.llm_engine.add_request",
+    "line": 162
+  },
+  {
+    "stage": "排入序列",
+    "file": "deepinfer/engine/llm_engine.py",
+    "function": "LLMEngine.add_request",
+    "call": "self.scheduler.add_sequence",
+    "line": 649
+  },
+  {
+    "stage": "驱动循环",
+    "file": "deepinfer/entrypoints/llm.py",
+    "function": "LLM._run_engine",
+    "call": "self.llm_engine.step",
+    "line": 180
+  },
+  {
+    "stage": "选出批次",
+    "file": "deepinfer/engine/llm_engine.py",
+    "function": "LLMEngine.step",
+    "call": "self.scheduler.schedule",
+    "line": 914
+  },
+  {
+    "stage": "发起执行",
+    "file": "deepinfer/engine/llm_engine.py",
+    "function": "LLMEngine._execute_model_async_step",
+    "call": "self._run_workers",
+    "line": 984
+  },
+  {
+    "stage": "运行前向",
+    "file": "deepinfer/worker/worker.py",
+    "function": "Worker.execute_model_step",
+    "call": "self.model_runner.execute_main_model",
+    "line": 124
+  },
+  {
+    "stage": "处理上一步",
+    "file": "deepinfer/worker/worker.py",
+    "function": "Worker.execute_model_step",
+    "call": "self._post_process_step",
+    "line": 146
+  },
+  {
+    "stage": "发起本步采样",
+    "file": "deepinfer/worker/worker.py",
+    "function": "Worker.execute_model_step",
+    "call": "self.model_runner.execute_sample",
+    "line": 156
+  },
+  {
+    "stage": "排空在途输出",
+    "file": "deepinfer/entrypoints/llm.py",
+    "function": "LLM._run_engine",
+    "call": "self.llm_engine.flush_inflight_reqs",
+    "line": 180
+  },
+  {
+    "stage": "保留输出副本",
+    "file": "deepinfer/entrypoints/llm.py",
+    "function": "LLM._run_engine",
+    "call": "RequestOutput.clone",
+    "line": 183
+  }
+]

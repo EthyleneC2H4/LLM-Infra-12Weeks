@@ -1,0 +1,8 @@
+{
+  "index_dim": 128,
+  "index_payload": 64,
+  "index_scales": 4,
+  "index_bytes": 68,
+  "main_bytes": 288,
+  "swa_bytes": 528
+}

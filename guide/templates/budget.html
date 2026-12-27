@@ -16,6 +16,7 @@
 <div class="week-plan">
   <span>本周交付　{{ week.outcome }}</span>
   <a href="#w{{ week.no }}-transfer" data-option="7" hidden>变式练习 · 60 分</a>
-  <a href="#w{{ week.no }}-extra" data-option="8" hidden>进阶追问 · 60 分</a>
+  {% if week.deepinfer %}<a href="#deepinfer-{{ week.no }}" data-option="8" hidden>DeepInfer · 60 分</a>
+  {% else %}<a href="#w{{ week.no }}-extra" data-option="8" hidden>进阶追问 · 60 分</a>{% endif %}
 </div>
 {% endmacro %}

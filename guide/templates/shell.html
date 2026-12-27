@@ -27,7 +27,7 @@
       <button class="icon-btn" id="close-nav" aria-label="收起目录">{{ icon('close') }}</button>
     </div>
     <nav id="nav" aria-label="课程导航">
-      {% for slug, glyph in [('home','overview'),('videos','video'),('solutions','exercise'),('labs','lab'),('resources','folder'),('notebook','notes')] %}
+      {% for slug, glyph in [('home','overview'),('videos','video'),('solutions','exercise'),('labs','lab'),('deepinfer','stack'),('resources','folder'),('notebook','notes')] %}
         <a href="#{{ slug }}" class="navitem">{{ icon(glyph) }}<span>{{ titles[slug] }}</span></a>
       {% endfor %}
       <div class="nav-line"></div>

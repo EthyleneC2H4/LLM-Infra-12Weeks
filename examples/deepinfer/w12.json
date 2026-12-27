@@ -1,0 +1,8 @@
+{
+  "source": "teaching_example",
+  "full_tps_per_device": 480.0,
+  "matches_report": null,
+  "assumed_acceptance": null,
+  "estimated_tps_per_user": null,
+  "estimated_tps_per_device": null
+}

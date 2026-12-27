@@ -20,7 +20,8 @@
   const themeKey = "llminfra.theme";
 
   // Playback happens on the original site. Store only times the learner enters.
-  const clipsById = new Map(clips.map((c) => [c.id, c]));
+  const diWeeks = weeks.filter((w) => w.deepinfer).map((w) => "w" + w.no);
+  const clipsById = new Map([...clips, ...data.diClips].map((c) => [c.id, c]));
   const introTimes = { 1: 472, 4: 1331, 6: 2093 };
   function segmentAt(stop) {
     if (stop === undefined) return null;
@@ -58,7 +59,7 @@
     const stamp = state.stops[clip.id];
     if (stamp === undefined) return clip.href;
     const url = new URL(clip.href);
-    url.searchParams.set("t", stamp + "s");
+    url.searchParams.set("t", stamp + (clip.lesson === "DeepInfer" ? "" : "s"));
     return url.href;
   }
   function resumeClip() {
@@ -74,7 +75,12 @@
       .reverse()
       .find((key) => {
         const c = clipsById.get(key);
-        return c && !state.done[c.week + c.lesson] && !state.seen[key];
+        return (
+          c &&
+          c.lesson !== "DeepInfer" &&
+          !state.done[c.week + c.lesson] &&
+          !state.seen[key]
+        );
       });
     return clipsById.get(id);
   }
@@ -83,7 +89,15 @@
   const questions = new Map();
   for (const week of weekIds) {
     const triggers = all("[data-entry], [data-task]", get(week));
-    triggers.push(...all('#review [data-write="' + week + '"]'));
+    triggers.push(
+      ...all(
+        '#review [data-write="' +
+          week +
+          '"], #deepinfer [data-write="' +
+          week +
+          '"]',
+      ),
+    );
     for (const trigger of triggers) {
       const d = trigger.dataset;
       const clip = clipsById.get(d.task);
@@ -106,13 +120,15 @@
     "warmup",
     "responses",
     "hours",
+    "deepinfer",
   ];
   const validKeys = {
     done: new Set(weekIds.flatMap((id) => letters.map((k) => id + k))),
     stops: new Set(clipsById.keys()),
     notes: new Set(weekIds),
     answers: new Set(weekIds),
-    seen: new Set(clips.map((v) => v.id)),
+    seen: new Set(clipsById.keys()),
+    deepinfer: new Set(diWeeks),
     warmup: new Set([
       "labels",
       "shape",
@@ -133,6 +149,7 @@
     warmup: {},
     responses: {},
     hours: {},
+    deepinfer: {},
   });
   function validWarmup(key, value) {
     if (key === "checked" || key === "preferred")
@@ -228,7 +245,8 @@
       delete state.stops[key]; // reinserting records the newest stop
       if (value !== null) {
         delete state.seen[key];
-        delete state.warmup.preferred;
+        if (clipsById.get(key).lesson !== "DeepInfer")
+          delete state.warmup.preferred;
       }
     }
     if (field === "warmup" && key === "step")
@@ -483,6 +501,9 @@
       if (!week) continue;
       const id = "w" + week.no;
       const hours = state.hours[id] || 6;
+      const extension = week.deepinfer
+        ? "#deepinfer-" + week.no
+        : "#" + id + "-extra";
       picker.dataset.weekId = id;
       for (const button of all("[data-budget]", picker)) {
         button.setAttribute(
@@ -496,6 +517,12 @@
           const slot = link.dataset.slot;
           const index = letters.indexOf(slot);
           link.href = "#" + id + "-" + slot;
+          if (slot === "extra") {
+            link.href = extension;
+            one("span", link).textContent = week.deepinfer
+              ? "DeepInfer"
+              : "进阶追问";
+          }
           link.hidden =
             (slot === "transfer" && hours < 7) ||
             (slot === "extra" && hours < 8);
@@ -521,9 +548,13 @@
         nextLink.firstChild.textContent =
           hours > 6 ? "进入第 7 小时 · 变式练习 " : "整理本周笔记 ";
         one(".trial-links a:last-child", page).href =
-          "#" + id + (hours === 8 ? "-extra" : "-notes");
+          hours === 8 ? extension : "#" + id + "-notes";
         one(".trial-links a:last-child", page).lastChild.textContent =
-          hours === 8 ? "继续第 8 小时" : "本周笔记";
+          hours === 8
+            ? week.deepinfer
+              ? "学 DeepInfer"
+              : "继续第 8 小时"
+            : "本周笔记";
       }
     }
   }
@@ -536,7 +567,47 @@
       if (!canSave) toast("本周时长仅在当前页面暂存");
     };
   }
+  function paintDeepInfer() {
+    const pending = diWeeks.filter((w) => !state.deepinfer[w]);
+    const stopped = Object.keys(state.stops)
+      .reverse()
+      .map((k) => clipsById.get(k))
+      .find(
+        (c) =>
+          c?.lesson === "DeepInfer" &&
+          pending.includes(c.week) &&
+          !state.seen[c.id],
+      );
+    const next = stopped?.week || pending[0];
+    for (const box of all("[data-di-check]"))
+      box.checked = !!state.deepinfer[box.dataset.diCheck];
+    for (const a of all("[data-di-link]")) {
+      const id = a.dataset.diLink;
+      a.classList.toggle("finished", !!state.deepinfer[id]);
+      if (next === id) a.setAttribute("aria-current", "step");
+      else a.removeAttribute("aria-current");
+    }
+    const total = diWeeks.length;
+    get("di-count").textContent =
+      "已完成 " + (total - pending.length) + " / " + total;
+    const resume = get("di-resume");
+    resume.href = next ? "#deepinfer-" + next.slice(1) : "#deepinfer-finish";
+    one("span", resume).textContent = stopped
+      ? "续学 " + stopped.name + " · " + printTime(state.stops[stopped.id])
+      : next
+      ? "进入 " +
+        next.toUpperCase() +
+        " · " +
+        weeks[weekIds.indexOf(next)].deepinfer
+      : "完成专题验收";
+  }
+  for (const box of all("[data-di-check]"))
+    box.onchange = () => {
+      change("deepinfer", box.dataset.diCheck, box.checked);
+      paintDeepInfer();
+    };
   function progress() {
+    paintDeepInfer();
     const last = resumeClip();
     let finished = 0,
       next = last
@@ -666,6 +737,12 @@
       button.classList.toggle("saved", stop !== undefined);
       button.setAttribute("aria-label", label + " " + clip.name);
       const link = one(".video-link", button.closest(".clip"));
+      if (clip.lesson === "DeepInfer") {
+        link.href = playback(clip);
+        one(".timing", link).textContent =
+          stop === undefined ? clip.span : "续播 " + printTime(stop);
+        continue;
+      }
       const row = one('[data-video-row="' + clip.id + '"]');
       const inTable = one("td:nth-child(2) a", row);
       link.href = inTable.href = playback(clip);
@@ -995,6 +1072,29 @@
               : ""),
         );
       }
+      if (week.deepinfer) {
+        lines.push(
+          "",
+          "- [" +
+            (state.deepinfer[id] ? "x" : " ") +
+            "] DeepInfer · " +
+            week.deepinfer,
+        );
+        for (const c of data.diClips.filter((c) => c.week === id)) {
+          const stop = state.stops[c.id];
+          lines.push(
+            "  - [" +
+              (state.seen[c.id] ? "x" : " ") +
+              "] [" +
+              c.name +
+              "](" +
+              playback(c) +
+              ") " +
+              c.span +
+              (stop === undefined ? "" : "，停在 " + printTime(stop)),
+          );
+        }
+      }
       if (state.answers[id]) {
         const q = one('[data-quiz="' + id + '"]');
         const option = one('[data-choice="' + state.answers[id] + '"] span', q);
@@ -1211,7 +1311,11 @@
     get("source").href = data.docs[active];
     let target = place ? get(active + "-" + place) : null;
     if (target && !page.contains(target)) target = null;
-    if (target?.matches("details.transfer,details.deepening,details.readout")) {
+    if (
+      target?.matches(
+        "details.transfer,details.deepening,details.readout,details.di-setup",
+      )
+    ) {
       target.open = true;
       target = one("summary", target);
     }
@@ -1328,6 +1432,36 @@
   function editorPath(path) {
     const file = new URL(path, root);
     return (file.hostname ? "//" + file.hostname : "") + file.pathname;
+  }
+  // A separately cloned checkout is optional. Remote study links always work by default.
+  if (local) {
+    const selector = get("di-editor");
+    get("di-scope").hidden = false;
+    selector.value = "web";
+    const official = all(
+      '#deepinfer a[href^="https://github.com/deepseek-ai/DeepInfer/blob/"]',
+    ).map((a) => {
+      const url = new URL(a.href);
+      const path = url.pathname.split("/").slice(5).join("/");
+      const line = url.hash.match(/^#L(\d+)/)?.[1];
+      const location =
+        editorPath("upstream/DeepInfer/" + path) + (line ? ":" + line : "");
+      return { a, web: a.href, location };
+    });
+    selector.onchange = () => {
+      const scheme = selector.value;
+      for (const { a, web, location } of official) {
+        if (scheme === "web") {
+          a.href = web;
+          a.target = "_blank";
+          a.removeAttribute("title");
+        } else {
+          a.href = scheme + "://file" + location;
+          a.removeAttribute("target");
+          a.title = decodeURIComponent(location);
+        }
+      }
+    };
   }
   function localPath(path) {
     if (!local) return path;
@@ -1698,7 +1832,22 @@
       more: clip.prompt + " " + clip.name,
     });
   }
+  entries.push({
+    name: "DeepInfer 专题",
+    kind: "源码学习",
+    to: "deepinfer",
+    more: "DeepSeek V4.1 Flash 离线推理",
+  });
+  for (const part of all("#deepinfer h2[id]")) {
+    entries.push({
+      name: "DeepInfer · " + part.textContent,
+      kind: "源码学习",
+      to: part.id,
+      more: part.closest(".di-unit")?.textContent || "",
+    });
+  }
   for (const [slug, title] of Object.entries(data.titles)) {
+    if (slug === "deepinfer") continue;
     if (!/^[ws]\d{2}$/.test(slug))
       entries.push({
         name: title,
