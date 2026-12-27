@@ -1,0 +1,19 @@
+<section class="di-prediction" tabindex="-1" id="deepinfer-lab{{ clip.start }}" data-di-question="{{ clip.id }}" aria-labelledby="ask-{{ clip.id }}">
+  <div class="di-premise">{{ premise|safe }}</div>
+  <div class="di-card">
+    <div class="di-prompt" id="ask-{{ clip.id }}">{{ question|safe }}</div>
+    <div role="group" aria-labelledby="ask-{{ clip.id }}">
+      {% for label, why in choices %}
+      {% set letter = "ABC"[loop.index0] %}
+      <button type="button" data-di-choice="{{ letter }}" data-message="{{ why }}" data-correct="{{ 'true' if letter == correct else 'false' }}" aria-pressed="false">
+        <span class="di-letter">{{ letter }}</span><span>{{ label }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="di-feedback" role="status" aria-live="polite"></div>
+    <div class="di-rerun" hidden>
+      <a href="#deepinfer-watch{{ clip.start }}">回看片段和源码</a>
+      <button type="button" data-di-retry>重新作答</button>
+    </div>
+  </div>
+</section>

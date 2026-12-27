@@ -116,3 +116,92 @@ class DeepInferLessons(unittest.TestCase):
             self.assertEqual(locate(f, "Engine.step", "self.schedule"), 5)
             with self.assertRaises(ValueError):
                 locate(f, "Engine.step", "self.other")
+
+    def test_rearrange_separates_weight_moves_from_dispatch(self):
+        frame = self.run_lab("08", "--placement", "5,1,4")
+        self.assertEqual(frame["keep"], [1])
+        self.assertEqual(frame["local_copy"], [])
+        self.assertEqual(frame["from_rank1"], [5, 4])
+        variant = self.run_lab("08", "--placement", "2,1,4")
+        self.assertEqual(variant["local_copy"], [2])
+        self.assertEqual(variant["from_rank1"], [4])
+        self.assertIn("placement", self.run_lab("08", "--placement", "1,1,5", fail=True))
+
+    def test_swa_ring_depends_on_model_maximum_not_requested_width(self):
+        five = self.run_lab("09", "--nextn", "5")
+        self.assertEqual(five["video_min_keep"], 134)
+        self.assertEqual(
+            (five["video_slots"], five["runtime_slots"], five["min_keep"], five["keep_tokens"]),
+            (134, 144, 129, 140),
+        )
+        one = self.run_lab("09", "--nextn", "1")
+        self.assertEqual((one["video_min_keep"], one["min_keep"]), (130, 129))
+        self.assertEqual((one["video_slots"], one["runtime_slots"]), (130, 144))
+        self.assertEqual(self.run_lab("09", "--nextn", "0")["runtime_slots"], 129)
+        self.assertIn("nextn", self.run_lab("09", "--nextn", "6", fail=True))
+
+    def test_last_result_is_returned_only_after_flush(self):
+        rows = self.run_lab("11", "--rounds", "2")["events"]
+        self.assertEqual([r["collect"] for r in rows], [None, 1, 2])
+        self.assertEqual([r["in_flight"] for r in rows], [1, 2, None])
+        self.assertEqual(rows[-1]["phase"], "flush")
+        self.assertEqual(self.run_lab("11", "--rounds", "1")["events"][-1]["collect"], 1)
+        self.assertIn("rounds", self.run_lab("11", "--rounds", "0", fail=True))
+
+    def test_do_not_silently_ignore_options_or_a_negative_prefill_budget(self):
+        for args in [
+            ("08", "--placement", "5,1,4", "--cp", "2"),
+            ("09", "--nextn", "1", "--context", "32"),
+            ("11", "--rounds", "1", "--counts", "6:4"),
+        ]:
+            self.assertIn("独立练习", self.run_lab(*args, fail=True))
+        self.assertIn("batch", self.run_lab("09", "--batch", "-1", fail=True))
+
+    def test_window_intersection_and_optional_upstream(self):
+        exercise = ROOT / "labs/deepinfer_yoco.py"
+        with tempfile.TemporaryDirectory() as temp:
+            output = subprocess.check_output(
+                [sys.executable, "-I", "-S", str(exercise)], cwd=temp
+            )
+            data = json.loads(output)
+            self.assertEqual(
+                data, json.loads((ROOT / "examples/deepinfer/yoco.json").read_text())
+            )
+            self.assertEqual(
+                data["visible"], [[], [], [], [3], [3, 4], [3, 4, 5], [4, 5, 6], [5, 6, 7]]
+            )
+            self.assertEqual(data["window"], 3)
+            self.assertEqual(data["keep"], 5)
+            no_checkout = subprocess.run(
+                [sys.executable, "-I", "-S", str(exercise), "--official"],
+                check=False,
+                cwd=temp,
+                text=True,
+                capture_output=True,
+            )
+            self.assertNotEqual(no_checkout.returncode, 0)
+            self.assertIn("upstream/DeepInfer", no_checkout.stderr)
+            self.assertNotIn("Traceback", no_checkout.stderr)
+
+    def test_all_twenty_examples_replay_with_the_distributed_files(self):
+        import shlex
+
+        replay = ROOT / "examples/deepinfer/walkthrough.json"
+        samples = json.loads(replay.read_text(encoding="utf-8"))
+        self.assertEqual(len(samples), 20)
+        for command, record in samples.items():
+            with self.subTest(command=command):
+                python, name, *args = shlex.split(command)
+                self.assertEqual(python, "python3")
+                self.assertIn(name, ["labs/deepinfer_lab.py", "solutions/w12/diagnose.py"])
+                if "--jsonl" in args:
+                    self.assertEqual(
+                        args[args.index("--jsonl") + 1], "examples/deepinfer/teaching.jsonl"
+                    )
+                result = subprocess.check_output(
+                    [sys.executable, "-I", "-S", name, *args],
+                    cwd=ROOT,
+                    encoding="utf-8",
+                    timeout=12,
+                )
+                self.assertEqual(json.loads(result), record)

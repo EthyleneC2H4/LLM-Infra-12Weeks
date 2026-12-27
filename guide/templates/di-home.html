@@ -2,6 +2,7 @@
 <section class="di-map" aria-label="DeepInfer 专题路线">
   <div class="di-map-top">
     <div><b>5 节实作课</b><span>每节 60 分钟 · 本机可练</span></div>
+    <span id="di-drills">已答 0 / 9</span>
     <span id="di-count" aria-live="polite">已完成 0 / 5</span>
   </div>
   <nav class="di-track" aria-label="跳到专题课">
@@ -10,8 +11,8 @@
     {% endfor %}
   </nav>
   <div class="step-links">
-    <a id="di-resume" href="#deepinfer-08">{{ icon("play") }}<span>开始第一节</span></a>
-    <a href="#deepinfer-start">{{ icon("code") }}本机上手</a>
+    <a id="di-resume" href="#deepinfer-start">{{ icon("play") }}<span>从本机上手</span></a>
+    <a id="di-setup-link" href="#deepinfer-start" hidden>{{ icon("code") }}本机上手</a>
     <a href="#deepinfer-trace">{{ icon("stack") }}追踪请求</a>
     <a href="#deepinfer-hardware">{{ icon("lab") }}真机指南</a>
     <a href="#deepinfer-finish">{{ icon("review") }}专题验收</a>
@@ -23,6 +24,6 @@
       <option value="vscode">VS Code</option>
       <option value="cursor">Cursor</option>
     </select>
-    <span>要在编辑器里读代码，请先<a href="#deepinfer-source">准备官方源码</a>。</span>
+    <span>用编辑器前先<a href="#deepinfer-source">准备官方源码</a>。旧版链接仍在 GitHub 打开。</span>
   </div>
 </section>

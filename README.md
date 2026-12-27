@@ -6,7 +6,7 @@
 
 [第 1 周](weeks/01.md) · [课程与教材](resources.md) · [视频课表](videos.md) · [实验手册](labs/README.md) · [题解](solutions/README.md) · [复盘](review.md)
 
-**[DeepInfer 专题 · 从第一条请求开始](DeepInfer.md)**　想学 DeepSeek 的推理框架，可直接进入专题，或跟第 8–12 周各学一节。共 9 个中文片段、5 个本机实验、12 个源码调用点。先在 CPU 上做参数和报表练习，有支持的加速器再跑官方引擎。每节 60 分钟可替代当周第 8 小时，核心 48 课不变。[专题页面预览](guide/deepinfer-preview.png)
+**[DeepInfer 专题 · 从第一条请求开始](DeepInfer.md)**　跟着 9 个中文视频片段读源码，每段都有暂停画面、源码行号、一道预测和对应练习。用 [20 组命令输出](examples/deepinfer/walkthrough.json)核对专家搬运、缓存、低精度、调度和性能指标。五节课用 Python 标准库就能练，按第 8–12 周的第 8 小时安排。核心 48 课不变。[专题页面预览](guide/deepinfer-preview.png)
 
 ## 选择入口
 

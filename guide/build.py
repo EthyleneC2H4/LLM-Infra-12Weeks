@@ -549,7 +549,7 @@ def build():
         if slug not in pages:
             part.h1.find_next_sibling("p").decompose()
             if slug == "deepinfer":
-                di_clips = render_deepinfer(part, template)
+                di_clips = render_deepinfer(part, template, files)
             if slug == "videos":
                 part.select_one(".tbl").insert_before(html(template("clip-tools", weeks=weeks)))
             if slug == "review":

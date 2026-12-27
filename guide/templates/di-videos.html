@@ -1,15 +1,14 @@
-{% from 'icons.html' import icon %}
+{% from "icons.html" import icon %}
 <ul class="di-videos">
-  {% for clip in clips %}
-  <li class="clip" data-clip-key="{{ clip.id }}">
+  <li class="clip" data-clip-key="{{ clip.id }}" id="deepinfer-watch{{ clip.start }}" tabindex="-1">
     <a class="video-link" href="{{ clip.href }}" target="_blank" rel="noopener noreferrer">
       <span class="playicon">{{ icon('play') }}</span><span class="vname">{{ clip.name }}</span>
       <span class="timing">{{ clip.span }}</span>
     </a>
+    <div class="di-cue">{{ cue|safe }} <a class="di-try" href="#deepinfer-lab{{ clip.start }}">做这段练习 {{ icon('arrow') }}</a></div>
     <div class="clip-actions">
       <button type="button" data-stamp="{{ clip.id }}">{{ icon('clock') }}<span>记录停点</span></button>
       <button type="button" data-seen="{{ clip.id }}" aria-pressed="false" aria-label="标记已看完 {{ clip.name }}">{{ icon('check') }}<span>标记看完</span></button>
     </div>
   </li>
-  {% endfor %}
 </ul>

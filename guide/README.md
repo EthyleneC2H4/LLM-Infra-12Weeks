@@ -25,9 +25,15 @@
 
 ## DeepInfer 怎么学
 
-从侧栏打开 [DeepInfer 专题](../DeepInfer.md)，也可以到第 8–12 周的 C 课点对应入口。选择 8 小时后，这五周的进阶入口优先打开专题，原有选修仍在周末的折叠区里。专题的 5 个完成标记和 9 段视频单独计数。回答进入当周笔记，JSON 备份保留专题进度，Markdown 导出会列出学习记录。旧备份没有专题字段时默认未开始。
+从侧栏打开 [DeepInfer 专题](../DeepInfer.md)，第一次点“从本机上手”。看过六步图后进入第一节。每段按播放器时间暂停，点函数名读指定行，再点“做这段练习”。先预测再打开命令下方的核对区，切换参数对照输出。点“查看完整输出”可定位到那条命令。键盘左右键可切换步骤和对照组。每段练习末尾可从暂停点续看，看到结束时间再点“标记看完”。回到专题目录后，可接着完成停下的片段、未答对的题和闭卷练习。
 
-`DeepInfer.md` 是专题正文和时间码的来源。更新版本时重新核对官方提交和行号，运行 `python3 labs/deepinfer_trace.py` 复核调用点，再更新 `examples/deepinfer/trace.json`。上游检出目录 `upstream/DeepInfer/` 不随学习包提交，阅读与五个本地小实验也不需要该目录。
+[第 9 周的 YoCo 练习](../DeepInfer.md#watch6224)可以拖动查询位置，对比滑窗和保留区。普通克隆自带[八格输出](../examples/deepinfer/yoco.json)。另有[核对脚本](../labs/deepinfer_yoco.py)，带上 `--official` 时才会导入已克隆的官方示例。
+
+每周只有 6–7 小时时，点 C 课“框架选读”直达配套片段。选择 8 小时时，第 8–12 周优先进入本周整节专题。主课 48 个勾选、专题 5 个完成标记、9 个观看记录和 9 道预测分开保存。预测可重答，闭卷回答和专题验收可写进笔记。备份包含进度和答案，旧备份未包含的字段会初始化为空。
+
+专题正文、起止时间和暂停点来自 [DeepInfer.md](../DeepInfer.md)。[预测反馈与字段](deepinfer_practice.py)使用视频起点定位。修改实验时按正文顺序运行每个练习，把整行命令及其 JSON 输出存入[随附样例](../examples/deepinfer/walkthrough.json)，再运行 `python3 -m unittest discover -s tests -p test_deepinfer.py` 核对全部输出。构建页面本身只读取材料。
+
+切换本地编辑器时，阅读器只会改写课程固定版本的源码链接。旧版对照仍指向 GitHub。升级时同步核对官方提交、参数与行号，运行 `python3 labs/deepinfer_trace.py` 复核调用点，再更新[静态调用样例](../examples/deepinfer/trace.json)。上游目录 `upstream/DeepInfer/` 不随学习包提交，阅读和五节练习无需克隆它。
 
 ## 怎样续学
 

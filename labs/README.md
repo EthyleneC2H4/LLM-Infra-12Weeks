@@ -4,7 +4,7 @@
 
 **从小处开始。** 核心代码使用 Python 和 PyTorch。新环境的依赖清单也装入 NumPy，以便 PyTorch 初始化。程序在 CPU 上运行，不下载数据、不开云资源。第 7 周会启动两个本机进程，第 12 周短暂监听本机回环地址，完成压测后关闭。选修实验单独列在后面。[运行入口](run.py) · [通信代码](systems.py) · [本地服务](service.py)
 
-**[DeepInfer 实验](../DeepInfer.md)**　只需 Python 标准库即可在仓库根目录运行 `python3 labs/deepinfer_lab.py 08`。这是[离线入口的参数验算](deepinfer_lab.py)。准备好[上游源码](../DeepInfer.md#start)后，还能用[静态定位脚本](deepinfer_trace.py)追踪请求。启动完整引擎前先检查[官方环境与设备](../DeepInfer.md#hardware)。
+**[DeepInfer 实验](../DeepInfer.md)**　只用标准库。在根目录运行 `python3 labs/deepinfer_lab.py 08 --placement 5,1,4`，核对[专家搬运 placement](deepinfer_lab.py)。在[20 条核心命令与输出](../examples/deepinfer/walkthrough.json)中按完整命令查找。准备好[上游源码](../DeepInfer.md#start)后，还能用[静态定位脚本](deepinfer_trace.py)追踪请求，或核对[八格练习 visibility](deepinfer_yoco.py)与[官方参考函数](../DeepInfer.md#watch6224)的结果。运行完整引擎前先检查[环境与设备](../DeepInfer.md#hardware)。
 
 ## 开始运行
 

@@ -4,37 +4,39 @@
 
 从一条请求出发，读懂 DeepSeek 的离线推理引擎。最后要能回答两个问题。请求在哪里被排进批次？报表上的吞吐量和用户实际收到的 token 有什么关系？
 
-**怎么安排**　直接学可按 [并行](#08) → [缓存](#09) → [精度](#10) → [调度](#11) → [压测](#12) 走五节课。跟原计划学时，每周用第 8 小时完成一节。如果只有 6–7 小时，用 C 课原有的 15 分钟源码阅读时段，看周计划标出的片段并回答问题，深入实验留到有空时做。两种安排都不增加核心课次。
+**第一次来**　先用 3 分钟[跑一个小例子](#start)，再用 5 分钟[追踪请求](#trace)，计入第一节的动手和读码时间。之后按[并行](#08) → [缓存](#09) → [精度](#10) → [调度](#11) → [压测](#12)走。每周学 8 小时就把最后 1 小时留给专题。只有 6–7 小时时，选 C 课标出的 15 分钟短线，完整实验留到以后。
 
-**每节 60 分钟**　视频与回放 25 分钟、对照源码 15 分钟、动手 15 分钟、闭卷 5 分钟。每节先预测，最后再展开核对。视频短于 25 分钟时，用剩余时间画图。九段选读合计 1 小时 25 分 09 秒。
+**每节 60 分钟**　视频与回放 25 分钟、对照源码 15 分钟、动手 15 分钟、闭卷 5 分钟。九段合计 1 小时 25 分 09 秒。按问题重新排序，看到时间轴往回跳是正常的。到标注的画面手动暂停，读链接里的几行代码，预测后跑命令。看完本段余下部分，再进入下一段。
 
-**资料版本**　主视频是[逐梦苍穹AI 的中文走读](https://www.bilibili.com/video/BV1214q6nE1m/)，页面标注含 AI 生成内容，对照旧提交 `9bd9cf2`。另有 [vLLM 社区专题](https://www.bilibili.com/video/BV1cgHP6BEp1/)可替换回放。视频只作导览，以下文件和行号按 [DeepSeek 官方提交 cdd32f0](https://github.com/deepseek-ai/DeepInfer/commit/cdd32f0ce5827ccdb817745d961d27c5353ec61e) 核对。播放器没有跳转时，按标注的原片时间手动定位。请在结束点自行暂停。
+**资料版本**　[中文走读](https://www.bilibili.com/video/BV1214q6nE1m/)由逐梦苍穹AI 发布，页面标注含 AI 生成内容，使用[视频版 9bd9cf2](https://github.com/deepseek-ai/DeepInfer/commit/9bd9cf243fc53ef9afbf8f04d391d989117d6ab9)。未标旧版的源码链接指向[课程版 cdd32f0](https://github.com/deepseek-ai/DeepInfer/commit/cdd32f0ce5827ccdb817745d961d27c5353ec61e)。播放器未跳转时按原片时间定位，到结束时间自行停下。[vLLM 社区分享](https://www.bilibili.com/video/BV1cgHP6BEp1/)可作补充，时间码不通用。
 
 <a name="start"></a>
 
 ## 从这里开始
 
-**先做一个能在本机验证的预测。** 8 张设备跑注意力，若每 2 张分担一个上下文，能分成几组？在学习包根目录执行。只用 Python 标准库，无需安装 DeepInfer。
+**第一次运行**　8 张卡，每 2 张合算一个上下文，能分几组？打开终端，进入解压或克隆得到的学习包根目录，能看到 `index.html` 和 `labs/` 即可。只需要 Python 标准库，以下命令已用 Python 3.12 验证。在本地交互指南里可以直接复制含路径的命令。
 
 ```bash
 python3 labs/deepinfer_lab.py 08 --ep 8 --cp 2
 ```
 
-若输出中的 `dp` 为 4、`world_size` 为 8，你已经核对了离线示例的一条配置规则。五项教学实验只做参数检查和算术复算，不运行大模型，也不会下载权重。可以直接查看[练习源码](labs/deepinfer_lab.py)和[第一份示例输出](examples/deepinfer/w08.json)。
+`dp` 是分组数，`world_size` 是这里用到的设备总数。应当看到 4 组、共 8 张卡。[看分组怎么算 · topology](labs/deepinfer_lab.py) · [查看对应样例](examples/deepinfer/walkthrough.json)。五节课在 CPU 上即可完成，不下载权重。手边没有终端，也能先展开每段的核对区读随附输出。
 
-**划清发布范围。** 公开实现提供 DeepSeek-V4.1-Flash 的离线推理路径。引擎能管理运行时缓存，但生产部署所需的完整缓存服务、视觉编码与预填充及解码的独立部署、DP 副本间负载均衡仍需补齐。先区分“仓库里可以读到的代码”和“部署问答描述的系统”。[发布范围](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/README.md?plain=1#L1-L44) · [线上架构](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L23-L54)
+**先认清范围**　这份代码可以把一批提示交给 DeepSeek-V4.1-Flash 离线生成。线上服务还需要独立的缓存服务、分阶段部署，以及把请求分给不同副本的负载均衡。第 12 周会用数据检验两者的差别。[发布范围](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/README.md?plain=1#L1-L44) · [线上架构](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L23-L54)
+
+**下一步**　[用六步追一次请求](#trace)。默认点链接在 GitHub 读源码即可。想用本地编辑器，才需要下面的准备步骤。
 
 <details id="deepinfer-source" class="di-setup">
 <summary>准备官方源码 · 已有源码可跳过克隆</summary>
 
-本机若已有 `upstream/DeepInfer`，直接运行下方的源码定位脚本。新克隆的学习包不携带上游仓库。首次取源码时，在学习包根目录运行下面两行，把它放进已忽略的独立目录。只读源码无需拉取内核子模块。
+本机若已有 `upstream/DeepInfer`，用 `git -C upstream/DeepInfer rev-parse HEAD` 确认版本以 `cdd32f0` 开头，再运行下方的定位脚本。若是别的版本，可以保留原目录，直接用网页链接对照。新克隆的学习包不携带上游仓库。首次取源码时，在学习包根目录运行下面两行，把它放进已忽略的独立目录。只读源码无需拉取内核子模块。
 
 ```bash
 git clone --no-checkout https://github.com/deepseek-ai/DeepInfer.git upstream/DeepInfer
 git -C upstream/DeepInfer checkout --detach cdd32f0ce5827ccdb817745d961d27c5353ec61e
 ```
 
-本地交互版的“源码打开方式”默认选 GitHub。若已检出固定版本并安装了 VS Code 或 Cursor，可切到对应编辑器打开官方文件。检查调用点时不导入上游包。源文件放在其他位置，可以给脚本传 `--repo` 和实际目录。
+本地交互版的“源码打开方式”默认选 GitHub。标有旧版的链接始终留在 GitHub，以免打开同名文件的错误行号。若已检出固定版本并安装了 VS Code 或 Cursor，可切到对应编辑器打开官方文件。检查调用点时不导入上游包。源文件放在其他位置，可以给脚本传 `--repo` 和实际目录。
 
 ```bash
 python3 labs/deepinfer_trace.py
@@ -65,7 +67,7 @@ cd ../..
 
 ## 跟着一个请求读源码
 
-先猜每一步把什么交给下一步，再打开链接。下面是代码阅读顺序，执行时多个步骤会重叠。用[本地定位脚本](labs/deepinfer_trace.py)或[12 个调用点](examples/deepinfer/trace.json)核对。
+假设输入是“天空是”，目标是生成下一个 token（模型一次处理的文字单位）。先把提示算一遍叫预填充（prefill），接着逐步生成叫解码（decode）。下文用 worker 指负责把计算交给设备的工作进程。按顺序读六个步骤，只追同一个 `request_id`。先猜它把什么交给下一步，再点文件名。运行时几步可以重叠。[本地定位脚本](labs/deepinfer_trace.py) · [12 个调用点](examples/deepinfer/trace.json)
 
 1. [入口](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/offline_inference.py#L32-L60)　从 `create_llm` 找并行参数、批次上限和提示准备，再找 [llm.generate](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/offline_inference.py#L92-L106)。观察最后交回给打印函数的对象。
 2. [请求](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/entrypoints/llm.py#L122-L168)　`LLM.generate` 逐条调用 `_add_request`。已有 token ID 时可跳过文本编码。沿着 `request_id` 找到引擎的 [add_sequence](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/engine/llm_engine.py#L641-L657)。
@@ -83,151 +85,265 @@ cd ../..
 
 </details>
 
+**到这里就能开课**　说出谁选批次、谁发起前向、谁回收最后一轮。暂时答不出就看第 3、4、6 步。[进入第一节](#08)
+
 <a name="08"></a>
 
-## W08 · 从离线入口到专家并行
+## W08 · 一条请求用哪几张卡
 
-- [43:23–54:51 · 请求经过哪些组件](https://www.bilibili.com/video/BV1214q6nE1m/?t=2603)
-- [1:13:46–1:26:30 · 并行与专家负载](https://www.bilibili.com/video/BV1214q6nE1m/?t=4426)
+**先想**　这里的专家是一组能独立处理部分 token 的网络参数。把同一段提示拆给两张卡，和把一个专家搬到另一张卡，各改变了什么？先用[请求图](#trace)分清“调度”负责选谁，“执行”负责怎么算。
 
-**先想**　同样 8 张设备，怎样把注意力的上下文并行度从 1 改到 2？专家并行度会自动加倍吗？
+<a name="watch2603"></a>
 
-**对照源码**　EP 是专家并行，CP 是上下文并行，DP 是数据并行。读[离线入口](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/offline_inference.py#L8-L27)，先算默认 DP，再检查 `DP × CP` 能否被 EP 整除。比较 [benchmark 入口的额外约束](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L71-L80)。设备组有重叠，直接把三个数字相乘会重复计数。
+- [43:23–54:51 · 请求经过哪些组件](https://www.bilibili.com/video/BV1214q6nE1m/?t=2603)　[暂停 49:59](https://www.bilibili.com/video/BV1214q6nE1m/?t=2999)　开头还在总结模型，等画面切到请求流程。看到 GPU 两段工作之间的空隙，去读 [use_cuda_graph 的两个条件](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/model_runner.py#L74-L85)。
 
-**动手**　固定 EP，比较两次的 `dp` 与 `world_size`。再试 `--cp 3`，解释为什么检查不通过。
+CUDA Graph 可以把一组设备操作录下来重复提交，省去一部分逐个发起操作的开销。把它标在执行这一步。[PROMPT](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/engine/engine_type.py#L10-L12) 是专做提示预填充的引擎类型。`DEEPINFER_ENFORCE_EAGER` 表示强制逐步执行。
+
+**预测**　没有强制逐步执行，但类型是 `PROMPT`。这时会为主模型创建 CUDA Graph 执行器吗？
+
+**再看设备分组**　刚才看的是怎样向设备提交计算。回到同一请求的[离线入口](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/offline_inference.py#L8-L27)，这次看计算会分给几张卡。专家并行（EP）表示专家分布在几张卡上。上下文并行（CP）表示几张卡合算一个上下文。数据并行（DP）表示有几组分担请求。这里不传 DP，入口取 `max(EP // CP, 1)`。只改 CP，比较 [topology](labs/deepinfer_lab.py) 的 `dp` 和 `world_size`。
 
 ```bash
 python3 labs/deepinfer_lab.py 08
 python3 labs/deepinfer_lab.py 08 --ep 8 --cp 2
 ```
 
-**闭卷**　用一张图解释四个双卡 CP 组和一个八卡 EP 组如何复用同一批设备。专家负载偏斜时，EPLB 在重新安排什么？
-
 <details>
-<summary>核对并行组与真实部署的差别</summary>
+<summary>核对开关和设备组</summary>
 
-DP 从 8 变成 4，设备总数仍为 8，EP 保持 8。CP 取 3 时，按入口默认规则得到 DP=2，总数为 6，无法容纳完整的 8 路 EP 组。这只是入口算式。部署问答在该版本中描述了不使用 CP 的生产设置，不能把教学配置当作线上拓扑。EPLB 根据历史负载安排逻辑专家的物理副本，和跨 DP 副本分流请求是两个问题。[专家放置策略](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/eplb/policy.py#L55-L96) · [部署拓扑](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L43-L54) · [负载均衡](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L121-L143)
+`engine_type != PROMPT` 为假，`use_cuda_graph` 关闭。开关为真也只能说明允许走这条路径，不能据此断言一次执行加速了多少。
+
+`dp` 从 8 变成 4，`world_size = DP × CP` 仍为 8。这 8 张卡既组成一个 EP 组，也能组成四个双卡 CP 组。把第 2 行的 `--cp 2` 改为 `--cp 3`，默认 DP 为 2，6 张卡无法组成完整的 8 路 EP 组，预期收到提示。[默认输出](examples/deepinfer/w08.json) · [压测入口的额外条件](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L71-L80) · [线上拓扑](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L43-L54)
 
 </details>
 
-[本地 topology](labs/deepinfer_lab.py) · [核对输出](examples/deepinfer/w08.json) · [回到第 8 周](weeks/08.md)
+<a name="watch4426"></a>
+
+- [1:13:46–1:26:30 · 专家为什么要搬家](https://www.bilibili.com/video/BV1214q6nE1m/?t=4426)　[暂停 1:23:21](https://www.bilibili.com/video/BV1214q6nE1m/?t=5001)　找卡 0 从 `[E0,E1,E2]` 到 `[E5,E1,E4]` 的箭头。读 [先在本卡匹配](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/eplb/shuffle.py#L19-L28)，圈出原位不动的专家。
+
+这次换成两张卡的小例子。卡 1 原有 `[E3,E4,E5]`，每个专家只有一份。专家负载均衡（EPLB）根据[历史负载调整专家放置](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/eplb/policy.py#L55-L96)。先找原位，再找本卡其他槽，剩下的才[从别的卡接收](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/eplb/shuffle.py#L93-L112)。这里只看卡 0 要拿到的权重。
+
+**预测**　把目标第一格的 E5 换成 E2，得到 `[E2,E1,E4]`。卡 0 还要跨卡接收谁？
+
+**动手**　第一行重放画面，第二行只改一格。读 [placement](labs/deepinfer_lab.py)，按新槽位顺序写下 `keep`、`local_copy` 和 `from_rank1`，三个列表里填专家编号。
+
+```bash
+python3 labs/deepinfer_lab.py 08 --placement 5,1,4
+python3 labs/deepinfer_lab.py 08 --placement 2,1,4
+```
+
+<details>
+<summary>核对两次搬运</summary>
+
+两次 `keep` 都是 E1。第一组要从卡 1 取 E5、E4。第二组 E2 从本卡第 3 格复制到第 1 格，只有 E4 跨卡。真实实现还要在多个副本之间选发送方。对照 [DeepEP 的分发与合并](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/models/v4_modules/mlp.py#L463-L512)，那里传的是一批 token 的数据，本题搬的是专家权重。
+
+</details>
+
+**闭卷**　用同一组 8 张卡画出 EP=8、CP=2。再画两张卡的 E2 箭头，解释为什么改变了位置却没有增加跨卡接收量。[回到第 8 周](weeks/08.md)
 
 <a name="09"></a>
 
-## W09 · 哪部分 KV 可以复用
+## W09 · 缓存命中、推理窗口和预填充后缀
 
-- [1:05:00–1:13:46 · 显存与缓存](https://www.bilibili.com/video/BV1214q6nE1m/?t=3900)
-- [1:43:44–1:51:47 · 长上下文与有限回放](https://www.bilibili.com/video/BV1214q6nE1m/?t=6224)
+**先想**　见过的提示可以复用多少？生成新词时要留几个槽位？先处理后一个问题。滑动窗口注意力（SWA）只看近期位置，循环覆盖旧槽位。为了加快生成，可以先猜几枚 token 交给主模型验证。这些猜测叫草稿。草稿可能被拒绝，回退时还需要更早的状态。
 
-**先想**　一个 32,768 token 的提示，只有末尾 4,096 枚需要重新计算。已缓存部分有多少？它和一次 prefill 能放多少 token 是同一个数吗？
+<a name="watch3900"></a>
 
-**对照源码**　先找 [cached_tokens 和 CP 对齐](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L82-L103)。再看 [SWA 状态尺寸](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/cache_engine.py#L90-L112)，区分推理窗口、回退余量和 YoCo 额外保留的部分。滑动窗口注意力简称 SWA。
+- [1:05:00–1:13:46 · 显存里的滑动窗口](https://www.bilibili.com/video/BV1214q6nE1m/?t=3900)　[暂停 1:11:28](https://www.bilibili.com/video/BV1214q6nE1m/?t=4288)　抄下 `128 + 6`。先把循环使用的槽位叫做推理环。从[推理环大小](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/cache_engine.py#L90-L93)点进[回退余量](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/environ.py#L232-L235)，看乘以 3 的变量来自哪里。
 
-**动手**　固定总长度，让未缓存后缀翻倍。可另试 `--cp 2 --batch 31` 来核对对齐单位。
+用官方模型配置里的[窗口 128](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/1bae0e1088993b9b82de08f59de5be5a34e42170/config.json#L59) 和[最大草稿宽度 5](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/1bae0e1088993b9b82de08f59de5be5a34e42170/config.json#L146)。引擎会[读出这个上限](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_config_loader.py#L8-L16)，[压测脚本把业务回退上限设为 1](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L165-L170)。`nextn` 代表本次最多提议几枚草稿，0 表示关闭。画一条标着 128 的线段，在右侧补出回退的长度。
+
+**预测**　把 `nextn` 从 5 改为 1，模型不换。按课程固定版，推理环一共要几格？
+
+**动手**　先只读 [swa_slots](labs/deepinfer_lab.py) 的 `video_slots` 和 `runtime_slots`。前者按视频版本算，后者按本课固定版算。第三行专门检查关闭草稿的分支。
+
+```bash
+python3 labs/deepinfer_lab.py 09 --nextn 5
+python3 labs/deepinfer_lab.py 09 --nextn 1
+python3 labs/deepinfer_lab.py 09 --nextn 0
+```
+
+<details>
+<summary>核对两版推理环的大小</summary>
+
+[旧版窗口](https://github.com/deepseek-ai/DeepInfer/blob/9bd9cf243fc53ef9afbf8f04d391d989117d6ab9/deepinfer/worker/cache_engine.py#L88-L93)加上[旧版余量](https://github.com/deepseek-ai/DeepInfer/blob/9bd9cf243fc53ef9afbf8f04d391d989117d6ab9/deepinfer/environ.py#L129-L132)，本例得到 `128 + max(1, nextn + 1)`，依次是 134、130、129。后两次是按旧公式推算的变式。
+
+[课程版](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/environ.py#L232-L235)开启草稿时按模型最大宽度为两轮主模型和一轮草稿留位，`128 + max(1, 3 × 5 + 1) = 144`。所以前两次相同，关闭后是 129。这里只算推理环。另看[保存到缓存服务时的额外空间](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/cache_engine.py#L96-L110)。
+
+</details>
+
+<a name="watch6224"></a>
+
+- [1:43:44–1:51:47 · 哪些层能少算一段](https://www.bilibili.com/video/BV1214q6nE1m/?t=6224)　[暂停 1:48:31](https://www.bilibili.com/video/BV1214q6nE1m/?t=6511)　看到 YoCo 图中后面几层只画了末尾一段，先遮住数字。读 [KEEP_TOKENS 的下限](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/model_runner.py#L111-L120)，检查这里加的是哪种回退量。
+
+预填充（prefill）先处理提示。YoCo 的后续层复用前面算出的键和值（KV）。这里只讨论启用截断时这些层保留的末尾查询。`compact` 会移除前面的查询，`mask` 仍计算全部查询，只限制可见范围。[两种模式](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/environ.py#L207-L213)
+
+**预测**　仍取窗口 128、业务回退上限 1。打开截断时，`KEEP_TOKENS` 至少取多少才满足这条检查？
+
+**动手**　在[上组完整输出](examples/deepinfer/walkthrough.json)找 `video_min_keep` 和 `min_keep`。第三个字段 `keep_tokens` 模拟[只写 --yoco_clip 不给数值](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L36-L50)。再换到请求视角。总长 32,768 时只改未命中长度，按[前缀与批预算](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L82-L103)计算 [prefill](labs/deepinfer_lab.py) 的 `cached_tokens`。
 
 ```bash
 python3 labs/deepinfer_lab.py 09
 python3 labs/deepinfer_lab.py 09 --uncached 8192
 ```
 
-**闭卷**　画出单个请求的缓存前缀与待算后缀，再解释为什么只用平均命中率还估不出 TTFT。
+<details>
+<summary>核对三种长度，试试八格窗口</summary>
+
+**为什么又看见 134？**　视频版的[后续层截断检查](https://github.com/deepseek-ai/DeepInfer/blob/9bd9cf243fc53ef9afbf8f04d391d989117d6ab9/deepinfer/worker/model_runner.py#L104-L113)和推理环共用一个回退量。`nextn = 5` 时，上一幅图的 134 是环的槽数，这幅图的 `video_min_keep = 134` 是至少保留的末尾查询数。
+
+课程版把这两件事分开。推理环有 144 个槽，YoCo 只要求 `min_keep = 128 + 1 = 129` 个查询。只传 `--yoco_clip` 时取 140，完全不传则默认关闭。
+
+请求前缀按已缓存的 token 数计。`32,768 − 4,096 = 28,672`，第二次为 24,576。[默认输出](examples/deepinfer/w09.json)
+
+若另试 `--cp 2 --batch 31`，批预算按 4 向下对齐到 28，这只限制一次批处理。命中前缀后还有查找、传输、排队与重算，平均命中率不能单独推出首个 token 到达的时间（TTFT）。[存储分层](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L163-L180) · [命中与重算](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L233-L245)
+
+**把窗口缩成 3 格**　给 8 枚 token 编号 0–7，只保留末尾 5 个位置。这时查询 3 原本能看见 1、2、3，和保留区 3–7 取交集后只剩 3。再猜位置 2、4 和 7。用[八格样例](examples/deepinfer/yoco.json)核对。[官方可见范围公式](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/yoco/yoco_equiv.py#L116-L119)
 
 <details>
-<summary>核对长度、对齐与存储层次</summary>
+<summary>选做 · 用官方 Python 函数核对八格，无需 GPU</summary>
 
-已缓存长度从 28,672 减到 24,576。CP=2 时批预算按 4 对齐，31 向下取成 28。该数表示对齐后的批预算。线上前缀查找、传输、排队和剩余计算都会影响首字时间。生产说明把分页 block KV 与 SWA 状态分开管理，不能用第 9 周小模型的每 token 字节数套算整套系统。[存储分层](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L163-L180) · [命中与重算](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L233-L245)
+从学习包根目录运行[八格练习 visibility](labs/deepinfer_yoco.py)。每一行表示该位置可以读到哪些键。空列表表示没有可见位置。这里只比较可见范围，不包含引擎的实际计算和计时。
+
+```bash
+python3 labs/deepinfer_yoco.py
+```
+
+若已经按[准备说明](#start)把官方固定版检出到 `upstream/DeepInfer`，可在同一目录运行下面一行。它用 [SeqSpec](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/yoco/yoco_equiv.py#L56-L67) 描述整段提示，逐个调用 `_reference_visible`。应看到八个位置均一致。上游完整的 [mask-compact 测试](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/yoco/yoco_equiv.py#L374-L390)还需要设备和编译好的扩展。
+
+```bash
+python3 -S -m labs.deepinfer_yoco --official
+```
 
 </details>
 
-[本地 prefill](labs/deepinfer_lab.py) · [核对输出](examples/deepinfer/w09.json) · [回到第 9 周](weeks/09.md)
+</details>
+
+**闭卷**　给 28,672、144、140 各写一个名词和单位。只改 `--uncached` 时，哪一个跟着变？[回到第 9 周](weeks/09.md)
+
 
 <a name="10"></a>
 
-## W10 · FP4 存储里还有哪些字节
+## W10 · 一条 FP4 索引向量占多少字节
 
-- [1:26:30–1:35:44 · 算子与低精度](https://www.bilibili.com/video/BV1214q6nE1m/?t=5190)
+**先想**　上一节数位置，这一节数一个位置占多少字节。索引器给缓存块打分，挑出值得注意力继续读取的候选块。决定“选哪块”和决定“存多大”分别要看哪里？
 
-**先想**　128 个 4 位数只用 64 字节。为什么 indexer 的一条 128 维缓存向量还要多占 4 字节？
+<a name="watch5190"></a>
 
-**对照源码**　看 [索引缓存计量](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/cache_engine.py#L75-L82) 和 [V4.1 的缓存布局](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/cache_engine.py#L146-L157)。分别标出码值和缩放因子。再对照 [Main KV、Indexer KV 和路由专家权重的格式](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L267-L275)。
+- [1:26:30–1:35:44 · 算子与低精度](https://www.bilibili.com/video/BV1214q6nE1m/?t=5190)　[暂停 1:31:35](https://www.bilibili.com/video/BV1214q6nE1m/?t=5495)　在算子分工图上找到 DeepSelect。按 [topk 的导入](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/models/v4_modules/index_attn.py#L8-L18)找到[候选块选择](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/models/v4_modules/index_attn.py#L208-L223)，看它往 `output_idx` 写什么。
 
-**动手**　把教学输入的索引向量长度翻倍，另外两种布局保持不变。回放时找出讲解中权重和缓存各自的量化对象。
+刚才找到的是候选块的编号。用[模型里的 128 维索引](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/1bae0e1088993b9b82de08f59de5be5a34e42170/config.json#L123)做起点，打开[索引缓存的字节公式](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/cache_engine.py#L75-L82)，只读 `per_token_bytes`。1 字节有 8 位，FP4 的每个值用 4 位，每两个值装在 1 字节里。此外每 32 个值还共享一个 1 字节的缩放因子，读回时用它恢复数值的尺度。
+
+**预测**　把练习向量从 128 维改到 160 维。连同缩放因子，一条要占多少字节？
+
+**动手**　在 [storage](labs/deepinfer_lab.py) 中找到 `index_payload` 和 `index_scales`。先把这两项相加，再核对 `index_bytes`。用 160 维多出的一组检查自己的算法，最后用 256 维检验翻倍关系。这里只换算格式，不改模型。
 
 ```bash
 python3 labs/deepinfer_lab.py 10
+python3 labs/deepinfer_lab.py 10 --index-dim 160
 python3 labs/deepinfer_lab.py 10 --index-dim 256
 ```
 
-**闭卷**　把索引向量的字节数写成“码值 + 缩放因子”。还缺哪些信息才能估出一条请求的总缓存？
-
 <details>
-<summary>核对三种布局</summary>
+<summary>核对字节账本，回到视频里的五个库</summary>
 
-索引向量每 32 个值带一个 1 B 缩放因子，128 维为 64 + 4 = 68 B，256 维为 128 + 8 = 136 B。该版本的 512 维主缓存 FP4 格式每 16 项一组，共 256 + 32 = 288 B。SWA 的 MXFP8 示例为 512 + 16 = 528 B。实际要分层统计、考虑压缩率、窗口、页和有效位置，不能把这三个数相加当作每个输入 token 的总成本。[缓存分配代码](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/cache_engine.py#L118-L165)
+`index_bytes = 维数 ÷ 2 + 维数 ÷ 32`。[128 维](examples/deepinfer/w10.json)是 64 + 4 = 68 B。160 维是 80 + 5 = 85 B。多一组只多了 16 + 1 = 17 B。256 维是 128 + 8 = 136 B。
+
+[另外两种格式](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/cache_engine.py#L146-L157)没有跟着变。主缓存的 512 维 FP4 格式每 16 项一组，256 + 32 = 288 B。滑窗的 MXFP8 是 512 + 16 = 528 B。不同层会有不同的压缩、共享与窗口规则，不能直接把三项当成每枚输入 token 的总成本。[格式说明](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L267-L275)
+
+回到视频，给每个库写一个动词。注意力路径里 [DeepSelect 选块](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/models/v4_modules/index_attn.py#L208-L223)、[FlashMLA 算注意力](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/attention_backend.py#L55-L74)。专家路径里 [DeepEP 传数据](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/models/v4_modules/mlp.py#L463-L512)、[DeepGEMM 做分组矩阵乘](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/models/v4_modules/mlp.py#L115-L143)。另一个例子是 [TileKernels 转换权重格式](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/models/v4_modules/mlp.py#L65-L73)。
 
 </details>
 
-[本地 storage](labs/deepinfer_lab.py) · [核对输出](examples/deepinfer/w10.json) · [回到第 10 周](weeks/10.md)
+**闭卷**　有人说“160 维只占 80 B”。写出他漏掉的项。要从一条向量估算一条请求的总显存，还要知道哪些量？[回到第 10 周](weeks/10.md)
 
 <a name="11"></a>
 
 ## W11 · 异步调度与 DSpark
 
-- [54:51–1:05:00 · 调度器如何选请求](https://www.bilibili.com/video/BV1214q6nE1m/?t=3291)
-- [1:35:44–1:43:44 · 草稿、验证与采样](https://www.bilibili.com/video/BV1214q6nE1m/?t=5744)
+**先想**　主机（CPU）负责选请求和处理结果，设备（这里以 GPU 为例）负责计算。主机提交一轮工作后，结果要到什么时候才能交回来？
 
-**先想**　如果第 N 轮执行期间还没有拿到本轮采样结果，CPU 怎样准备下一轮？最后一次前向完成后能立刻退出吗？
+<a name="watch3291"></a>
 
-**对照源码**　先追 [worker 第 N 轮](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/worker.py#L114-L197)。再看 [调度与变长验证的衔接](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L322-L336)。DSpark 使用置信度来安排验证工作。异步调度时 CPU 可以先定总预算，再由设备按请求细分。不要把 Python 发起调用的顺序直接当作设备完成的顺序。官方在视频发布后[修正过异步调度顺序](https://github.com/deepseek-ai/DeepInfer/commit/fb8c0ad63f1abbe96f2a1da5a09170839694d119)，此处按修订后的顺序练习。
+- [54:51–1:05:00 · GPU 在等哪段 CPU 工作](https://www.bilibili.com/video/BV1214q6nE1m/?t=3291)　[暂停 1:01:54](https://www.bilibili.com/video/BV1214q6nE1m/?t=3714)　在串行时间线上圈出后处理和下一轮调度。对照[修订后的异步顺序](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L326-L336)，把上一轮后处理移到本轮前向计算下方。
 
-**动手**　先看[每步计数如何构造](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/csrc/engine/outputs.hpp#L209-L219)，再对照[官方接受率计算](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/offline_inference.py#L75-L87)。每对数字表示 `draft_tok:accept_tok`，教学输入中 `0:0` 不计数。固定草稿数，只改变第二次验证接受的数量。
+沿着 worker 依次找[发起前向、处理上一轮、发起采样](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/worker.py#L122-L157)，再看[保存本轮状态](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/worker.py#L188-L197)。开启异步调度（ZOS）时，CPU 发出调用和设备完成计算可能相隔一段时间。视频发布后官方[修订过顺序说明](https://github.com/deepseek-ai/DeepInfer/commit/fb8c0ad63f1abbe96f2a1da5a09170839694d119)，本题沿用修订版。
+
+**预测**　从空状态连续提交两轮有效工作。第 2 轮在 worker 里处理哪一轮的结果？
+
+**动手**　逐行读 [pipeline](labs/deepinfer_lab.py)。`collect` 是本次回收的轮号，`in_flight` 是留待回收的轮号，`null` 表示没有。先遮住最后一行，猜哪份结果还没拿到。每轮只记一次状态，不模拟设备耗时或返回 token 数。
+
+```bash
+python3 labs/deepinfer_lab.py 11 --rounds 2
+```
+
+<details>
+<summary>推演两轮，再排空</summary>
+
+第 1 轮没有旧结果，留下 1。第 2 轮回收 1，留下 2。调度队列空了，调用方仍要[发起排空](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/entrypoints/llm.py#L176-L188)。`flush_inflight_reqs` 回收 2 后[把状态清空](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/worker.py#L295-L304)。关闭异步时，worker 会在本轮处理本轮结果。
+
+</details>
+
+<a name="watch5744"></a>
+
+- [1:35:44–1:43:44 · 草稿怎样算被接受](https://www.bilibili.com/video/BV1214q6nE1m/?t=5744)　[暂停 1:40:35](https://www.bilibili.com/video/BV1214q6nE1m/?t=6035)　画面里的 α 略小于 1。找到[旧版的修正项](https://github.com/deepseek-ai/DeepInfer/blob/9bd9cf243fc53ef9afbf8f04d391d989117d6ab9/deepinfer/model_executor/layers/tilelang_ops/cuda/fused_sample.py#L438-L443)，再看[课程版在哪里传入两组概率](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/cuda/fused_sample.py#L465-L474)。先分清采样规则和事后统计。
+
+DSpark 先提议草稿，再由主模型验证。变长验证会根据置信度分配工作，CPU 先定总预算，设备再决定各请求的长度。[置信度与调度](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L299-L324)
+
+现在只算最终接受了多少。每对计数是 `draft_tok:accept_tok`。把[计数构造](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/csrc/engine/outputs.hpp#L209-L219)、[写回位置](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/csrc/engine/outputs.hpp#L287-L294)和[离线打印公式](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/offline_inference.py#L79-L83)并排看。每个非空对两边都含一枚主模型 token。`0:0` 跳过。
+
+**预测**　给定 `6:4,0:0,6:3`，只计算草稿的接受率，分子和分母各是多少？
+
+**动手**　先跑 [acceptance](labs/deepinfer_lab.py) 的默认例子，再把最后一个 3 改成 5。检查 `drafted` 有没有变化。最后试一次没有任何草稿的情况。
 
 ```bash
 python3 labs/deepinfer_lab.py 11
 python3 labs/deepinfer_lab.py 11 --counts 6:4,0:0,6:5
+python3 labs/deepinfer_lab.py 11 --counts 1:1,0:0
 ```
 
-**闭卷**　画出 forward(N)、上轮结果回收、sample(N) 和末尾排空。再解释为什么第一组的接受率不是 7/12。
-
 <details>
-<summary>核对两个计数和最后一步</summary>
+<summary>核对接受率，找不到视频里的常量怎么办</summary>
 
-第一组为 `6:4,0:0,6:3`。两个非空计数各包含一枚主模型 token，草稿数为 12 − 2 = 10，接受数为 7 − 2 = 5，接受率 50%。第二组为 70%。没有草稿时接受率无定义。异步路径里，worker 发起本轮前向、处理上一轮、发起本轮采样，最后仍可能留着在途结果。引擎要排空后再结束。[计数写回位置](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/csrc/engine/outputs.hpp#L282-L296) · [排空调用](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/engine/llm_engine.py#L996-L1001)
+[默认输出](examples/deepinfer/w11.json)是 `(4 + 3 − 2) / (6 + 6 − 2) = 5/10`。第二组是 7/10。第三组没有草稿，`accept_rate` 为 `null`，分母为 0，不能记为 0%。
+
+[旧版 DRAFT_PROB_PENALTY](https://github.com/deepseek-ai/DeepInfer/blob/9bd9cf243fc53ef9afbf8f04d391d989117d6ab9/deepinfer/model_executor/layers/tilelang_ops/common.py#L49-L53)出现在拒绝采样计算里，不能拿来当实测接受率。课程版从 [rejection_accumulate](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/cuda/random_sampling.py#L331-L354)看定点权重，再从 [rejection_select](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/cuda/random_sampling.py#L494-L516)看如何选择 token，无需搜索旧常量。
 
 </details>
 
-[本地 acceptance](labs/deepinfer_lab.py) · [核对输出](examples/deepinfer/w11.json) · [回到第 11 周](weeks/11.md)
+**闭卷**　画出两轮提交和最后一次排空。用一句话说明回收轮数为什么不能直接充当草稿接受率的分母。[回到第 11 周](weeks/11.md)
+
 
 <a name="12"></a>
 
-## W12 · 从步速复算吞吐量
+## W12 · 三份记录能回答什么
 
-- [2:00:07–2:09:45 · 开源引擎与完整服务](https://www.bilibili.com/video/BV1214q6nE1m/?t=7207)
-- [2:09:45–2:16:52 · 上手与对比](https://www.bilibili.com/video/BV1214q6nE1m/?t=7785)
+**先想**　一个用户觉得第一个字出来得慢。应该去看正确率、每秒生成多少 token，还是这次请求的时间记录？这节课要为每个问题找到合适的证据。
 
-**先想**　压测输出 `decode_avg_sps`，单位是每秒解码步数。每步包含 5 枚草稿且只有 40% 被接受时，能直接乘 6 当作每用户输出速度吗？
+<a name="watch7207"></a>
 
-**对照源码**　先看[稳态窗口与满接受口径](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L392-L419)，再看 [JSONL 的字段](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L533-L571)和[官方画图脚本](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/sweep/plot_pareto.py#L58-L68)。N 为每个 DP rank 的请求数，CP 为上下文并行度，k 为草稿长度，a 为假设的逐 token 接受率。
+- [2:00:07–2:09:45 · 线上服务如何安排预填充](https://www.bilibili.com/video/BV1214q6nE1m/?t=7207)　[暂停 2:05:27](https://www.bilibili.com/video/BV1214q6nE1m/?t=7527)　找到每步时间预算。对照[线上负载均衡说明](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L133-L143)的 `cost(q, c)`，圈出本次要处理的长度 q 和已经算好的前缀长度 c。
 
-- 满接受的每卡吞吐为 `步速 × N × (1 + k) ÷ CP`。
-- 仅对固定长度验证，估算每用户速度用 `步速 × (1 + k × a)`，每卡吞吐再乘 `N ÷ CP`。
-- 若 `mtp_varlen` 开启，不再套第二条。此时验证长度是动态的，官方绘图逻辑也拒绝这种固定长度校正。[开关默认值](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L155-L171)
+沿用第 9 周的提示。已有前缀 c = 28,672，这一步能否一次算完余下 4,096 枚？还要知道剩余时间预算和代价模型。换到公开[离线压测的 decode 窗口](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L407-L419)，它测的是稳定解码阶段的步速。打开[两行教学 JSONL](examples/deepinfer/teaching.jsonl)，每一行是一组虚构数据。先找 `decode_avg_sps`（步/秒），再找每个数据并行进程的请求数 `decode_num_requests`。
 
-**动手**　以下两行读取同一份[教学 JSONL](examples/deepinfer/teaching.jsonl)。它只有两个虚构点，用来练习读报表。真实测量需用自己的输出文件替换它。
+**预测**　只看第一行。每秒 20 步，每步一枚主模型 token 和 5 枚草稿，固定验证且假设草稿接受率为 40%。每个用户每秒约收到几枚 token？
+
+**动手**　沿着[官方绘图公式](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/sweep/plot_pareto.py#L58-L68)读 [decode_report](labs/deepinfer_lab.py)。每步按 `1 + 5 × 0.4` 估算，乘步速得到每用户速度，再乘请求数、除以 CP 得到每卡吞吐。先改第一行的接受率，再恢复 40% 对比两行。若 `mtp_varlen` 为真，验证长度会变化，不能再乘同一个固定因子。
 
 ```bash
 python3 labs/deepinfer_lab.py 12 --jsonl examples/deepinfer/teaching.jsonl --row 1 --acceptance 0.4
+python3 labs/deepinfer_lab.py 12 --jsonl examples/deepinfer/teaching.jsonl --row 1 --acceptance 0.6
 python3 labs/deepinfer_lab.py 12 --jsonl examples/deepinfer/teaching.jsonl --row 2 --acceptance 0.4
 ```
 
-**闭卷**　哪一组每卡吞吐更高？哪一组每用户速度更高？若要判断排队是否拖慢首字时间，需要再采集什么？
-
 <details>
-<summary>核对结果，试跑官方画图工具</summary>
+<summary>核对两条曲线的单位，选跑官方画图脚本</summary>
 
-第一组步速 20、N=8、CP=2、k=5。满接受为 480 token/s/卡。按 a=0.4 估算，得到 60 token/s/用户和 240 token/s/卡。第二组步速 15、N=16，其余条件相同，得到 45 token/s/用户和 360 token/s/卡。对第二组的真实体验仍须测逐请求的排队、TTFT 和后续 token 时间。[第 12 周逐请求练习](index.html#w12-C)
+第一行每秒 20 步。接受率取 40% 时，`estimated_tps_per_user` 是 60，`estimated_tps_per_device` 是 240。只把假设改成 60%，两项变成 80 和 320。`full_tps_per_device` 两次都是 `20 × 8 × 6 ÷ 2 = 480`，这是按全部草稿都接受计算的。[不传接受率的默认输出](examples/deepinfer/w12.json)
 
-已准备上游源码并安装 Matplotlib 时，可从学习包根目录运行官方绘图脚本。下面仅使用教学数据。图像保存在 `results/`，不需要 GPU。
+恢复 40% 后，第二行是 `15 × 3 = 45` token/s/用户和 `45 × 16 ÷ 2 = 360` token/s/卡。一项下降，一项上升。两行的请求数和步速都变了，无法单靠这两行证明因果。`matches_report` 核对的是满接受口径。[字段来源](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L533-L571) · [变长开关](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L155-L171)
+
+已准备上游源码并安装 Matplotlib 时，可在学习包根目录选跑。只读取教学数据，横轴是每用户速度，纵轴是每卡吞吐。
 
 ```bash
 python3 -c "from pathlib import Path; Path('results').mkdir(exist_ok=True)"
@@ -236,7 +352,29 @@ python3 upstream/DeepInfer/examples/sweep/plot_pareto.py --mode decode --result_
 
 </details>
 
-[本地 decode_report](labs/deepinfer_lab.py) · [不传接受率的默认输出](examples/deepinfer/w12.json) · [回到第 12 周](weeks/12.md)
+<a name="watch7785"></a>
+
+- [2:09:45–2:16:52 · 正确率评测和性能压测](https://www.bilibili.com/video/BV1214q6nE1m/?t=7785)　[暂停 2:13:16](https://www.bilibili.com/video/BV1214q6nE1m/?t=7996)　在 AIME 那行找到 30 和 32，对照 [Pass@1 的统计方式](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/eval/README.md?plain=1#L10-L17)。两数相乘得到什么单位？
+
+**预测**　要判断慢请求的首字时间（TTFT）里，排队占了多少，应该补哪份记录？
+
+**动手**　借用[第 12 周逐请求 CSV](examples/w12/w12-cached-raw.csv)。固定第 1 轮、输入长度 64、并发 4。用 [summarize](solutions/w12/diagnose.py) 按首字时间从小到大排，取第 95 百分位（p95）那一行，找同一行的 `queue_ms` 和 `ttft_ms`。这是本地小模型的测量练习，不能据此评估 DeepInfer 的线上延迟。
+
+```bash
+python3 solutions/w12/diagnose.py --run 1 --length 64 --concurrency 4
+```
+
+<details>
+<summary>核对样本数、吞吐和等待时间</summary>
+
+30 道题各生成 32 次，一共 960 份回答，用来统计正确率。离线 JSONL 给出解码步速。要看首字时间，才需要逐请求记录。64 条按首字时间升序排列，取 `ceil(0.95 × 64) = 61`，对应请求 31。排队约 4.407 ms，首字约 5.717 ms，排队占该请求首字时间的约 77%。[服务端 handler](labs/service.py)记录等待，[客户端 request](labs/service.py)从发出请求前计时到首枚 token。
+
+若改按 `queue_ms` 排序，同组第 61 条是请求 51。两个指标各自的第 95 百分位可能来自不同请求，不能直接相减当成某条请求的计算耗时。[回到逐请求实验](weeks/12.md#C)
+
+</details>
+
+**闭卷**　分别为正确率、每卡吞吐和 p95 首字时间选一份记录。哪组数据每卡吞吐更高却让每个用户收到后续 token 的速度更慢？[回到第 12 周](weeks/12.md)
+
 
 <a name="hardware"></a>
 
@@ -245,9 +383,9 @@ python3 upstream/DeepInfer/examples/sweep/plot_pareto.py --mode decode --result_
 **先看环境。** 这个版本列出的设备是 NVIDIA SM100 或搭配 aarch64 主机的昇腾 950。构建要求 Linux、Python 3.12、GCC 13 或更高，按设备使用 CUDA 13.2 及以上或 CANN 9.3。普通 Mac、本地 CPU 和其他型号的卡都不在这份官方支持清单中。[环境与硬件](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/README.md?plain=1#L33-L85)
 
 <details>
-<summary>真机分支 · 先跑离线样例，再做受控压测</summary>
+<summary>真机分支 · 单卡检查元数据，八卡跑离线样例与压测</summary>
 
-以下示范假设单机已分配 8 张可见的 SM100，显存容量满足所选模型和批次。先在官方仓库根目录另建干净的 Python 3.12 环境，用官方构建脚本安装依赖并编译。构建会联网拉取依赖和子模块。若使用昇腾，请按[昇腾说明](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/README.md?plain=1#L57-L63)切换工具链、可见设备和环境变量。[构建脚本](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/build.sh) · [子模块](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/scripts/build_vendor.sh#L24-L35)
+以下使用 NVIDIA 环境。检查元数据需 1 张可见的 SM100。后面的离线和压测示例假设有 8 张可见的 SM100，显存容量满足所选模型和批次。先在官方仓库根目录另建干净的 Python 3.12 环境，用官方构建脚本安装依赖并编译。构建会联网拉取依赖和子模块。若使用昇腾，请按[昇腾说明](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/README.md?plain=1#L57-L63)切换工具链、可见设备和环境变量。[构建脚本](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/build.sh) · [子模块](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/scripts/build_vendor.sh#L24-L35)
 
 ```bash
 cd upstream/DeepInfer
@@ -257,7 +395,13 @@ export DEEPINFER_ACCELERATOR=nvidia
 ./build.sh
 ```
 
-**先确认权重位置。** 默认模型为 `deepseek-ai/DeepSeek-V4.1-Flash-1017`。以下命令要求先把 `DEEPINFER_MODEL_DIR` 设置为本地已准备的可信模型目录。找不到目录时不要继续，官方示例可能转去下载权重。保持上一个终端和目录。[路径解析](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/_config.py#L56-L65) · [示例参数](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/README.md?plain=1#L3-L19)
+**有一张受支持的 GPU，尚无权重**　编译完成后，可以在官方仓库根目录只做[第 9 周](#watch6224)的下一步。下列命令对比 mask 和 compact 两种模式的元数据。检查[最后的等价性结论](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/yoco/yoco_equiv.py#L447-L455)后即可停下。完整模型的输出仍需另测。[官方 L1 说明](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/yoco/README.md?plain=1#L5-L18)
+
+```bash
+python examples/yoco/yoco_equiv.py mask-compact --keep-tokens 140 --window 128
+```
+
+**八卡样例先确认权重位置。** 默认模型为 `deepseek-ai/DeepSeek-V4.1-Flash-1017`。以下命令要求先把 `DEEPINFER_MODEL_DIR` 设置为本地已准备的可信模型目录。找不到目录时不要继续，官方示例可能转去下载权重。保持上一个终端和目录。[路径解析](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/_config.py#L56-L65) · [示例参数](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/README.md?plain=1#L3-L19)
 
 ```bash
 export WORLD_SIZE=1 RANK=0
@@ -290,17 +434,21 @@ fi
 
 ## 专题验收
 
-1. **画图**　合上资料，画出请求入队、调度、前向、采样和最后在途输出的回收。标出至少一次 CPU 与设备重叠。
-2. **算数**　从一条记录给出步速、每 rank 请求数、CP、草稿长度和是否变长。先判断能否使用固定长度公式，再展示计算。说明为什么从这些量不能推出端到端 TTFT。
-3. **判断部署边界**　列出从离线示例走到线上服务仍要补的三件事。给两项观测指标各配一个能改变它的单变量实验。把答案附在[第 12 周结业报告](index.html#review-report)后。
+用三道题检查能否独立读代码、复算指标并说明结论的适用范围。第 12 周最后 5 分钟先写要点，完整推导可放进结业报告。
+
+1. **画图**　合上资料，从入口画到排空。标出一次 CPU 与设备重叠，再用两种颜色的箭头表示专家权重迁移和 token 分发。[重看并行](#08) · [重看调度](#11)
+2. **算数**　解释同一模型为什么可能出现 144 个推理槽、140 个末尾查询和 68 字节的索引向量。分别说出改变哪个输入才会让数字变动。[重看窗口](#09) · [重看格式](#10)
+3. **判断部署边界**　用[教学表](examples/deepinfer/teaching.jsonl)第 2 行假设接受率为 60%，写出两项速度和单位。若改成变长验证，哪里要停下来？列出还缺哪些数据才能讨论 p95 首字时间。[重看压测](#12) · [附到结业报告](review.md#report)
 
 <details>
 <summary>验收参考 · 怎样说清限制</summary>
 
-例：请求进入 LLM 后拆分、入队。调度器决定这一轮的批次。worker 发起本轮前向，可以在设备计算时处理上一轮。采样结果可能延后一轮返回，退出前要排空。假设固定验证，第一份教学输入每用户估算 60 token/s、每卡估算 240 token/s。这里没有客户端时钟、网络或排队记录。生产系统还需要缓存服务、阶段拆分和 DP 副本均衡。固定并发只改未命中后缀长度，观察首字时间。固定长度只改请求数，观察每卡吞吐与用户速度。[请求路径](#trace) · [计量方法](#12) · [范围说明](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/README.md?plain=1#L38-L44)
+请求进队后调度器选批次，worker 发起本轮前向时可处理上轮输出，结束仍须排空。专家调整位置搬权重，分发搬 token 数据。固定版开启草稿时，推理环用 128 + 3 × 5 + 1，模型最大宽度变化会影响它。140 是显式传入 `--yoco_clip` 且省略数值时的选项，可手动指定其他合法长度。128 维索引向量占 64 + 4 = 68 B，维度改变时两项都变。
+
+固定验证下第 2 行每用户约 `15 × (1 + 5 × 0.6) = 60` token/s，每卡约 `60 × 16 ÷ 2 = 480` token/s。变长时停止固定倍率换算。还需要同一负载下逐请求的发出、排队和首 token 到达记录。线上另有缓存服务、阶段拆分和 DP 副本均衡。[计量方法](#12) · [范围说明](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/README.md?plain=1#L38-L44)
 
 </details>
 
 [回第 8 周](weeks/08.md) · [复习调度](weeks/11.md) · [回到服务实验](weeks/12.md) · [视频课表](videos.md)
 
-本专题由 AI 辅助整理。原视频归创作者所有，官方代码以链接指向固定版本。五个实验是本学习包的独立教学实现，示例数字不能当作 DeepSeek 的设备性能。
+本专题由 AI 辅助整理。按发布者章节检查了九段的时间范围，每段抽查了标出的暂停画面，未逐秒听完整场讲解。原视频归创作者所有，官方代码以链接指向固定版本。五节练习使用本学习包的教学实现，示例数字不能当作 DeepSeek 的设备性能。

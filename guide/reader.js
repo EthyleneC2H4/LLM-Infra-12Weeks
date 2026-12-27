@@ -121,6 +121,7 @@
     "responses",
     "hours",
     "deepinfer",
+    "diAnswers",
   ];
   const validKeys = {
     done: new Set(weekIds.flatMap((id) => letters.map((k) => id + k))),
@@ -129,6 +130,7 @@
     answers: new Set(weekIds),
     seen: new Set(clipsById.keys()),
     deepinfer: new Set(diWeeks),
+    diAnswers: new Set(data.diClips.map((clip) => clip.id)),
     warmup: new Set([
       "labels",
       "shape",
@@ -150,6 +152,7 @@
     responses: {},
     hours: {},
     deepinfer: {},
+    diAnswers: {},
   });
   function validWarmup(key, value) {
     if (key === "checked" || key === "preferred")
@@ -178,7 +181,7 @@
             ? validWarmup(key, v)
             : field === "notes" || field === "responses"
             ? typeof v === "string"
-            : field === "answers"
+            : field === "answers" || field === "diAnswers"
             ? ["A", "B", "C"].includes(v)
             : field === "stops"
             ? validTime(clipsById.get(key), v)
@@ -567,7 +570,31 @@
       if (!canSave) toast("本周时长仅在当前页面暂存");
     };
   }
+  const diQuestions = all("[data-di-question]");
   function paintDeepInfer() {
+    const passed = new Set();
+    for (const panel of diQuestions) {
+      const selected = state.diAnswers[panel.dataset.diQuestion];
+      const notice = one(".di-feedback", panel);
+      for (const button of all("[data-di-choice]", panel)) {
+        const picked = selected === button.dataset.diChoice;
+        button.setAttribute("aria-pressed", String(picked));
+        if (picked) {
+          const correct = button.dataset.correct === "true";
+          if (correct) passed.add(panel.dataset.diQuestion);
+          notice.classList.toggle("missed", !correct);
+          notice.textContent =
+            (correct ? "答对了。" : "再试一次。") + button.dataset.message;
+        }
+      }
+      if (!selected) notice.textContent = "";
+      one(".di-rerun", panel).hidden = !selected;
+    }
+    get("di-drills").textContent =
+      "已答 " +
+      Object.keys(state.diAnswers).length +
+      " / " +
+      diQuestions.length;
     const pending = diWeeks.filter((w) => !state.deepinfer[w]);
     const stopped = Object.keys(state.stops)
       .reverse()
@@ -578,7 +605,11 @@
           pending.includes(c.week) &&
           !state.seen[c.id],
       );
-    const next = stopped?.week || pending[0];
+    const started = data.diClips.find(
+      (c) =>
+        pending.includes(c.week) && (state.seen[c.id] || state.diAnswers[c.id]),
+    );
+    const next = stopped?.week || started?.week || pending[0];
     for (const box of all("[data-di-check]"))
       box.checked = !!state.deepinfer[box.dataset.diCheck];
     for (const a of all("[data-di-link]")) {
@@ -591,15 +622,72 @@
     get("di-count").textContent =
       "已完成 " + (total - pending.length) + " / " + total;
     const resume = get("di-resume");
-    resume.href = next ? "#deepinfer-" + next.slice(1) : "#deepinfer-finish";
-    one("span", resume).textContent = stopped
-      ? "续学 " + stopped.name + " · " + printTime(state.stops[stopped.id])
-      : next
-      ? "进入 " +
-        next.toUpperCase() +
-        " · " +
-        weeks[weekIds.indexOf(next)].deepinfer
-      : "完成专题验收";
+    const firstVisit =
+      total === pending.length &&
+      !stopped &&
+      !started &&
+      !diWeeks.some((w) => state.responses[w + "-deepinfer"]);
+    get("di-setup-link").hidden = firstVisit;
+    if (firstVisit) {
+      resume.href = "#deepinfer-start";
+      one("span", resume).textContent = "从本机上手";
+      return;
+    }
+    const lesson = data.diClips.filter((c) => c.week === next);
+    const practice = lesson.find(
+      (c) => !passed.has(c.id) && (state.seen[c.id] || state.diAnswers[c.id]),
+    );
+    const unstarted = lesson.find((c) => !passed.has(c.id));
+    function suggest(place, label) {
+      resume.href = "#deepinfer-" + place;
+      one("span", resume).textContent = label;
+    }
+    if (!next) {
+      suggest("finish", "完成专题验收");
+    } else if (stopped) {
+      const to =
+        stopped === lesson[0] ? next.slice(1) : "watch" + stopped.start;
+      suggest(
+        to,
+        "续看 " + printTime(state.stops[stopped.id]) + " · " + stopped.name,
+      );
+    } else if (practice) {
+      suggest(
+        "lab" + practice.start,
+        (state.diAnswers[practice.id] ? "再试一次 · " : "接着练 · ") +
+          practice.name,
+      );
+    } else if (!unstarted) {
+      suggest(
+        "recall" + next.slice(1),
+        "回到 " + next.toUpperCase() + " 闭卷练习",
+      );
+    } else if (unstarted !== lesson[0]) {
+      suggest("watch" + unstarted.start, "继续看 · " + unstarted.name);
+    } else {
+      suggest(
+        next.slice(1),
+        "进入 " +
+          next.toUpperCase() +
+          " · " +
+          weeks[weekIds.indexOf(next)].deepinfer,
+      );
+    }
+  }
+  for (const panel of diQuestions) {
+    const key = panel.dataset.diQuestion;
+    for (const button of all("[data-di-choice]", panel)) {
+      button.onclick = () => {
+        change("diAnswers", key, button.dataset.diChoice);
+        paintDeepInfer();
+      };
+    }
+    one("[data-di-retry]", panel).onclick = () => {
+      change("diAnswers", key, null);
+      get("deepinfer-result" + clipsById.get(key).start).open = false;
+      paintDeepInfer();
+      one("[data-di-choice]", panel).focus({ preventScroll: true });
+    };
   }
   for (const box of all("[data-di-check]"))
     box.onchange = () => {
@@ -764,6 +852,9 @@
         : btn.closest(".clip")
         ? "标记看完"
         : "看完";
+    }
+    for (const advance of all("[data-di-advance]")) {
+      one("span", advance).hidden = !!state.seen[advance.dataset.diAdvance];
     }
     paintPlace();
     filterVideos();
@@ -1093,6 +1184,23 @@
               c.span +
               (stop === undefined ? "" : "，停在 " + printTime(stop)),
           );
+          const answer = state.diAnswers[c.id];
+          if (answer) {
+            const pick = one(
+              "#deepinfer-lab" + c.start + ' [data-di-choice="' + answer + '"]',
+            );
+            lines.push(
+              "    - [暂停复查](" + c.pause + ") · " + c.prompt,
+              "    - 我选择了 " +
+                answer +
+                " " +
+                pick.lastElementChild.textContent +
+                "，" +
+                (pick.dataset.correct === "true" ? "已答对" : "还需复盘") +
+                "。" +
+                pick.dataset.message,
+            );
+          }
         }
       }
       if (state.answers[id]) {
@@ -1311,9 +1419,10 @@
     get("source").href = data.docs[active];
     let target = place ? get(active + "-" + place) : null;
     if (target && !page.contains(target)) target = null;
+    if (target?.matches(".di-window")) target.closest("details").open = true;
     if (
       target?.matches(
-        "details.transfer,details.deepening,details.readout,details.di-setup",
+        "details.transfer,details.deepening,details.readout,details.di-setup,details.di-reading",
       )
     ) {
       target.open = true;
@@ -1395,6 +1504,12 @@
     e.preventDefault();
     link.closest("dialog")?.close();
     if (link.closest("#aside")) menu(false, false);
+    const watched = link.dataset.diAdvance;
+    if (watched && !state.seen[watched]) {
+      change("seen", watched, true);
+      paintClips();
+      paintDeepInfer();
+    }
     if (openActivity(link)) return;
     if (link.classList.contains("skip")) {
       focusAt(get("book"));
@@ -1438,9 +1553,7 @@
     const selector = get("di-editor");
     get("di-scope").hidden = false;
     selector.value = "web";
-    const official = all(
-      '#deepinfer a[href^="https://github.com/deepseek-ai/DeepInfer/blob/"]',
-    ).map((a) => {
+    const official = all("#deepinfer a[data-di-local]").map((a) => {
       const url = new URL(a.href);
       const path = url.pathname.split("/").slice(5).join("/");
       const line = url.hash.match(/^#L(\d+)/)?.[1];

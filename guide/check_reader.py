@@ -251,6 +251,7 @@ def main() -> None:
             check_plan.check_controlled_trials,
             check_deepinfer.check_deepinfer,
             check_deepinfer.check_di_stops,
+            check_deepinfer.check_di_journey,
             check_deepinfer.check_di_lab,
             check_deepinfer.check_di_editor,
         ):

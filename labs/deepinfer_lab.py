@@ -1,6 +1,6 @@
 """DeepInfer 阅读课的纸笔实验。仅需标准库，不加载引擎、模型或设备。
 
-依据 deepseek-ai/DeepInfer cdd32f0 的 examples 与 cache_engine，逐项出处见 DeepInfer.md。
+跟读 deepseek-ai/DeepInfer cdd32f0。滑窗实验同时对照视频版本 9bd9cf2，出处见 DeepInfer.md。
 打印到标准输出，读取真机 JSONL 时只报告计算字段，不转存原始记录。
 """
 
@@ -22,6 +22,27 @@ def topology(ep=8, cp=1, dp=None):
     return {"ep": ep, "cp": cp, "dp": dp, "world_size": world}
 
 
+def placement(slots):
+    """卡 0 原有 E0、E1、E2，卡 1 有 E3、E4、E5。仅追踪卡 0 需要的权重。"""
+    try:
+        wanted = [int(item) for item in slots.split(",")]
+    except ValueError as exc:
+        raise ValueError("--placement 按新槽位依次填专家编号，例如 5,1,4") from exc
+    if len(wanted) != 3 or len(set(wanted)) != 3 or not set(wanted) <= set(range(6)):
+        raise ValueError("--placement 双卡单副本练习需要 3 个互不相同的 0–5 编号")
+
+    original = [0, 1, 2]
+    plan = {"keep": [], "local_copy": [], "from_rank1": []}
+    for slot, expert in enumerate(wanted):
+        if original[slot] == expert:
+            plan["keep"].append(expert)
+        elif expert in original:
+            plan["local_copy"].append(expert)
+        else:
+            plan["from_rank1"].append(expert)
+    return plan
+
+
 def prefill(context=32768, uncached=4096, cp=1, batch=32768):
     """对照 benchmark.py。区分一个请求的未缓存后缀和一次批处理的总预算。"""
     if not 2 <= uncached <= context:
@@ -30,13 +51,33 @@ def prefill(context=32768, uncached=4096, cp=1, batch=32768):
         raise ValueError("cp 必须大于 0")
     alignment = 2 * cp if cp > 1 else 1
     aligned = batch // alignment * alignment
-    if not aligned:
+    if aligned <= 0:
         raise ValueError("batch 小于最小对齐粒度")
     return {
         "cached_tokens": context - uncached,
         "uncached_tokens": uncached,
         "alignment": alignment,
         "aligned_prefill_tokens": aligned,
+    }
+
+
+def swa_slots(nextn):
+    """比较推理环的槽数与 YoCo 预填充时保留的末尾查询数。参数见第 9 周。"""
+    window, max_nextn, business = 128, 5, 1
+    if not 0 <= nextn <= max_nextn:
+        raise ValueError("--nextn 取 0–5。0 关闭草稿，本例模型最大宽度为 5")
+    # 旧版按本次宽度。新版开启草稿时，给两轮主模型和一轮草稿都留足空间。
+    old_allowance = nextn + 1
+    new_allowance = 3 * max_nextn + 1 if nextn > 0 else 1
+    # 视频版的两条检查共用同一回退量，课程版的 YoCo 下限只计业务回退。
+    video_history = window + max(business, old_allowance)
+    return {
+        "nextn": nextn,
+        "video_slots": video_history,
+        "runtime_slots": window + max(business, new_allowance),
+        "video_min_keep": video_history,
+        "min_keep": window + business,
+        "keep_tokens": 140,  # benchmark.py 显式传 --yoco_clip 且省略数值
     }
 
 
@@ -52,6 +93,19 @@ def storage(index_dim=128):
         "main_bytes": 512 // 2 + 512 // 16,
         "swa_bytes": 512 + 16,
     }
+
+
+def pipeline(rounds):
+    """异步路径中每轮都提交有效工作。只记轮次，不模拟设备计时或 token 数。"""
+    if not 1 <= rounds <= 20:
+        raise ValueError("--rounds 请选择 1–20 轮，方便逐行检查")
+    pending = None
+    events = []
+    for current in range(1, rounds + 1):
+        events.append({"phase": "step", "collect": pending, "in_flight": current})
+        pending = current
+    events.append({"phase": "flush", "collect": pending, "in_flight": None})
+    return {"events": events}
 
 
 def acceptance(counts="6:4,0:0,6:3"):
@@ -150,17 +204,27 @@ def benchmark(jsonl=None, row=1, acceptance=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     lessons = parser.add_subparsers(dest="week", required=True)
-    parallel = lessons.add_parser("08", help="离线示例的并行参数")
-    parallel.add_argument("--ep", type=int, default=8)
-    parallel.add_argument("--cp", type=int, default=1)
-    parallel.add_argument("--dp", type=int)
-    prefix = lessons.add_parser("09", help="前缀与对齐")
-    prefix.add_argument("--context", type=int, default=32768)
-    prefix.add_argument("--uncached", type=int, default=4096)
-    prefix.add_argument("--cp", type=int, default=1)
-    prefix.add_argument("--batch", type=int, default=32768)
+    parallel = lessons.add_parser(
+        "08", help="并行分组与专家搬运", argument_default=argparse.SUPPRESS
+    )
+    parallel.add_argument("--ep", type=int, help="专家并行度，默认 8")
+    parallel.add_argument("--cp", type=int, help="上下文并行度，默认 1")
+    parallel.add_argument("--dp", type=int, help="数据并行度，默认由 EP、CP 推算")
+    parallel.add_argument("--placement", help="单独推演卡 0 的新槽位，例如 5,1,4")
+    prefix = lessons.add_parser(
+        "09", help="前缀、对齐与滑窗", argument_default=argparse.SUPPRESS
+    )
+    prefix.add_argument("--context", type=int, help="提示总长，默认 32768")
+    prefix.add_argument("--uncached", type=int, help="未缓存的后缀长度，默认 4096")
+    prefix.add_argument("--cp", type=int, help="上下文并行度，默认 1")
+    prefix.add_argument("--batch", type=int, help="批预算，默认 32768")
+    prefix.add_argument("--nextn", type=int, help="单独对照两版滑窗，草稿宽度取 0–5")
     lessons.add_parser("10", help="FP4 账本").add_argument("--index-dim", type=int, default=128)
-    lessons.add_parser("11", help="草稿接受率").add_argument("--counts", default="6:4,0:0,6:3")
+    worker = lessons.add_parser(
+        "11", help="回收顺序与草稿接受率", argument_default=argparse.SUPPRESS
+    )
+    worker.add_argument("--counts", help="draft_tok:accept_tok，默认 6:4,0:0,6:3")
+    worker.add_argument("--rounds", type=int, help="单独推演异步回收，含末尾排空")
     bench = lessons.add_parser("12", help="复算 benchmark.py 的 JSONL")
     bench.add_argument("--jsonl", type=Path)
     bench.add_argument("--row", type=int, default=1)
@@ -170,8 +234,16 @@ def main():
     run = {"08": topology, "09": prefill, "10": storage, "11": acceptance, "12": benchmark}[
         week
     ]
+    # 每次只变一个实验，防止附带的选项被悄悄忽略。
+    extra = {"placement": placement, "nextn": swa_slots, "rounds": pipeline}
     try:
-        data = run(**args)
+        experiment = next((name for name in extra if name in args), None)
+        if experiment:
+            if len(args) != 1:
+                parser.error(f"--{experiment} 是独立练习，请和其他选项分两次运行")
+            data = extra[experiment](args[experiment])
+        else:
+            data = run(**args)
         print(json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False))
     except (OSError, ValueError, OverflowError) as exc:
         parser.error(str(exc))

@@ -1,0 +1,167 @@
+{
+  "python3 labs/deepinfer_lab.py 08": {
+    "ep": 8,
+    "cp": 1,
+    "dp": 8,
+    "world_size": 8
+  },
+  "python3 labs/deepinfer_lab.py 08 --ep 8 --cp 2": {
+    "ep": 8,
+    "cp": 2,
+    "dp": 4,
+    "world_size": 8
+  },
+  "python3 labs/deepinfer_lab.py 08 --placement 5,1,4": {
+    "keep": [
+      1
+    ],
+    "local_copy": [],
+    "from_rank1": [
+      5,
+      4
+    ]
+  },
+  "python3 labs/deepinfer_lab.py 08 --placement 2,1,4": {
+    "keep": [
+      1
+    ],
+    "local_copy": [
+      2
+    ],
+    "from_rank1": [
+      4
+    ]
+  },
+  "python3 labs/deepinfer_lab.py 09 --nextn 5": {
+    "nextn": 5,
+    "video_slots": 134,
+    "runtime_slots": 144,
+    "video_min_keep": 134,
+    "min_keep": 129,
+    "keep_tokens": 140
+  },
+  "python3 labs/deepinfer_lab.py 09 --nextn 1": {
+    "nextn": 1,
+    "video_slots": 130,
+    "runtime_slots": 144,
+    "video_min_keep": 130,
+    "min_keep": 129,
+    "keep_tokens": 140
+  },
+  "python3 labs/deepinfer_lab.py 09 --nextn 0": {
+    "nextn": 0,
+    "video_slots": 129,
+    "runtime_slots": 129,
+    "video_min_keep": 129,
+    "min_keep": 129,
+    "keep_tokens": 140
+  },
+  "python3 labs/deepinfer_lab.py 09": {
+    "cached_tokens": 28672,
+    "uncached_tokens": 4096,
+    "alignment": 1,
+    "aligned_prefill_tokens": 32768
+  },
+  "python3 labs/deepinfer_lab.py 09 --uncached 8192": {
+    "cached_tokens": 24576,
+    "uncached_tokens": 8192,
+    "alignment": 1,
+    "aligned_prefill_tokens": 32768
+  },
+  "python3 labs/deepinfer_lab.py 10": {
+    "index_dim": 128,
+    "index_payload": 64,
+    "index_scales": 4,
+    "index_bytes": 68,
+    "main_bytes": 288,
+    "swa_bytes": 528
+  },
+  "python3 labs/deepinfer_lab.py 10 --index-dim 160": {
+    "index_dim": 160,
+    "index_payload": 80,
+    "index_scales": 5,
+    "index_bytes": 85,
+    "main_bytes": 288,
+    "swa_bytes": 528
+  },
+  "python3 labs/deepinfer_lab.py 10 --index-dim 256": {
+    "index_dim": 256,
+    "index_payload": 128,
+    "index_scales": 8,
+    "index_bytes": 136,
+    "main_bytes": 288,
+    "swa_bytes": 528
+  },
+  "python3 labs/deepinfer_lab.py 11 --rounds 2": {
+    "events": [
+      {
+        "phase": "step",
+        "collect": null,
+        "in_flight": 1
+      },
+      {
+        "phase": "step",
+        "collect": 1,
+        "in_flight": 2
+      },
+      {
+        "phase": "flush",
+        "collect": 2,
+        "in_flight": null
+      }
+    ]
+  },
+  "python3 labs/deepinfer_lab.py 11": {
+    "drafted": 10,
+    "accepted": 5,
+    "accept_rate": 0.5
+  },
+  "python3 labs/deepinfer_lab.py 11 --counts 6:4,0:0,6:5": {
+    "drafted": 10,
+    "accepted": 7,
+    "accept_rate": 0.7
+  },
+  "python3 labs/deepinfer_lab.py 11 --counts 1:1,0:0": {
+    "drafted": 0,
+    "accepted": 0,
+    "accept_rate": null
+  },
+  "python3 labs/deepinfer_lab.py 12 --jsonl examples/deepinfer/teaching.jsonl --row 1 --acceptance 0.4": {
+    "source": "teaching_example",
+    "full_tps_per_device": 480.0,
+    "matches_report": true,
+    "assumed_acceptance": 0.4,
+    "estimated_tps_per_user": 60.0,
+    "estimated_tps_per_device": 240.0
+  },
+  "python3 labs/deepinfer_lab.py 12 --jsonl examples/deepinfer/teaching.jsonl --row 1 --acceptance 0.6": {
+    "source": "teaching_example",
+    "full_tps_per_device": 480.0,
+    "matches_report": true,
+    "assumed_acceptance": 0.6,
+    "estimated_tps_per_user": 80.0,
+    "estimated_tps_per_device": 320.0
+  },
+  "python3 labs/deepinfer_lab.py 12 --jsonl examples/deepinfer/teaching.jsonl --row 2 --acceptance 0.4": {
+    "source": "teaching_example",
+    "full_tps_per_device": 720.0,
+    "matches_report": true,
+    "assumed_acceptance": 0.4,
+    "estimated_tps_per_user": 45.0,
+    "estimated_tps_per_device": 360.0
+  },
+  "python3 solutions/w12/diagnose.py --run 1 --length 64 --concurrency 4": {
+    "requests": 64,
+    "p95_request": {
+      "request": 31,
+      "ttft_ms": 5.716916173696518,
+      "tpot_ms": 0.2090312191285193,
+      "queue_ms": 4.406583961099386,
+      "last_token_ms": 6.553041050210595,
+      "token_count": 5
+    },
+    "qualified": 63,
+    "wall_s": 0.10238991607911885,
+    "goodput_rps": 615.2949666578354
+  }
+}

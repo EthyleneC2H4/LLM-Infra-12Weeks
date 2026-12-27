@@ -6,7 +6,7 @@
 
 ## DeepSeek 的推理框架
 
-从 [DeepInfer 专题](DeepInfer.md) 跟踪一条请求，再用[官方离线入口](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/offline_inference.py#L32-L60)和[生产部署问答](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md)分清代码覆盖范围。先看[中文源码课的请求路径](https://www.bilibili.com/video/BV1214q6nE1m/?t=2603)，需要完整架构背景再看 [vLLM 社区分享](https://www.bilibili.com/video/BV1cgHP6BEp1/)。技术细节请以固定版本的源码为准。
+从 [DeepInfer 专题](DeepInfer.md) 跟踪一条请求，再用[官方离线入口](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/offline_inference.py#L32-L60)和[生产部署问答](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md)分清代码覆盖范围。先看[中文源码课的请求路径](https://www.bilibili.com/video/BV1214q6nE1m/?t=2603)，需要完整架构背景再看 [vLLM 社区分享](https://www.bilibili.com/video/BV1cgHP6BEp1/)。视频使用旧版源码。[窗口](DeepInfer.md#watch3900)、[异步时序](DeepInfer.md#watch3291)和[采样](DeepInfer.md#watch5744)请用专题中的行号对照。
 
 ## 先认准这几位老师
 
@@ -79,6 +79,7 @@
 核验日期是 2026-12-24。优先找授课方课程表、发布者播放列表、作者代码仓库、框架官方说明和会议页。按课堂能否直接观看、能否定位到具体函数或章节、是否能在当前设备练习、是否补足训练与推理之间的知识来选，没有用 GitHub 星数排名。
 
 - 主视频按 Stanford Online、CMU CS Learn、MIT HAN Lab、李宏毅、Karpathy、CNCF 和 Neural Magic 的公开播放列表或发布页逐一匹配标题、视频 ID 与时长。长视频的分段以作者章节或本计划选段为准，时间码跳到起点，结尾请自行暂停。没有逐段完整试听。字幕、地区和登录要求可能变化。
+- [DeepInfer 专题](DeepInfer.md)于 2026-12-27 按作者的章节目录复查了九段时间范围，每段核对一处暂停画面。示例输出由教学脚本复算，硬件分支未实测。
 - 中文 B 站备用视频通过[李沐官网课表](https://courses.d2l.ai/zh-v2/)的链接核对。自动访问 B 站返回 412，未独立确认播放状态。必看片段均不依赖 B 站。
 - 源码以核验时的公开分支为准。教程解释概念，具体参数和行为请对照当前安装版本的帮助。GitHub 链接指向活动分支，若某文件移动，可回到该仓库搜索上表的类或方法名。这个计划没有对不同项目做速度排名。
 - 论文仅用于拓展，6 篇均核对过会议页题名与本地笔记。Semantic Scholar 请求受限，改用 USENIX 和 MLSys 会议页复核。阅读问题由 AI 辅助设计，不代表论文的实测结论。

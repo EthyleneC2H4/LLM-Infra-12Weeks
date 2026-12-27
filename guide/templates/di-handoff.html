@@ -1,0 +1,7 @@
+{% from "icons.html" import icon %}
+<div class="di-handoff">
+  <a href="{{ clip.pause }}" target="_blank" rel="noopener noreferrer">{{ icon('play') }} 从 {{ clip.stamp }} 续看到 {{ clip.span.split("–")[1] }}</a>
+  <a data-di-advance="{{ clip.id }}" href="#deepinfer-{% if following %}watch{{ following.start }}{% else %}recall{{ no }}{% endif %}">
+    <span>标记看完，</span>{{ "去下一段" if following else "做闭卷练习" }} {{ icon('arrow') }}
+  </a>
+</div>

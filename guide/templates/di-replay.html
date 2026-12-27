@@ -1,0 +1,39 @@
+<div class="di-replay" data-di-replay="{{ start }}">
+  {% if start == 7207 %}
+    {% include "di-metrics.html" %}
+    <div class="di-results">
+      <span>查看命令输出</span>
+      {% for case in cases %}<a href="{{ sample }}" data-find="&quot;{{ case.command }}&quot;:">{{ case.label }}</a>{% endfor %}
+    </div>
+  {% else %}
+    <div class="di-caption">{{ caption }}</div>
+    <div role="group" aria-label="{{ caption }}">
+      {% for case in cases %}
+      <button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="out-{{ start }}-{{ loop.index }}">{{ case.label }}</button>
+      {% endfor %}
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      {% for case in cases %}
+      <div class="di-frame" id="out-{{ start }}-{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
+        <dl>
+          {% for term, value in case.columns %}
+          <div><dt>{{ term }}</dt><dd>{{ value }}</dd></div>
+          {% endfor %}
+        </dl>
+        {% if start == 6224 %}
+        <div class="di-split" aria-hidden="true"><span style="width:{{ case.cached_pct }}%"></span></div>
+        {% endif %}
+        <div class="di-results">
+          {% if case.csv is defined %}
+          <a href="{{ raw }}" data-find="{{ case.csv }}">定位到这条请求</a>
+          {% if loop.first %}<a href="{{ sample }}" data-find="&quot;{{ case.command }}&quot;:">查看脚本输出</a>{% endif %}
+          {% else %}
+          <a href="{{ sample }}" data-find="&quot;{{ case.command }}&quot;:">查看完整输出</a>
+          {% if start == 6224 %}<a href="#deepinfer-window">试试八格窗口</a>{% endif %}
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

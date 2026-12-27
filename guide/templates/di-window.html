@@ -1,0 +1,13 @@
+<figure class="di-window" id="deepinfer-window" tabindex="-1" aria-label="滑动窗口和末尾保留区的交集">
+  <label for="di-position">移动查询位置 <output id="di-position-value" for="di-position">3</output></label>
+  <input id="di-position" type="range" min="0" max="{{ length-1 }}" step="1" value="3">
+  <div aria-hidden="true">
+    {% for label in ["原滑窗", "保留区", "可见键"] %}
+    <div class="di-band">
+      <span>{{ label }}</span>
+      {% for pos in range(length) %}<b>{{ pos }}</b>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  <figcaption id="di-keys" aria-live="polite"></figcaption>
+</figure>
