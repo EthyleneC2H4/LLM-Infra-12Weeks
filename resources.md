@@ -4,6 +4,10 @@
 
 只想知道今天做什么，直接打开[当周指南](README.md)。这页用来解决“没听懂找谁讲”“想读真实代码从哪进”“还有时间可以学什么”。**优先级是针对这套 12 周计划的建议。** 每周主课已经配好，下面的同主题资源可以替换或选读，无需累加。
 
+## 小模型训练与本机部署
+
+[Qwen 小模型实战](Qwen.md)有四周练习和逐题实测。先按 [Qwen 模型卡](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)读聊天模板，再用 [Hugging Face Smol Course](https://huggingface.co/learn/smol-course/en/unit1/3)看监督数据如何拼接。框架部分选读 [PEFT 的 LoRA](https://huggingface.co/docs/peft/v0.20.0/en/package_reference/lora)、[TRL 的 RLOO](https://huggingface.co/docs/trl/en/rloo_trainer) 和 [DPO](https://huggingface.co/docs/trl/en/dpo_trainer)。本课用 PyTorch 明写目标函数，方便跟踪采样分布、奖励和更新。
+
 ## DeepSeek 的推理框架
 
 从 [DeepInfer 专题](DeepInfer.md) 跟踪一条请求，再用[官方离线入口](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/offline_inference.py#L32-L60)和[生产部署问答](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md)分清代码覆盖范围。先看[中文源码课的请求路径](https://www.bilibili.com/video/BV1214q6nE1m/?t=2603)，需要完整架构背景再看 [vLLM 社区分享](https://www.bilibili.com/video/BV1cgHP6BEp1/)。视频使用旧版源码。[窗口](DeepInfer.md#watch3900)、[异步时序](DeepInfer.md#watch3291)和[采样](DeepInfer.md#watch5744)请用专题中的行号对照。
@@ -79,6 +83,8 @@
 核验日期是 2026-12-24。优先找授课方课程表、发布者播放列表、作者代码仓库、框架官方说明和会议页。按课堂能否直接观看、能否定位到具体函数或章节、是否能在当前设备练习、是否补足训练与推理之间的知识来选，没有用 GitHub 星数排名。
 
 - 主视频按 Stanford Online、CMU CS Learn、MIT HAN Lab、李宏毅、Karpathy、CNCF 和 Neural Magic 的公开播放列表或发布页逐一匹配标题、视频 ID 与时长。长视频的分段以作者章节或本计划选段为准，时间码跳到起点，结尾请自行暂停。没有逐段完整试听。字幕、地区和登录要求可能变化。
+- [Qwen 专题](Qwen.md)于 2026-12-28 核对官方模型与课程章节。基线和训练样例在 CPU 上实跑，未购买云端实例。
+
 - [DeepInfer 专题](DeepInfer.md)于 2026-12-27 按作者的章节目录复查了九段时间范围，每段核对一处暂停画面。示例输出由教学脚本复算，硬件分支未实测。
 - 中文 B 站备用视频通过[李沐官网课表](https://courses.d2l.ai/zh-v2/)的链接核对。自动访问 B 站返回 412，未独立确认播放状态。必看片段均不依赖 B 站。
 - 源码以核验时的公开分支为准。教程解释概念，具体参数和行为请对照当前安装版本的帮助。GitHub 链接指向活动分支，若某文件移动，可回到该仓库搜索上表的类或方法名。这个计划没有对不同项目做速度排名。

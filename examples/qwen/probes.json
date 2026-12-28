@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "Apple M2 · 16 GB",
+  "dtype": "torch.float32",
+  "input": "快递到哪了，明早出差，现在急需。",
+  "target": "B1",
+  "cpu_cache": {
+    "before": 59,
+    "after": 60,
+    "bytes_per_token": 24576,
+    "same_top1": true,
+    "max_abs_logit_delta": 5.984306335449219e-05
+  },
+  "cpu_service": {
+    "base": {
+      "stage": "base",
+      "free": "D紧急",
+      "route": "D1",
+      "http_matches_direct": true
+    },
+    "sft_24": {
+      "stage": "sft",
+      "free": "C1",
+      "route": "C1",
+      "http_matches_direct": true
+    },
+    "rl_after_sft_24": {
+      "stage": "rl",
+      "free": "C1",
+      "route": "C1",
+      "http_matches_direct": true
+    },
+    "sft_64": {
+      "stage": "sft",
+      "free": "B1",
+      "route": "B1",
+      "http_matches_direct": true
+    }
+  },
+  "mps_cache": {
+    "before": 59,
+    "after": 60,
+    "bytes_per_token": 24576,
+    "same_top1": true,
+    "max_abs_logit_delta": 4.315376281738281e-05
+  },
+  "mps_smoke": {
+    "sft_steps": 2,
+    "rl_steps": 2,
+    "http": {
+      "stage": "rl",
+      "free": "D紧急 1",
+      "route": "D0",
+      "http_matches_direct": true
+    }
+  }
+}

@@ -1,0 +1,50 @@
+<section class="q-panel q-results" id="qwen-results" tabindex="-1" aria-labelledby="q-results-title">
+  <div class="q-kicker" id="q-source">随附实测 · 开发集</div>
+  <h3 id="q-results-title">同样的 16 条工单，哪个阶段改对了？</h3>
+  <div class="q-actions">
+    <button id="q-open" type="button">读入我的 report.json</button>
+    <input id="q-file" type="file" accept=".json,application/json" hidden multiple>
+    <button id="q-demo" type="button" hidden>恢复随附实测</button>
+  </div>
+  <div class="q-hint" id="q-status" role="status">可分次读入各阶段的开发集报告。只在当前页面计算，刷新后清空。</div>
+  <label class="q-wide" id="q-modes">实验对照
+    <select id="q-mode">
+      <option value="main">五个阶段</option>
+      <option value="longer">SFT 训练 24 步与 64 步</option>
+      <option value="temperature">RL 采样温度 1.0、1.6、3.0</option>
+    </select>
+  </label>
+  <div class="q-hint" id="q-mode-info" hidden>数字指 SFT 步数。两组 RLOO 都再尝试 12 步，分别实际更新 10 次和 1 次。</div>
+  <label class="q-wide">对照指标
+    <select id="q-metric">
+      <option value="route_exact">受限路由全对</option><option value="free_exact">自由生成全对</option>
+      <option value="format_ok">格式合格</option><option value="category_ok">类别正确</option>
+      <option value="priority_ok">紧急度正确</option>
+    </select>
+  </label>
+  <div id="q-bars" aria-live="polite"></div>
+  <div id="q-rollouts" hidden>
+    <div class="q-hint">同一份 64 步 SFT 起点。三轮各取 12 组，每组 6 个候选。上方是开发集，下方是训练时的采样。</div>
+    <label class="q-wide">查看训练组
+      <select id="q-group">{% for n in range(1,13) %}<option value="{{ n }}">第 {{ n }} 组</option>{% endfor %}</select>
+    </label>
+    <div aria-live="polite">
+      <div id="q-group-case"></div>
+      <div id="q-group-rows"></div>
+    </div>
+    <div class="q-hint">每格上方是回答，下方是奖励。组内奖励全相等时跳过这一步。</div>
+  </div>
+  <div class="q-case">
+    <div class="q-case-nav"><button id="q-back" type="button" aria-label="上一条工单">上一条</button><strong id="q-case-id"></strong><button id="q-forward" type="button" aria-label="下一条工单">下一条</button></div>
+    <div aria-live="polite"><p id="q-message"></p><div id="q-answers"></div></div>
+  </div>
+  <div class="q-raw" data-q-raw="main">原始样例　{{ links|safe }}</div>
+  {% for mode, items in [
+    ("longer",[("sft","SFT 24"), ("longer/sft","SFT 64"), ("rl","RL 24"), ("longer/rl","RL 64")]),
+    ("temperature",[("longer/rl","T 1.0"), ("explore/rl","T 1.6"), ("hotter/rl","T 3.0")])
+  ] %}
+  <div class="q-raw" data-q-raw="{{ mode }}" hidden>原始样例　
+    {% for file, label in items %}<a href="examples/qwen/{{ file }}.json" data-find="&quot;metrics&quot;:">{{ label }}</a>{{ " · " if not loop.last else "" }}{% endfor %}
+  </div>
+  {% endfor %}
+</section>

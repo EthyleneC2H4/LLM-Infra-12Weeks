@@ -1,0 +1,9 @@
+{% from "icons.html" import icon %}
+<div class="q-end">
+  <label class="check"><input type="checkbox" data-q-done="{{ no }}"><span>做完实验并记录了结论</span></label>
+  <div class="step-links">
+    <a href="#qwen">专题目录</a>
+    <a href="#qwen-task{{ no }}">手写题</a>
+    <a href="#qwen-{{ following }}">{{ "下一周" if no!="4" else "对比与验收" }} {{ icon('arrow') }}</a>
+  </div>
+</div>

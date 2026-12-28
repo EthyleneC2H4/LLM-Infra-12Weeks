@@ -1,0 +1,5 @@
+# 专题独立环境。已有匹配的 CUDA PyTorch 时，先检查版本再安装其余依赖。
+-r requirements.txt
+-r optional.txt
+peft==0.20.0
+accelerate==1.14.0

@@ -4,6 +4,8 @@
 
 这些是 AI 助手在测试用 Apple M2、16 GB Mac 上执行得到的参考记录。模型主要计算使用单个 CPU 线程，Python 3.12.0，PyTorch 2.11.0。第 7 周实际启动两个 Gloo 进程，第 12 周包含 HTTP 和客户端线程。计时随机器状态改变。请先写下自己的猜测再展开结果。
 
+**[Qwen 小模型实战](../Qwen.md)**　用完整官方权重和合成工单跑出的五组开发集报告。[原模型](qwen/base.json) · [无标签继续训练](qwen/lm.json) · [LoRA 监督微调](qwen/sft.json) · [DPO](qwen/dpo.json) · [在线奖励更新](qwen/rl.json)。`train.seconds` 只含训练，`metrics` 使用相同的 16 条工单。最终验收记录保留在本机。
+
 **[DeepInfer 专题](../DeepInfer.md)**　[20 条命令与输出](deepinfer/walkthrough.json)覆盖九段的主练习。另有[八格滑窗](deepinfer/yoco.json)供第 9 周逐个核对可见位置。最后一条复用[小模型逐请求记录](w12/w12-cached-raw.csv)，前面的[两条教学 JSONL](deepinfer/teaching.jsonl)为绘图和复算构造。均不能当作 DeepInfer 真机性能。另附[静态调用点](deepinfer/trace.json)及五个无参数例子，分别是[并行](deepinfer/w08.json)、[前缀](deepinfer/w09.json)、[字节数](deepinfer/w10.json)、[接受率](deepinfer/w11.json)、[吞吐量](deepinfer/w12.json)。
 
 ## 可以先核对这 5 个现象
@@ -14,7 +16,7 @@
 | [正常恢复](w03/w03-base.json) 与 [重置优化器](w03/w03-noopt.json) | 默认连续与恢复分支的参数最大差为 0，重置优化器后约 0.145。两条终点的验证集整串正确率都为 1。 | 只验正确率会漏掉训练轨迹偏移。此处是固定 CPU、小语料和固定步数。 |
 | [倒序 rank 8](w04/w04-base.json) 与 [rank 2](w04/w04-r2.json) | 低秩可训练参数 4,608 与 1,152，倒序正确率为 53.125% 与约 1.56%。 | 这一次实验任务冲突，原任务也会受影响。无法据此确定更大模型的最佳 rank。 |
 | [4+4](w07/w07-base.json) 与 [2+6](w07/w07-unequal.json) | 非等分时未加权最大误差约 0.0627，带权后约 3.73 × 10⁻⁸。 | 两个 rank 同步完成仍可能与全局按 token 平均的目标不同。 |
-| [缓存对照](w09/w09-base.json) 与 [真实分词](w01/qwen-tokenizer.json) | 小模型 5 次带缓存的输入长度为 6、1、1、1、1。Qwen 原始中文句子切成 6 枚，按配置推算 16 位 KV 每枚 12 KiB。 | 先检查等价性与长度，再估容量。Qwen 只实测分词，缓存字节来自公式。 |
+| [缓存对照](w09/w09-base.json) 与 [真实分词](w01/qwen-tokenizer.json) | 小模型 5 次带缓存的输入长度为 6、1、1、1、1。Qwen 原始中文句子切成 6 枚，按配置推算 16 位 KV 每枚 12 KiB。 | 先检查等价性与长度，再估容量。表中 Qwen 缓存值由配置推算。另见[实际测量缓存](../Qwen.md#1)。 |
 
 ## 真实语言模型的两个训练快照
 

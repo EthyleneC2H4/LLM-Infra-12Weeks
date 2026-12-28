@@ -1,0 +1,19 @@
+{% from "icons.html" import icon %}
+<section class="q-map" aria-label="Qwen 四周实战路线">
+  <div class="q-head"><strong>Qwen2.5 · 0.5B</strong><span>本机可练 · 单卡选做</span><b id="q-progress" aria-live="polite">0 / 4 周</b></div>
+  <nav aria-label="Qwen 实验步骤">
+    {% for no, label in topics.items() %}
+    <a href="#qwen-{{ no }}" data-q-jump="{{ no }}">
+      <small>0{{ no }} {{ icon("check") }}</small>
+      <strong>{{ label }}</strong>
+    </a>
+    {% endfor %}
+  </nav>
+  <div class="step-links">
+    <a id="q-next" class="primary" href="#qwen-start">{{ icon('play') }}<span>从第一条工单开始</span></a>
+    <a href="#qwen-start" id="q-prep" hidden>环境准备</a>
+    <a href="#qwen-ready">直接试跑</a>
+    <a href="#qwen-board">对比实验结果</a>
+    <a href="#qwen-cloud">估算租卡费用</a>
+  </div>
+</section>

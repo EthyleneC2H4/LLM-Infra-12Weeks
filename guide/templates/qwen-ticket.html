@@ -1,0 +1,19 @@
+<section class="q-panel" aria-labelledby="q-ticket-title">
+  <div class="q-kicker">试做 · 无需模型</div>
+  <h3 id="q-ticket-title">快递到哪了，明早出差，现在急需。</h3>
+  <div class="q-ticket">
+    <label>业务类别
+      <select id="q-class">
+        <option value="">选一个部门</option><option value="A">A　账号</option><option value="B">B　物流</option>
+        <option value="C">C　退款</option><option value="D">D　发票</option>
+      </select>
+    </label>
+    <label>紧急度
+      <select id="q-level">
+        <option value="">选一个等级</option><option value="0">0　普通</option><option value="1">1　紧急</option>
+      </select>
+    </label>
+    <div class="q-tag"><span>提交编码</span><output id="q-code" for="q-class q-level">··</output></div>
+  </div>
+  <div class="q-hint" id="q-verdict" role="status">各选一项，先用自己写的规则给答案打分。</div>
+</section>

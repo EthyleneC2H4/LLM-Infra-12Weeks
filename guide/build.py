@@ -25,6 +25,7 @@ from lesson_links import (
 )
 from markdown_it import MarkdownIt
 from observations import HAND_CHECKS, lab_info
+from qwen_page import render_qwen
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -44,6 +45,7 @@ DOCUMENTS = {
     "resources": ("resources.md", "课程与资源"),
     "labs": ("labs/README.md", "实验手册"),
     "deepinfer": ("DeepInfer.md", "DeepInfer 专题"),
+    "qwen": ("Qwen.md","Qwen 小模型实战"),
     "review": ("review.md", "复盘与验收"),
     "evidence": ("examples/README.md", "实测样例"),
     "capstone": ("solutions/capstone.md", "结业报告示范"),
@@ -514,6 +516,7 @@ def build():
     source = {slug: read_page(file, files) for slug, file in docs.items()}
     clips = parse_clips(source["videos"])
     di_clips = []
+    qwen_clips=[]
     for slug, page in source.items():
         format_tables(page, slug)
         anchor_sections(page, slug)
@@ -550,6 +553,8 @@ def build():
             part.h1.find_next_sibling("p").decompose()
             if slug == "deepinfer":
                 di_clips = render_deepinfer(part, template, files)
+            if slug == "qwen":
+                qwen_clips=render_qwen(part,template,files)
             if slug == "videos":
                 part.select_one(".tbl").insert_before(html(template("clip-tools", weeks=weeks)))
             if slug == "review":
@@ -570,6 +575,7 @@ def build():
         "files": files,
         "clips": clips,
         "diClips": di_clips,
+        "qwenClips":qwen_clips,
     }
     for key, suffix in [("trace", "base"), ("sortedTrace", "sorted")]:
         path = ROOT / f"examples/w11/w11-{suffix}.json"
@@ -594,11 +600,12 @@ def build():
                     "path.css",
                     "plan.css",
                     "deepinfer.css",
+                    "qwen.css",
                 )
             ),
             javascript="\n".join(
                 (HERE / name).read_text(encoding="utf-8")
-                for name in ("reader.js", "widgets.js", "readout.js", "deepinfer.js")
+                for name in ("reader.js", "widgets.js", "readout.js", "deepinfer.js","qwen.js")
             ),
         )
         + "\n"

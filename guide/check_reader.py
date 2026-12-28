@@ -9,6 +9,7 @@ import check_deepinfer
 import check_location
 import check_path
 import check_plan
+import check_qwen
 from playwright.sync_api import Page, expect, sync_playwright
 
 BOOK = (Path(__file__).resolve().parents[1] / "index.html").as_uri()
@@ -254,6 +255,8 @@ def main() -> None:
             check_deepinfer.check_di_journey,
             check_deepinfer.check_di_lab,
             check_deepinfer.check_di_editor,
+            check_qwen.check_qwen_route,
+            check_qwen.check_qwen_results,
         ):
             context = browser.new_context(locale="zh-CN", reduced_motion="reduce")
             context.route(re.compile(r"^https?://"), lambda route: route.abort())

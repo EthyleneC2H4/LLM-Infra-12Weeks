@@ -30,3 +30,4 @@ LLM-Infra-周记*.md
 # 可选的上游源码和独立测试环境只留本机
 /upstream/DeepInfer/
 /.di-venv/
+/.qwen-venv/

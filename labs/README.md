@@ -4,6 +4,8 @@
 
 **从小处开始。** 核心代码使用 Python 和 PyTorch。新环境的依赖清单也装入 NumPy，以便 PyTorch 初始化。程序在 CPU 上运行，不下载数据、不开云资源。第 7 周会启动两个本机进程，第 12 周短暂监听本机回环地址，完成压测后关闭。选修实验单独列在后面。[运行入口](run.py) · [通信代码](systems.py) · [本地服务](service.py)
 
+**[Qwen 小模型实战](../Qwen.md)**　第一条命令是 `python3 labs/qwen_lab.py check`。从[环境准备](../Qwen.md#start)开始。先看[工单与奖励](qwen_practice/task.py)，接着读[推理与采样](qwen_practice/engine.py)、[训练循环](qwen_practice/train.py)和[本机服务](qwen_practice/service.py)。使用[独立依赖](qwen-requirements.txt)，结果保存在 `results/qwen/`。
+
 **[DeepInfer 实验](../DeepInfer.md)**　只用标准库。在根目录运行 `python3 labs/deepinfer_lab.py 08 --placement 5,1,4`，核对[专家搬运 placement](deepinfer_lab.py)。在[20 条核心命令与输出](../examples/deepinfer/walkthrough.json)中按完整命令查找。准备好[上游源码](../DeepInfer.md#start)后，还能用[静态定位脚本](deepinfer_trace.py)追踪请求，或核对[八格练习 visibility](deepinfer_yoco.py)与[官方参考函数](../DeepInfer.md#watch6224)的结果。运行完整引擎前先检查[环境与设备](../DeepInfer.md#hardware)。
 
 ## 开始运行
@@ -122,7 +124,7 @@ python3 labs/qwen_probe.py --fetch-tokenizer
 
 如果另建了隔离环境，选修分词用 `python3 -m pip install tokenizers==0.22.1 huggingface-hub==0.36.2`。有完整官方权重再安装 `python3 -m pip install transformers==4.57.6 safetensors==0.6.2`，执行 `python3 labs/qwen_probe.py --generate --path /你的本地模型目录`。目录要有 `model.safetensors`、配置和完整分词文件。该分支使用聊天模板、CPU FP32 和 greedy 解码，最多新增 24 个 token。比较原文与[加模板](https://huggingface.co/docs/transformers/en/chat_templating)后的 token 数。
 
-制作时实测了官方词表和配置。只有分词文件时，程序并不会产生 Qwen 的自然语言回答。生成代码以临时随机小模型检查了接口，未下载或运行完整 Qwen 权重。
+只有分词文件时，程序不会产生自然语言回答。已用官方完整权重实测这个生成入口。要进一步训练并部署同一模型，请进入 [Qwen 实战](../Qwen.md)。
 
 ## 选修二 · 有 NVIDIA GPU 时做真机迁移
 

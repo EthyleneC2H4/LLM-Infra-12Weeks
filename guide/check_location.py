@@ -109,3 +109,11 @@ def check_windows_url(page: Page):
         )
         editor = page.locator('#workspace [data-editor="vscode"]').get_attribute("href")
         assert unquote(urlsplit(editor).path) == "/D:/Courses/My LLM # O'Neil/labs/my_lab.py:10"
+        page.keyboard.press("Escape")
+        page.goto(target.as_uri() + "#qwen-ready")
+        local = copied(page, "#qwen-ready + .cmd .with-path")
+        assert r".\.qwen-venv\Scripts\python.exe labs/qwen_lab.py infer" in local
+        page.goto(target.as_uri() + "#qwen-cloud")
+        remote = page.locator("#qwen .cmd").filter(has_text="download.pytorch.org/whl/cu128")
+        expect(remote.locator(".with-path")).to_have_count(0)
+        expect(remote.locator("code")).to_contain_text(".qwen-venv/bin/python")

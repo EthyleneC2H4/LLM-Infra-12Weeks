@@ -1,0 +1,24 @@
+<section id="qwen-reward" class="q-panel" tabindex="-1" aria-labelledby="q-reward-title">
+  <div class="q-kicker">留一法 · 目标 B1</div>
+  <h3 id="q-reward-title">换一个候选，另外两个的优势会变吗？</h3>
+  <div class="q-rewards">
+    {% for answer in ['B1','B0','A0'] %}
+    <div>
+      <label>候选 {{ loop.index }}
+        <select class="q-guess">
+        {% for code in ['A0','A1','B0','B1','C0','C1','D0','D1'] %}
+          <option{% if code==answer %} selected{% endif %}>{{ code }}</option>
+        {% endfor %}
+        </select>
+      </label>
+      <dl>
+        <div><dt>奖励</dt><dd class="q-score"></dd></div>
+        <div><dt>其余均值</dt><dd class="q-others"></dd></div>
+        <div><dt>优势</dt><dd class="q-adv"></dd></div>
+      </dl>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="q-actions"><button id="q-equal" type="button">试试全组同分</button><button id="q-reset" type="button">恢复例题</button></div>
+  <div class="q-hint" id="q-adv-hint" aria-live="polite"></div>
+</section>

@@ -1,0 +1,18 @@
+{% from "icons.html" import icon %}
+<ul class="q-videos">
+{% for clip,cue in entries %}
+  <li class="clip" id="qwen-watch{{ clip.id }}" data-clip-key="{{ clip.id }}" tabindex="-1">
+    <a class="video-link" href="{{ clip.href }}" target="_blank" rel="noopener noreferrer">
+      <span class="playicon">{{ icon('play') }}</span>
+      <span class="vname">{{ clip.name }}</span>
+      <span class="timing">{{ clip.span }}</span>
+    </a>
+    <div class="q-cue">{{ cue|safe }}</div>
+    <div class="clip-actions">
+      <button type="button" data-stamp="{{ clip.id }}">{{ icon('clock') }}<span>记录停点</span></button>
+      <button type="button" data-seen="{{ clip.id }}" aria-pressed="false" aria-label="标记已看完 {{ clip.name }}">{{ icon('check') }}<span>标记看完</span></button>
+      <a class="q-try" href="#{{ clip.target }}">{{ clip.action }} {{ icon('arrow') }}</a>
+    </div>
+  </li>
+{% endfor %}
+</ul>

@@ -295,6 +295,8 @@ def check_di_journey(page: Page):
             "buffer": json.dumps(dump).encode(),
         }
     )
+    # Wait for the asynchronous file read and confirmation before leaving the page.
+    expect(page.locator("#di-drills")).to_have_text("已答 0 / 9")
     page.reload()
     page.goto(BOOK + "#deepinfer-09")
     expect(page.locator("#di-drills")).to_have_text("已答 0 / 9")

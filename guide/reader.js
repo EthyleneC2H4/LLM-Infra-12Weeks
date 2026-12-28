@@ -21,7 +21,10 @@
 
   // Playback happens on the original site. Store only times the learner enters.
   const diWeeks = weeks.filter((w) => w.deepinfer).map((w) => "w" + w.no);
-  const clipsById = new Map([...clips, ...data.diClips].map((c) => [c.id, c]));
+  const clipsById = new Map(
+    [...clips, ...data.diClips, ...data.qwenClips].map((c) => [c.id, c]),
+  );
+  const coreLesson = (c) => c.lesson === "A" || c.lesson === "B";
   const introTimes = { 1: 472, 4: 1331, 6: 2093 };
   function segmentAt(stop) {
     if (stop === undefined) return null;
@@ -77,7 +80,7 @@
         const c = clipsById.get(key);
         return (
           c &&
-          c.lesson !== "DeepInfer" &&
+          coreLesson(c) &&
           !state.done[c.week + c.lesson] &&
           !state.seen[key]
         );
@@ -94,6 +97,8 @@
         '#review [data-write="' +
           week +
           '"], #deepinfer [data-write="' +
+          week +
+          '"], #qwen [data-write="' +
           week +
           '"]',
       ),
@@ -122,6 +127,7 @@
     "hours",
     "deepinfer",
     "diAnswers",
+    "qwen",
   ];
   const validKeys = {
     done: new Set(weekIds.flatMap((id) => letters.map((k) => id + k))),
@@ -131,6 +137,7 @@
     seen: new Set(clipsById.keys()),
     deepinfer: new Set(diWeeks),
     diAnswers: new Set(data.diClips.map((clip) => clip.id)),
+    qwen: new Set(["1", "2", "3", "4"]),
     warmup: new Set([
       "labels",
       "shape",
@@ -153,6 +160,7 @@
     hours: {},
     deepinfer: {},
     diAnswers: {},
+    qwen: {},
   });
   function validWarmup(key, value) {
     if (key === "checked" || key === "preferred")
@@ -248,8 +256,7 @@
       delete state.stops[key]; // reinserting records the newest stop
       if (value !== null) {
         delete state.seen[key];
-        if (clipsById.get(key).lesson !== "DeepInfer")
-          delete state.warmup.preferred;
+        if (coreLesson(clipsById.get(key))) delete state.warmup.preferred;
       }
     }
     if (field === "warmup" && key === "step")
@@ -694,7 +701,55 @@
       change("deepinfer", box.dataset.diCheck, box.checked);
       paintDeepInfer();
     };
+  function paintQwen() {
+    const units = all("[data-q-done]");
+    const pending = units.filter((box) => !state.qwen[box.dataset.qDone]);
+    const stopped = Object.keys(state.stops)
+      .reverse()
+      .map((k) => clipsById.get(k))
+      .find((c) => c?.lesson === "Qwen" && !state.qwen[c.unit]);
+    const started = data.qwenClips.find(
+      (c) => state.seen[c.id] && !state.qwen[c.unit],
+    );
+    const next = stopped?.unit || started?.unit || pending[0]?.dataset.qDone;
+    for (const box of units) {
+      const no = box.dataset.qDone;
+      box.checked = !!state.qwen[no];
+      const link = one('[data-q-jump="' + no + '"]');
+      link.classList.toggle("finished", box.checked);
+      if (no === next) link.setAttribute("aria-current", "step");
+      else link.removeAttribute("aria-current");
+    }
+    get("q-progress").textContent =
+      units.length - pending.length + " / " + units.length + " 周";
+    const action = get("q-next");
+    const missing = data.qwenClips.find(
+      (c) => c.unit === next && !state.seen[c.id],
+    );
+    const first = pending.length === units.length && !started && !stopped;
+    get("q-prep").hidden = first;
+    const jump = (key, text) => {
+      action.href = "#qwen-" + key;
+      one("span", action).textContent = text;
+    };
+    if (first) jump("start", "从第一条工单开始");
+    else if (stopped)
+      jump(
+        "watch" + stopped.id,
+        "续看第 " + next + " 周 · " + printTime(state.stops[stopped.id]),
+      );
+    else if (!next) jump("board", "完成最终验收");
+    else if (!missing) jump("do" + next, "继续第 " + next + " 周实验");
+    else if (started) jump("watch" + missing.id, "继续第 " + next + " 周视频");
+    else jump(next, "进入第 " + next + " 周");
+  }
+  for (const box of all("[data-q-done]"))
+    box.onchange = () => {
+      change("qwen", box.dataset.qDone, box.checked);
+      paintQwen();
+    };
   function progress() {
+    paintQwen();
     paintDeepInfer();
     const last = resumeClip();
     let finished = 0,
@@ -825,7 +880,7 @@
       button.classList.toggle("saved", stop !== undefined);
       button.setAttribute("aria-label", label + " " + clip.name);
       const link = one(".video-link", button.closest(".clip"));
-      if (clip.lesson === "DeepInfer") {
+      if (!coreLesson(clip)) {
         link.href = playback(clip);
         one(".timing", link).textContent =
           stop === undefined ? clip.span : "续播 " + printTime(stop);
@@ -1240,6 +1295,31 @@
       }
       lines.push("", "### 周记", "", state.notes[id] || "（本周尚无笔记）", "");
     }
+    lines.push("## Qwen 小模型实战", "");
+    for (const unit of all("[data-q-unit]")) {
+      const no = unit.dataset.qUnit;
+      lines.push(
+        "- [" +
+          (state.qwen[no] ? "x" : " ") +
+          "] " +
+          one("h2", unit).textContent,
+      );
+      for (const clip of data.qwenClips.filter((c) => c.unit === no)) {
+        lines.push(
+          "  - [" +
+            (state.seen[clip.id] ? "x" : " ") +
+            "] [" +
+            clip.name +
+            "](" +
+            playback(clip) +
+            ") " +
+            clip.span +
+            (state.stops[clip.id] !== undefined
+              ? "，停在 " + printTime(state.stops[clip.id])
+              : ""),
+        );
+      }
+    }
     download(
       "LLM-Infra-周记.md",
       lines.join("\n"),
@@ -1422,7 +1502,7 @@
     if (target?.matches(".di-window")) target.closest("details").open = true;
     if (
       target?.matches(
-        "details.transfer,details.deepening,details.readout,details.di-setup,details.di-reading",
+        "details.transfer,details.deepening,details.readout,details.di-setup,details.di-reading,details.q-work",
       )
     ) {
       target.open = true;
@@ -1550,6 +1630,15 @@
   }
   // A separately cloned checkout is optional. Remote study links always work by default.
   if (local) {
+    for (const toolbar of all("#qwen .q-edit")) {
+      toolbar.hidden = false;
+      for (const link of all("[data-q-editor]", toolbar)) {
+        link.href =
+          link.dataset.qEditor +
+          "://file" +
+          editorPath("results/qwen/my_tasks.py");
+      }
+    }
     const selector = get("di-editor");
     get("di-scope").hidden = false;
     selector.value = "web";
@@ -1799,6 +1888,7 @@
     const python = code.classList.contains("language-python");
     b.onclick = () =>
       copyText(b, content(), python ? "完整代码已复制" : "命令已复制");
+    if (block.hasAttribute("data-linux")) continue;
     const script =
       code.classList.contains("language-bash") &&
       content()
@@ -1806,12 +1896,17 @@
         .every(
           (line) =>
             /^python3(?:\.12)? /.test(line) ||
+            /^\.qwen-venv\/bin\/python /.test(line) ||
             line === "source .venv/bin/activate",
         );
     if (!script) continue;
     if (windows) {
       code.textContent = code.textContent
         .replace(/^python3\.12 /gm, "py -3.12 ")
+        .replace(
+          /^\.qwen-venv\/bin\/python /gm,
+          ".\\.qwen-venv\\Scripts\\python.exe ",
+        )
         .replace(
           /^source \.venv\/bin\/activate$/gm,
           ".\\.venv\\Scripts\\Activate.ps1",
@@ -1957,6 +2052,14 @@
       kind: "源码学习",
       to: part.id,
       more: part.closest(".di-unit")?.textContent || "",
+    });
+  }
+  for (const title of all("#qwen h2[id]")) {
+    entries.push({
+      name: "Qwen · " + title.textContent,
+      kind: "模型实战",
+      to: title.id,
+      more: title.closest(".q-unit")?.textContent || "",
     });
   }
   for (const [slug, title] of Object.entries(data.titles)) {

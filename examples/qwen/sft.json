@@ -1,0 +1,275 @@
+{
+  "stage": "sft",
+  "run": "first",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "task": "0525025ec25904de337aba05f681f4311f83e58892cb0af1274df4d5065ddcaf",
+  "split": "dev",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "train": {
+    "stage": "sft",
+    "steps": 24,
+    "updates": 24,
+    "lr": 0.0004,
+    "seed": 7,
+    "batch": 2,
+    "group": null,
+    "trainable": 540672,
+    "trace": [
+      {
+        "step": 1,
+        "supervised_tokens": 6,
+        "loss": 1.6962867975234985,
+        "grad_norm": 25.123977661132812
+      },
+      {
+        "step": 2,
+        "supervised_tokens": 6,
+        "loss": 1.500609040260315,
+        "grad_norm": 30.25287437438965
+      },
+      {
+        "step": 3,
+        "supervised_tokens": 6,
+        "loss": 1.0924338102340698,
+        "grad_norm": 10.49833869934082
+      },
+      {
+        "step": 4,
+        "supervised_tokens": 6,
+        "loss": 0.9462476372718811,
+        "grad_norm": 13.904808044433594
+      },
+      {
+        "step": 5,
+        "supervised_tokens": 6,
+        "loss": 1.0332444906234741,
+        "grad_norm": 10.440407752990723
+      },
+      {
+        "step": 6,
+        "supervised_tokens": 6,
+        "loss": 1.1788315773010254,
+        "grad_norm": 26.229116439819336
+      },
+      {
+        "step": 7,
+        "supervised_tokens": 6,
+        "loss": 0.942927360534668,
+        "grad_norm": 17.607534408569336
+      },
+      {
+        "step": 8,
+        "supervised_tokens": 6,
+        "loss": 0.5341717600822449,
+        "grad_norm": 4.543127536773682
+      },
+      {
+        "step": 9,
+        "supervised_tokens": 6,
+        "loss": 0.8162200450897217,
+        "grad_norm": 7.623258590698242
+      },
+      {
+        "step": 10,
+        "supervised_tokens": 6,
+        "loss": 0.7891314625740051,
+        "grad_norm": 6.195516586303711
+      },
+      {
+        "step": 11,
+        "supervised_tokens": 6,
+        "loss": 0.7868375182151794,
+        "grad_norm": 7.6652116775512695
+      },
+      {
+        "step": 12,
+        "supervised_tokens": 6,
+        "loss": 1.0333830118179321,
+        "grad_norm": 15.418943405151367
+      },
+      {
+        "step": 13,
+        "supervised_tokens": 6,
+        "loss": 0.7688588500022888,
+        "grad_norm": 6.35317325592041
+      },
+      {
+        "step": 14,
+        "supervised_tokens": 6,
+        "loss": 0.5724069476127625,
+        "grad_norm": 5.354819297790527
+      },
+      {
+        "step": 15,
+        "supervised_tokens": 6,
+        "loss": 0.8316895961761475,
+        "grad_norm": 6.814328670501709
+      },
+      {
+        "step": 16,
+        "supervised_tokens": 6,
+        "loss": 0.6689344048500061,
+        "grad_norm": 5.051597595214844
+      },
+      {
+        "step": 17,
+        "supervised_tokens": 6,
+        "loss": 0.6516255736351013,
+        "grad_norm": 4.280935287475586
+      },
+      {
+        "step": 18,
+        "supervised_tokens": 6,
+        "loss": 0.59271240234375,
+        "grad_norm": 4.33945894241333
+      },
+      {
+        "step": 19,
+        "supervised_tokens": 6,
+        "loss": 0.5796898603439331,
+        "grad_norm": 6.311212062835693
+      },
+      {
+        "step": 20,
+        "supervised_tokens": 6,
+        "loss": 0.4629557132720947,
+        "grad_norm": 3.693495750427246
+      },
+      {
+        "step": 21,
+        "supervised_tokens": 6,
+        "loss": 0.4663940966129303,
+        "grad_norm": 2.4787254333496094
+      },
+      {
+        "step": 22,
+        "supervised_tokens": 6,
+        "loss": 0.4987875521183014,
+        "grad_norm": 3.1804862022399902
+      },
+      {
+        "step": 23,
+        "supervised_tokens": 6,
+        "loss": 0.5061731934547424,
+        "grad_norm": 9.211962699890137
+      },
+      {
+        "step": 24,
+        "supervised_tokens": 6,
+        "loss": 0.4345729649066925,
+        "grad_norm": 3.7551777362823486
+      }
+    ],
+    "parent": "base",
+    "seconds": 81.455,
+    "temperature": null
+  },
+  "metrics": {
+    "n": 16,
+    "format_ok": 16,
+    "free_exact": 6,
+    "route_exact": 6,
+    "category_ok": 6,
+    "priority_ok": 16,
+    "reward": 0.6875
+  },
+  "rows": [
+    {
+      "text": "账号锁住进不去，慢慢来就好。",
+      "target": "A0",
+      "free": "A0",
+      "route": "A0"
+    },
+    {
+      "text": "账号锁住进不去，急需，麻烦立刻看一下。",
+      "target": "A1",
+      "free": "A1",
+      "route": "A1"
+    },
+    {
+      "text": "包裹现在到哪儿了，慢慢来就好。",
+      "target": "B0",
+      "free": "C0",
+      "route": "C0"
+    },
+    {
+      "text": "包裹现在到哪儿了，急需，麻烦立刻看一下。",
+      "target": "B1",
+      "free": "C1",
+      "route": "C1"
+    },
+    {
+      "text": "退的钱几天能到账，慢慢来就好。",
+      "target": "C0",
+      "free": "C0",
+      "route": "C0"
+    },
+    {
+      "text": "退的钱几天能到账，急需，麻烦立刻看一下。",
+      "target": "C1",
+      "free": "C1",
+      "route": "C1"
+    },
+    {
+      "text": "哪里下载增值税发票，慢慢来就好。",
+      "target": "D0",
+      "free": "C0",
+      "route": "C0"
+    },
+    {
+      "text": "哪里下载增值税发票，急需，麻烦立刻看一下。",
+      "target": "D1",
+      "free": "C1",
+      "route": "C1"
+    },
+    {
+      "text": "能解绑旧手机号吗，这周内答复即可。",
+      "target": "A0",
+      "free": "C0",
+      "route": "C0"
+    },
+    {
+      "text": "能解绑旧手机号吗，再晚就来不及了。",
+      "target": "A1",
+      "free": "C1",
+      "route": "C1"
+    },
+    {
+      "text": "显示已签收却没收到快递，这周内答复即可。",
+      "target": "B0",
+      "free": "C0",
+      "route": "C0"
+    },
+    {
+      "text": "显示已签收却没收到快递，再晚就来不及了。",
+      "target": "B1",
+      "free": "C1",
+      "route": "C1"
+    },
+    {
+      "text": "取消后还没收到返款，这周内答复即可。",
+      "target": "C0",
+      "free": "C0",
+      "route": "C0"
+    },
+    {
+      "text": "取消后还没收到返款，再晚就来不及了。",
+      "target": "C1",
+      "free": "C1",
+      "route": "C1"
+    },
+    {
+      "text": "报销用的票能换抬头吗，这周内答复即可。",
+      "target": "D0",
+      "free": "C0",
+      "route": "C0"
+    },
+    {
+      "text": "报销用的票能换抬头吗，再晚就来不及了。",
+      "target": "D1",
+      "free": "C1",
+      "route": "C1"
+    }
+  ]
+}

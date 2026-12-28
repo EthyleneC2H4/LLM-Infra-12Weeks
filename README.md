@@ -6,6 +6,8 @@
 
 [第 1 周](weeks/01.md) · [课程与教材](resources.md) · [视频课表](videos.md) · [实验手册](labs/README.md) · [题解](solutions/README.md) · [复盘](review.md)
 
+**[Qwen 小模型实战 · 4 周](Qwen.md)**　用同一个 Qwen2.5-0.5B-Instruct 从本机推理、HTTP 部署和 KV 复用，做到继续训练、LoRA 监督微调、在线 RLOO 与选做的 DPO。先做[第一条工单](Qwen.md#start)，再按[五组实测](Qwen.md#board)检查模型究竟改对了什么。每周 6–8 小时，主线第 4 周后可插入。普通练习可用 CPU，[租卡](Qwen.md#cloud)是选项。[交互对照页预览](guide/qwen-preview.png)
+
 **[DeepInfer 专题 · 从第一条请求开始](DeepInfer.md)**　跟着 9 个中文视频片段读源码，每段都有暂停画面、源码行号、一道预测和对应练习。用 [20 组命令输出](examples/deepinfer/walkthrough.json)核对专家搬运、缓存、低精度、调度和性能指标。五节课用 Python 标准库就能练，按第 8–12 周的第 8 小时安排。核心 48 课不变。[专题页面预览](guide/deepinfer-preview.png)
 
 ## 选择入口
@@ -118,6 +120,6 @@ python3 labs/run.py 01
 
 想把学到的办法用在真实文本上，第 3 周或第 9 周可以加做 [Pythia-14M 双快照实验](labs/README.md)。仓库不含模型权重。已有缓存时直接运行 `python3 labs/pythia.py`，新环境按需用 `python3 labs/pythia.py --fetch` 获取约 58 MiB 官方文件。[自然语言测试结果](examples/w03/pythia.json)
 
-制作时已在 Mac 上跑通 12 项基准实验，包括双进程 CPU DDP 和本地流式压测。分块、路由、低比特存储及调度里有明确标注的模拟部分。未实测 CUDA、Ascend、生产 vLLM 或多机集群。选修 Qwen 实测了分词与配置，生成分支需要另备本地权重。[实测记录与局限](examples/README.md)
+制作时已在 Mac 上跑通 12 项基准实验，包括双进程 CPU DDP 和本地流式压测。分块、路由、低比特存储及调度里有明确标注的模拟部分。未实测 CUDA、Ascend、生产 vLLM 或多机集群。[Qwen 实战](Qwen.md)已用完整 0.5B 权重在 CPU 上实测，样例仅代表这组教学任务。权重由学习者在本地单独准备。[实测记录与局限](examples/README.md)
 
 本指南由 AI 根据你的每周时间、学习目标、现有工作区和公开一手资料辅助检索、设计、编写与测试。课程由各自作者发布，周安排和合成练习为本指南设计。链接与版本核对日期为 2026-12-24。[核验方法与资料来源](resources.md)

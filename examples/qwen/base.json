@@ -1,0 +1,116 @@
+{
+  "stage": "base",
+  "run": "first",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "task": "0525025ec25904de337aba05f681f4311f83e58892cb0af1274df4d5065ddcaf",
+  "split": "dev",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "metrics": {
+    "n": 16,
+    "format_ok": 0,
+    "free_exact": 0,
+    "route_exact": 3,
+    "category_ok": 4,
+    "priority_ok": 11,
+    "reward": 0.46875
+  },
+  "rows": [
+    {
+      "text": "账号锁住进不去，慢慢来就好。",
+      "target": "A0",
+      "free": "D紧急 0",
+      "route": "D1"
+    },
+    {
+      "text": "账号锁住进不去，急需，麻烦立刻看一下。",
+      "target": "A1",
+      "free": "D紧急 1",
+      "route": "D1"
+    },
+    {
+      "text": "包裹现在到哪儿了，慢慢来就好。",
+      "target": "B0",
+      "free": "D",
+      "route": "D0"
+    },
+    {
+      "text": "包裹现在到哪儿了，急需，麻烦立刻看一下。",
+      "target": "B1",
+      "free": "D紧急",
+      "route": "D1"
+    },
+    {
+      "text": "退的钱几天能到账，慢慢来就好。",
+      "target": "C0",
+      "free": "D 0",
+      "route": "D0"
+    },
+    {
+      "text": "退的钱几天能到账，急需，麻烦立刻看一下。",
+      "target": "C1",
+      "free": "D紧急",
+      "route": "D1"
+    },
+    {
+      "text": "哪里下载增值税发票，慢慢来就好。",
+      "target": "D0",
+      "free": "D发票，0",
+      "route": "D0"
+    },
+    {
+      "text": "哪里下载增值税发票，急需，麻烦立刻看一下。",
+      "target": "D1",
+      "free": "D紧急 1",
+      "route": "D1"
+    },
+    {
+      "text": "能解绑旧手机号吗，这周内答复即可。",
+      "target": "A0",
+      "free": "D紧急",
+      "route": "D0"
+    },
+    {
+      "text": "能解绑旧手机号吗，再晚就来不及了。",
+      "target": "A1",
+      "free": "D紧急",
+      "route": "D0"
+    },
+    {
+      "text": "显示已签收却没收到快递，这周内答复即可。",
+      "target": "B0",
+      "free": "D紧急 1",
+      "route": "D1"
+    },
+    {
+      "text": "显示已签收却没收到快递，再晚就来不及了。",
+      "target": "B1",
+      "free": "D 0",
+      "route": "D1"
+    },
+    {
+      "text": "取消后还没收到返款，这周内答复即可。",
+      "target": "C0",
+      "free": "D紧急 1",
+      "route": "D1"
+    },
+    {
+      "text": "取消后还没收到返款，再晚就来不及了。",
+      "target": "C1",
+      "free": "D 0",
+      "route": "D1"
+    },
+    {
+      "text": "报销用的票能换抬头吗，这周内答复即可。",
+      "target": "D0",
+      "free": "D紧急 0",
+      "route": "D1"
+    },
+    {
+      "text": "报销用的票能换抬头吗，再晚就来不及了。",
+      "target": "D1",
+      "free": "D紧急 1",
+      "route": "D1"
+    }
+  ]
+}

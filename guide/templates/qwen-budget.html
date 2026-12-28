@@ -1,0 +1,11 @@
+<section id="qwen-budget" class="q-panel" tabindex="-1" aria-labelledby="q-cost-title">
+  <div class="q-kicker">单卡预算 · 仅计算</div>
+  <h3 id="q-cost-title">准备给这次试跑留多少费用？</h3>
+  <div class="q-budget">
+    <label>每小时报价<input id="q-rate" type="number" min="0" step="any" placeholder="填平台报价" inputmode="decimal"></label>
+    <label>使用分钟<input id="q-duration" type="number" min="0" step="any" value="30" inputmode="decimal"></label>
+    <label>其他费用<input id="q-extra" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
+  </div>
+  <output class="q-hint" id="q-cost" for="q-rate q-duration q-extra" aria-live="polite">填入每小时报价，按分钟比例估算。</output>
+  <small>所有费用使用同一币种。使用时间包含准备和收尾，其他费用可填磁盘和流量。最低计费时长和取整规则请以平台为准。</small>
+</section>
