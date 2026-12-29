@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 223" width="720" height="446" role="img" aria-label="FlashAttention。W06 将 127 个查询全部保留，沿键所在的列每次取 16 列。右侧是跨块保留的行状态。 W06 · 最大分数块 127 × 16 = 2,032 个数" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>FlashAttention</title>
+<desc>逐行保留运行最大值、归一化分母和加权输出的累积信息。主要省去中间矩阵的读写与存储。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="223" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">FlashAttention</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">GPU 与算子</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="86" y="21" class="tn" font-size="13" font-weight="560" text-anchor="middle">127 × 127 分数矩阵</text>
+<rect x="19" y="32" width="15" height="90" rx="2" class="fn"/>
+<rect x="36" y="32" width="15" height="90" rx="2" class="fn"/>
+<rect x="53" y="32" width="15" height="90" rx="2" class="fb"/>
+<rect x="70" y="32" width="15" height="90" rx="2" class="fn"/>
+<rect x="87" y="32" width="15" height="90" rx="2" class="fn"/>
+<rect x="104" y="32" width="15" height="90" rx="2" class="fn"/>
+<rect x="121" y="32" width="15" height="90" rx="2" class="fn"/>
+<rect x="138" y="32" width="14" height="90" rx="2" class="fn"/>
+<path d="M19 50L152 50" class="line" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M19 68L152 68" class="line" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M19 86L152 86" class="line" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M19 104L152 104" class="line" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="86" y="139" class="tb" font-size="13" font-weight="560" text-anchor="middle">每次只处理一块</text>
+<path d="M154 76L187 76" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M182.00 79.90L187 76L182.00 72.10" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="268" y="21" class="tn" font-size="14" font-weight="560" text-anchor="middle">每行跨块保留</text>
+<path class="line" stroke-width="1" d="M14 150H346"/>
+<g class="kd-after">
+<rect x="193" y="30" width="150" height="30" rx="5" class="fg sg"/>
+<text x="268" y="49.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">当前基准</text>
+<rect x="193" y="67" width="150" height="30" rx="5" class="fg sg"/>
+<text x="268" y="86.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">归一化分母</text>
+<rect x="193" y="104" width="150" height="30" rx="5" class="fg sg"/>
+<text x="268" y="123.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">加权输出累加值</text>
+<text x="180" y="172" class="tg" font-size="14" font-weight="620" text-anchor="middle">W06 · 最大分数块 127 × 16 = 2,032 个数</text>
+</g>
+</g>
+</svg>

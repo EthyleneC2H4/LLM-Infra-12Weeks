@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 212" width="720" height="424" role="img" aria-label="可验证奖励。W04 的倒序任务要求完整匹配，包括最后的结束符。 少一枚结束符也不满足整串匹配" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>可验证奖励</title>
+<desc>第 4 周要求逐字符完全匹配并含结束符。Qwen 工单先检查两位格式，再分别给类别和紧急度打分。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="212" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">可验证奖励</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">后训练</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<rect x="14" y="10" width="332" height="30" rx="5" class="fv"/>
+<text x="180" y="29.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">输入  ^4082=     ·     目标  2804;</text>
+<rect x="24" y="52" width="40" height="28" rx="5" class="fb"/>
+<text x="44" y="70.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<rect x="67" y="52" width="40" height="28" rx="5" class="fb"/>
+<text x="87" y="70.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">8</text>
+<rect x="110" y="52" width="40" height="28" rx="5" class="fb"/>
+<text x="130" y="70.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">0</text>
+<rect x="153" y="52" width="40" height="28" rx="5" class="fb"/>
+<text x="173" y="70.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="196" y="52" width="40" height="28" rx="5" class="fg"/>
+<text x="216" y="70.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">;</text>
+<path d="M240 66L257 66" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M252.00 69.90L257 66L252.00 62.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24" y="92" width="40" height="28" rx="5" class="fb"/>
+<text x="44" y="110.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<rect x="67" y="92" width="40" height="28" rx="5" class="fb"/>
+<text x="87" y="110.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">8</text>
+<rect x="110" y="92" width="40" height="28" rx="5" class="fb"/>
+<text x="130" y="110.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">0</text>
+<rect x="153" y="92" width="40" height="28" rx="5" class="fb"/>
+<text x="173" y="110.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="196" y="92" width="40" height="28" rx="5" class="fo"/>
+<text x="216" y="110.76" class="to" font-size="14" font-weight="560" text-anchor="middle">空</text>
+<path d="M240 106L257 106" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M252.00 109.90L257 106L252.00 102.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 139H346"/>
+<g class="kd-after">
+<rect x="261" y="52" width="77" height="28" rx="5" class="fg sg"/>
+<text x="299.5" y="70.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">1 分</text>
+<rect x="261" y="92" width="77" height="28" rx="5" class="fo so"/>
+<text x="299.5" y="110.76" class="to" font-size="14" font-weight="560" text-anchor="middle">0 分</text>
+<text x="180" y="161" class="tg" font-size="14" font-weight="620" text-anchor="middle">少一枚结束符也不满足整串匹配</text>
+</g>
+</g>
+</svg>

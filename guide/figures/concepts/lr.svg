@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 219" width="720" height="438" role="img" aria-label="学习率。W02 实验。固定批次和初始参数，比较 60 次更新前后的训练交叉熵。 学习率为 0，非零梯度也不会改变参数" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>学习率</title>
+<desc>本课把学习率设为零，反向传播仍能得到梯度，优化器对参数的更新量却是零。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="219" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">学习率</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">训练优化</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="70" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">学习率</text>
+<text x="181" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">更新前</text>
+<text x="299" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">60 步后</text>
+<rect x="18" y="36" width="103" height="32" rx="5" class="fb"/>
+<text x="69.5" y="56.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">0.004</text>
+<text x="181" y="57" class="tn" font-size="14" font-weight="560" text-anchor="middle">2.780</text>
+<path d="M218 52L248 52" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M243.00 55.90L248 52L243.00 48.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="18" y="82" width="103" height="32" rx="5" class="fo"/>
+<text x="69.5" y="102.76" class="to" font-size="14" font-weight="560" text-anchor="middle">0</text>
+<text x="181" y="103" class="tn" font-size="14" font-weight="560" text-anchor="middle">2.780</text>
+<path d="M218 98L248 98" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M243.00 101.90L248 98L243.00 94.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="135" class="tn" font-size="12" font-weight="560" text-anchor="middle">W02 · 同一小批数据的交叉熵</text>
+<path class="line" stroke-width="1" d="M14 146H346"/>
+<g class="kd-after">
+<rect x="255" y="36" width="88" height="32" rx="5" class="fg sg"/>
+<text x="299" y="56.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">0.212</text>
+<rect x="255" y="82" width="88" height="32" rx="5" class="fo so"/>
+<text x="299" y="102.76" class="to" font-size="14" font-weight="560" text-anchor="middle">2.780</text>
+<text x="180" y="168" class="tg" font-size="14" font-weight="620" text-anchor="middle">学习率为 0，非零梯度也不会改变参数</text>
+</g>
+</g>
+</svg>

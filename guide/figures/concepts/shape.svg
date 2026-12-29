@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 223" width="720" height="446" role="img" aria-label="张量形状。蓝色平面表示样本，纵向是位置，横向是每个位置的词表候选。 logits 形状为 [2, 10, 13]" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>张量形状</title>
+<desc>按批次、位置、候选词的顺序排列，得到 [2,10,13]。最后一维才是每个位置要比较的候选。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="223" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">张量形状</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">模型基础</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<rect x="89" y="16" width="143" height="100" rx="5" class="fv sv"/>
+<path d="M100 16L100 116" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M111 16L111 116" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 16L122 116" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M133 16L133 116" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M144 16L144 116" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M155 16L155 116" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M166 16L166 116" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M177 16L177 116" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M188 16L188 116" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M199 16L199 116" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M210 16L210 116" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M221 16L221 116" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M89 26L232 26" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M89 36L232 36" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M89 46L232 46" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M89 56L232 56" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M89 66L232 66" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M89 76L232 76" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M89 86L232 86" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M89 96L232 96" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M89 106L232 106" class="sv" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="72" y="32" width="143" height="100" rx="5" class="fb sb"/>
+<path d="M83 32L83 132" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94 32L94 132" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M105 32L105 132" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M116 32L116 132" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M127 32L127 132" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M138 32L138 132" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M149 32L149 132" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M160 32L160 132" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M171 32L171 132" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M182 32L182 132" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M193 32L193 132" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M204 32L204 132" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 42L215 42" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 52L215 52" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 62L215 62" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 72L215 72" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 82L215 82" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 92L215 92" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 102L215 102" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 112L215 112" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 122L215 122" class="sb" stroke-width="0.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="34" y="85" class="tb" font-size="14" font-weight="560" text-anchor="middle">10 行</text>
+<text x="292" y="29" class="tv" font-size="14" font-weight="560" text-anchor="middle">2 条样本</text>
+<text x="289" y="121" class="tb" font-size="14" font-weight="560" text-anchor="middle">13 个候选</text>
+<path d="M224 115L238 115" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 150H346"/>
+<g class="kd-after">
+<rect x="72" y="122" width="143" height="10" rx="1" class="mg"/>
+<rect x="241" y="58" width="107" height="32" rx="5" class="fg"/>
+<text x="294.5" y="78.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">2 × 10 × 13</text>
+<text x="180" y="172" class="tg" font-size="14" font-weight="620" text-anchor="middle">logits 形状为 [2, 10, 13]</text>
+</g>
+</g>
+</svg>

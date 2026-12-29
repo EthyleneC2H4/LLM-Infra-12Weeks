@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 213" width="720" height="426" role="img" aria-label="RLHF。经典 RLHF 先用人的偏好训练奖励模型，再用得到的评分更新生成策略。 偏好训练评分器，评分再指导策略更新" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>RLHF</title>
+<desc>先用人类偏好数据学习奖励模型，再用它评价策略生成的回答。第 4 周的倒序题则可以直接用规则核验。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="213" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">RLHF</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">后训练</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<rect x="14" y="14" width="94.6667" height="31" rx="5" class="fb"/>
+<text x="61.3333" y="33.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">人比较 A、B</text>
+<path d="M112.667 29.5L128.667 29.5" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M123.67 33.40L128.667 29.5L123.67 25.60" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="132.667" y="14" width="94.6667" height="31" rx="5" class="fv"/>
+<text x="180" y="33.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">偏好样本</text>
+<path d="M231.333 29.5L247.333 29.5" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.33 33.40L247.333 29.5L242.33 25.60" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="251.333" y="14" width="94.6667" height="31" rx="5" class="fg"/>
+<text x="298.667" y="33.92" class="tg" font-size="13" font-weight="560" text-anchor="middle">奖励模型</text>
+<path d="M299 48L299 83" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M295.10 78.00L299 83L302.90 78.00" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="86" width="93" height="30" rx="5" class="fb"/>
+<text x="60.5" y="105.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">更新策略</text>
+<rect x="251" y="86" width="95" height="30" rx="5" class="fg"/>
+<text x="298.5" y="105.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">评新回答</text>
+<path d="M248 101L229 101" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M234.00 97.10L229 101L234.00 104.90" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M130 101L110 101" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M115.00 97.10L110 101L115.00 104.90" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="107" y="70" class="tn" font-size="13" font-weight="560" text-anchor="middle">先学会评分，再用于训练</text>
+<path class="line" stroke-width="1" d="M14 140H346"/>
+<g class="kd-after">
+<rect x="133" y="86" width="93" height="30" rx="5" class="fv sv"/>
+<text x="179.5" y="105.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">奖励分数</text>
+<text x="180" y="162" class="tg" font-size="14" font-weight="620" text-anchor="middle">偏好训练评分器，评分再指导策略更新</text>
+</g>
+</g>
+</svg>

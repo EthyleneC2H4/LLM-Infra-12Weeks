@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 221" width="720" height="442" role="img" aria-label="断点恢复。W03 在第 70 步分叉，到第 140 步都与连续训练的权重做差。 比较同一步的最大参数差，越接近 0 越好" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>断点恢复</title>
+<desc>让两条路径从同一批数据继续，比较更新后的最大参数差，并核对优化器、随机状态和数据位置。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="221" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">断点恢复</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">数据与评测</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="16" y="22" class="tn" font-size="14" font-weight="560" text-anchor="start">W03 · 从第 70 步恢复</text>
+<text x="294" y="22" class="tn" font-size="13" font-weight="560" text-anchor="middle">最大参数差</text>
+<rect x="12" y="64" width="76" height="33" rx="5" class="fb"/>
+<text x="50" y="85.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">断点</text>
+<path d="M90 80L115 53" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M114.46 59.32L115 53L108.74 54.02" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="118" y="37" width="106" height="32" rx="5" class="fn"/>
+<text x="171" y="57.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">保留优化器</text>
+<path d="M226 53L247 53" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.00 56.90L247 53L242.00 49.10" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M90 80L115 110" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M108.80 108.66L115 110L114.80 103.66" class="so" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="118" y="94" width="106" height="32" rx="5" class="fn"/>
+<text x="171" y="114.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">重置优化器</text>
+<path d="M226 110L247 110" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M242.00 113.90L247 110L242.00 106.10" class="so" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 148H346"/>
+<g class="kd-after">
+<rect x="251" y="37" width="90" height="32" rx="5" class="fg sg"/>
+<text x="296" y="57.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">0.000</text>
+<rect x="251" y="94" width="90" height="32" rx="5" class="fo so"/>
+<text x="296" y="114.76" class="to" font-size="14" font-weight="560" text-anchor="middle">0.145</text>
+<text x="180" y="170" class="tg" font-size="14" font-weight="620" text-anchor="middle">比较同一步的最大参数差，越接近 0 越好</text>
+</g>
+</g>
+</svg>

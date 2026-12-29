@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 215" width="720" height="430" role="img" aria-label="Prefill。六枚提示一起前向，输出每个位置的一行词表分数。 等号位置的分数已经能选出第一枚 4" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>Prefill</title>
+<desc>预填充已经给出最后一个提示位置的分数，可以直接从中选第一枚新 token。后续生成再消费它。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="215" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">Prefill</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">推理与缓存</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="12" y="29" class="tn" font-size="14" font-weight="560" text-anchor="start">提示</text>
+<rect x="64" y="10" width="44" height="29" rx="5" class="fb"/>
+<text x="86" y="29.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">^</text>
+<rect x="111" y="10" width="44" height="29" rx="5" class="fb"/>
+<text x="133" y="29.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="158" y="10" width="44" height="29" rx="5" class="fb"/>
+<text x="180" y="29.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">0</text>
+<rect x="205" y="10" width="44" height="29" rx="5" class="fb"/>
+<text x="227" y="29.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">8</text>
+<rect x="252" y="10" width="44" height="29" rx="5" class="fb"/>
+<text x="274" y="29.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<rect x="299" y="10" width="44" height="29" rx="5" class="fb"/>
+<text x="321" y="29.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">=</text>
+<path d="M86 40L86 55" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M82.10 50.00L86 55L89.90 50.00" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="58" width="44" height="27" rx="5" class="fv"/>
+<text x="86" y="75.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">行 1</text>
+<path d="M133 40L133 55" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M129.10 50.00L133 55L136.90 50.00" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="111" y="58" width="44" height="27" rx="5" class="fv"/>
+<text x="133" y="75.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">行 2</text>
+<path d="M180 40L180 55" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M176.10 50.00L180 55L183.90 50.00" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="158" y="58" width="44" height="27" rx="5" class="fv"/>
+<text x="180" y="75.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">行 3</text>
+<path d="M227 40L227 55" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M223.10 50.00L227 55L230.90 50.00" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="205" y="58" width="44" height="27" rx="5" class="fv"/>
+<text x="227" y="75.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">行 4</text>
+<path d="M274 40L274 55" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M270.10 50.00L274 55L277.90 50.00" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="252" y="58" width="44" height="27" rx="5" class="fv"/>
+<text x="274" y="75.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">行 5</text>
+<path d="M321 40L321 55" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M317.10 50.00L321 55L324.90 50.00" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="299" y="58" width="44" height="27" rx="5" class="fv"/>
+<text x="321" y="75.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">行 6</text>
+<text x="12" y="77" class="tn" font-size="14" font-weight="560" text-anchor="start">分数</text>
+<text x="210" y="124" class="tn" font-size="14" font-weight="560" text-anchor="end">首枚输出</text>
+<path class="line" stroke-width="1" d="M14 142H346"/>
+<g class="kd-after">
+<rect x="270" y="103" width="59" height="30" rx="5" class="fg sg"/>
+<text x="299.5" y="122.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<path d="M321 86L302 102" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M303.31 95.80L302 102L308.34 101.76" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="164" class="tg" font-size="14" font-weight="620" text-anchor="middle">等号位置的分数已经能选出第一枚 4</text>
+</g>
+</g>
+</svg>

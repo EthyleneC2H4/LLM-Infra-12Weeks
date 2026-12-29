@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 221" width="720" height="442" role="img" aria-label="DDP。两卡分别有 2 条和 6 条等长样本。DDP 会平均两个进程的梯度。 局部均值先乘 0.5 和 1.5，再跨卡平均" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>DDP</title>
+<desc>两组会各占一半。若要求每条样本等权，反向前分别乘 0.5 与 1.5，再做两进程平均。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="221" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">DDP</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">并行与通信</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="14" y="54" class="tn" font-size="14" font-weight="560" text-anchor="start">直接平均</text>
+<rect x="98" y="34" width="120" height="30" rx="5" class="fb"/>
+<text x="158" y="53.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">50%</text>
+<rect x="220" y="34" width="120" height="30" rx="5" class="fv"/>
+<text x="280" y="53.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">50%</text>
+<text x="14" y="108" class="tn" font-size="14" font-weight="560" text-anchor="start">按样本量</text>
+<text x="137" y="20" class="tb" font-size="14" font-weight="560" text-anchor="middle">卡 0 · 2 条</text>
+<text x="273" y="20" class="tv" font-size="14" font-weight="560" text-anchor="middle">卡 1 · 6 条</text>
+<text x="216" y="137" class="tn" font-size="13" font-weight="560" text-anchor="middle">总样本量 2 + 6 = 8</text>
+<path class="line" stroke-width="1" d="M14 148H346"/>
+<g class="kd-after">
+<rect x="98" y="88" width="59" height="30" rx="5" class="fb"/>
+<text x="127.5" y="107.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">25%</text>
+<rect x="159" y="88" width="181" height="30" rx="5" class="fv"/>
+<text x="249.5" y="107.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">75%</text>
+<text x="180" y="170" class="tg" font-size="14" font-weight="620" text-anchor="middle">局部均值先乘 0.5 和 1.5，再跨卡平均</text>
+</g>
+</g>
+</svg>

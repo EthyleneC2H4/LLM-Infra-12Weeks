@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 232" width="720" height="464" role="img" aria-label="CUDA Graph。示意一组重复执行的内核。普通路径由主机逐个发起，捕获后可整图回放。 一次回放替代逐个提交，三个内核仍执行" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>CUDA Graph</title>
+<desc>重复提交一组设备操作时可以减少主机逐个发起操作的开销。入口允许使用图，还要测实际是否获益。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="232" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">CUDA Graph</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">GPU 与算子</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="15" y="26" class="tn" font-size="13" font-weight="560" text-anchor="start">逐个发起</text>
+<rect x="113" y="10" width="75" height="25" rx="5" class="fb"/>
+<text x="150.5" y="27.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">提交</text>
+<rect x="191" y="10" width="75" height="25" rx="5" class="fb"/>
+<text x="228.5" y="27.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">提交</text>
+<rect x="269" y="10" width="75" height="25" rx="5" class="fb"/>
+<text x="306.5" y="27.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">提交</text>
+<path d="M150 36L150 47" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M146.10 42.00L150 47L153.90 42.00" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M228 36L228 47" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M224.10 42.00L228 47L231.90 42.00" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M306 36L306 47" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M302.10 42.00L306 47L309.90 42.00" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="16" y="67" class="tn" font-size="14" font-weight="560" text-anchor="start">设备</text>
+<rect x="113" y="50" width="75" height="25" rx="5" class="fg"/>
+<text x="150.5" y="67.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">核 1</text>
+<rect x="191" y="50" width="75" height="25" rx="5" class="fg"/>
+<text x="228.5" y="67.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">核 2</text>
+<rect x="269" y="50" width="75" height="25" rx="5" class="fg"/>
+<text x="306.5" y="67.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">核 3</text>
+<text x="15" y="104" class="tn" font-size="13" font-weight="560" text-anchor="start">捕获后回放</text>
+<path d="M228 114L228 125" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M224.10 120.00L228 125L231.90 120.00" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="16" y="145" class="tn" font-size="14" font-weight="560" text-anchor="start">设备</text>
+<rect x="113" y="128" width="75" height="25" rx="5" class="fg"/>
+<text x="150.5" y="145.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">核 1</text>
+<rect x="191" y="128" width="75" height="25" rx="5" class="fg"/>
+<text x="228.5" y="145.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">核 2</text>
+<rect x="269" y="128" width="75" height="25" rx="5" class="fg"/>
+<text x="306.5" y="145.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">核 3</text>
+<path class="line" stroke-width="1" d="M14 159H346"/>
+<g class="kd-after">
+<rect x="113" y="88" width="231" height="25" rx="5" class="fv sv"/>
+<text x="228.5" y="105.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">一次回放</text>
+<text x="180" y="181" class="tg" font-size="14" font-weight="620" text-anchor="middle">一次回放替代逐个提交，三个内核仍执行</text>
+</g>
+</g>
+</svg>

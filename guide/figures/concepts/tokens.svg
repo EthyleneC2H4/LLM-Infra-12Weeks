@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 213" width="720" height="426" role="img" aria-label="分词。Qwen2.5 的分词示例。圆点 · 代表一个空格，两行只差一个空格。 本例从 2 枚变成 3 枚，多出 ID 220" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>分词</title>
+<desc>先看分词器输出的 ID 序列。空格可能和相邻文字一起编码，字符数相同也可能切出不同数量的 token。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="213" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">分词</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">模型基础</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="16" y="25" class="tn" font-size="15" font-weight="560" text-anchor="start">hello·world</text>
+<text x="344" y="25" class="tn" font-size="12" font-weight="560" text-anchor="end">Qwen2.5 · ID</text>
+<rect x="16" y="34" width="108" height="28" rx="5" class="fb"/>
+<text x="70" y="52.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">14990</text>
+<rect x="131" y="34" width="108" height="28" rx="5" class="fg"/>
+<text x="185" y="52.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">1879</text>
+<text x="16" y="90" class="tn" font-size="15" font-weight="560" text-anchor="start">hello··world</text>
+<text x="344" y="90" class="tn" font-size="12" font-weight="560" text-anchor="end">Qwen2.5 · ID</text>
+<rect x="16" y="99" width="108" height="28" rx="5" class="fb"/>
+<text x="70" y="117.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">14990</text>
+<rect x="215" y="99" width="108" height="28" rx="5" class="fg"/>
+<text x="269" y="117.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">1879</text>
+<path class="line" stroke-width="1" d="M14 140H346"/>
+<g class="kd-after">
+<rect x="131" y="99" width="77" height="28" rx="5" class="fo so"/>
+<text x="169.5" y="117.76" class="to" font-size="14" font-weight="560" text-anchor="middle">220</text>
+<text x="180" y="162" class="tg" font-size="14" font-weight="620" text-anchor="middle">本例从 2 枚变成 3 枚，多出 ID 220</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 228" width="720" height="456" role="img" aria-label="专家并行。Top-1 示例。词元甲和丙送到卡 1 的 E1，乙送到卡 0 的 E0，然后按原顺序取回。 先分发词元，专家计算后按原顺序合并" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>专家并行</title>
+<desc>先按路由结果分发 token，在持有专家的设备上计算，再合并输出。调整权重位置是另一项操作。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="228" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">专家并行</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">并行与通信</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="47" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">词元</text>
+<text x="180" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">持有专家的卡</text>
+<text x="312" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">输出</text>
+<rect x="21" y="33" width="52" height="29" rx="5" class="fv"/>
+<text x="47" y="52.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">甲</text>
+<path d="M76 47L113 104" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M107.01 101.93L113 104L113.55 97.68" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="21" y="73" width="52" height="29" rx="5" class="fb"/>
+<text x="47" y="92.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">乙</text>
+<path d="M76 87L113 60" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M111.26 66.10L113 60L106.66 59.80" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="21" y="113" width="52" height="29" rx="5" class="fv"/>
+<text x="47" y="132.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">丙</text>
+<path d="M76 127L113 127" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M108.00 130.90L113 127L108.00 123.10" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="117" y="41" width="122" height="38" rx="5" class="fb"/>
+<text x="178" y="64.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">卡 0 · E0</text>
+<rect x="117" y="93" width="122" height="45" rx="5" class="fv"/>
+<text x="178" y="120.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">卡 1 · E1</text>
+<path class="line" stroke-width="1" d="M14 155H346"/>
+<g class="kd-after">
+<path d="M243 104L282 47" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M282.40 53.33L282 47L275.96 48.92" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="286" y="33" width="52" height="29" rx="5" class="fv sv"/>
+<text x="312" y="52.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">甲′</text>
+<path d="M243 60L282 87" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M275.67 87.36L282 87L280.11 80.95" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="286" y="73" width="52" height="29" rx="5" class="fb sb"/>
+<text x="312" y="92.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">乙′</text>
+<path d="M243 127L282 127" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M277.00 130.90L282 127L277.00 123.10" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="286" y="113" width="52" height="29" rx="5" class="fv sv"/>
+<text x="312" y="132.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">丙′</text>
+<text x="180" y="177" class="tg" font-size="14" font-weight="620" text-anchor="middle">先分发词元，专家计算后按原顺序合并</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 219" width="720" height="438" role="img" aria-label="GRPO。同一问题的三条回答按奖励画条形，虚线是组内奖励均值。 相对均值比较。全组同分时没有相对优势" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>GRPO</title>
+<desc>可以比较组内相对奖励。若所有回答同分，单靠这组奖励无法区分好坏。Qwen 实验用的是留一法基线。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="219" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">GRPO</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">后训练</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="16" y="36" class="tn" font-size="14" font-weight="560" text-anchor="start">回答 A</text>
+<rect x="82" y="22" width="180" height="20" rx="5" class="fn"/>
+<rect x="82" y="22" width="180" height="20" rx="5" class="mb"/>
+<text x="283" y="37" class="tn" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<text x="16" y="75" class="tn" font-size="14" font-weight="560" text-anchor="start">回答 B</text>
+<rect x="82" y="61" width="180" height="20" rx="5" class="fn"/>
+<rect x="82" y="61" width="90" height="20" rx="5" class="mb"/>
+<text x="283" y="76" class="tn" font-size="14" font-weight="560" text-anchor="middle">0.5</text>
+<text x="16" y="114" class="tn" font-size="14" font-weight="560" text-anchor="start">回答 C</text>
+<rect x="82" y="100" width="180" height="20" rx="5" class="fn"/>
+<text x="283" y="115" class="tn" font-size="14" font-weight="560" text-anchor="middle">0</text>
+<path d="M172 10L172 125" class="so" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="172" y="139" class="to" font-size="12" font-weight="560" text-anchor="middle">均值</text>
+<path class="line" stroke-width="1" d="M14 146H346"/>
+<g class="kd-after">
+<rect x="305" y="19" width="40" height="26" rx="5" class="fg sg"/>
+<text x="325" y="36.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">＋</text>
+<rect x="305" y="58" width="40" height="26" rx="5" class="fn sn"/>
+<text x="325" y="75.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">0</text>
+<rect x="305" y="97" width="40" height="26" rx="5" class="fo so"/>
+<text x="325" y="114.76" class="to" font-size="14" font-weight="560" text-anchor="middle">−</text>
+<text x="180" y="168" class="tg" font-size="14" font-weight="620" text-anchor="middle">相对均值比较。全组同分时没有相对优势</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 224" width="720" height="448" role="img" aria-label="Decode。W09 最后两次前向。第 4 轮选出 2，下一轮读入 2 后才产生它的键和值。 最后选出结束符就停止，它还没被送回" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>Decode</title>
+<desc>选出和送入模型是两个时刻。如果选完即停，最后一枚还没有经历下一次前向。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="224" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">Decode</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">推理与缓存</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="109" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">读入</text>
+<text x="211" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">写入 KV</text>
+<text x="308" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">选出</text>
+<text x="13" y="55" class="tn" font-size="14" font-weight="560" text-anchor="start">轮 4</text>
+<rect x="73" y="35" width="73" height="30" rx="5" class="fb"/>
+<text x="109.5" y="54.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">8</text>
+<path d="M148 50L166 50" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M161.00 53.90L166 50L161.00 46.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="170" y="35" width="84" height="30" rx="5" class="fv"/>
+<text x="212" y="54.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">KV(8)</text>
+<path d="M257 50L275 50" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M270.00 53.90L275 50L270.00 46.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="278" y="35" width="63" height="30" rx="5" class="fg"/>
+<text x="309.5" y="54.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<text x="13" y="113" class="tn" font-size="14" font-weight="560" text-anchor="start">轮 5</text>
+<rect x="73" y="93" width="73" height="30" rx="5" class="fb"/>
+<text x="109.5" y="112.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<path d="M148 108L166 108" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M161.00 111.90L166 108L161.00 104.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="170" y="93" width="84" height="30" rx="5" class="fv"/>
+<text x="212" y="112.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">KV(2)</text>
+<path d="M257 108L275 108" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M270.00 111.90L275 108L270.00 104.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="278" y="93" width="63" height="30" rx="5" class="fo"/>
+<text x="309.5" y="112.76" class="to" font-size="14" font-weight="560" text-anchor="middle">;</text>
+<path d="M310 65V78H109" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M109 78L109 90" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M105.10 85.00L109 90L112.90 85.00" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 151H346"/>
+<g class="kd-after">
+<text x="307" y="144" class="to" font-size="14" font-weight="560" text-anchor="middle">停止</text>
+<text x="180" y="173" class="tg" font-size="14" font-weight="620" text-anchor="middle">最后选出结束符就停止，它还没被送回</text>
+</g>
+</g>
+</svg>

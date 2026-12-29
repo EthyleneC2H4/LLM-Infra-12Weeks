@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 217" width="720" height="434" role="img" aria-label="自注意力。单头示例。查询先匹配三个键，得到的权重再作用于三个值。 先归一化，再按 0.2、0.5、0.3 混合 V" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>自注意力</title>
+<desc>当前查询 Q 与可见位置的键 K 算相关性，再用归一化后的权重对值 V 加权。多头分别计算，再汇合。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="217" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">自注意力</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">模型基础</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<rect x="12" y="53" width="49" height="31" rx="5" class="fb"/>
+<text x="36.5" y="73.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">Q</text>
+<path d="M61 68L89 25" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="89" y="11" width="42" height="28" rx="5" class="fb"/>
+<text x="110" y="29.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">K1</text>
+<path d="M134 25L150 25" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M145.00 28.90L150 25L145.00 21.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="154" y="11" width="46" height="28" rx="5" class="fv"/>
+<text x="177" y="29.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">0.2</text>
+<text x="212" y="30" class="tn" font-size="14" font-weight="560" text-anchor="middle">×</text>
+<path d="M266 25L296 69" class="sg" stroke-width="1.2000000000000002" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61 68L89 71" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="89" y="57" width="42" height="28" rx="5" class="fb"/>
+<text x="110" y="75.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">K2</text>
+<path d="M134 71L150 71" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M145.00 74.90L150 71L145.00 67.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="154" y="57" width="46" height="28" rx="5" class="fv"/>
+<text x="177" y="75.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">0.5</text>
+<text x="212" y="76" class="tn" font-size="14" font-weight="560" text-anchor="middle">×</text>
+<path d="M266 71L296 69" class="sg" stroke-width="3.0" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61 68L89 117" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="89" y="103" width="42" height="28" rx="5" class="fb"/>
+<text x="110" y="121.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">K3</text>
+<path d="M134 117L150 117" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M145.00 120.90L150 117L145.00 113.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="154" y="103" width="46" height="28" rx="5" class="fv"/>
+<text x="177" y="121.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">0.3</text>
+<text x="212" y="122" class="tn" font-size="14" font-weight="560" text-anchor="middle">×</text>
+<path d="M266 117L296 69" class="sg" stroke-width="1.7999999999999998" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="295" y="54" width="52" height="30" rx="5" class="fg"/>
+<text x="321" y="73.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">求和</text>
+<path class="line" stroke-width="1" d="M14 144H346"/>
+<g class="kd-after">
+<rect x="224" y="11" width="42" height="28" rx="5" class="fg sg"/>
+<text x="245" y="29.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">V1</text>
+<rect x="224" y="57" width="42" height="28" rx="5" class="fg sg"/>
+<text x="245" y="75.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">V2</text>
+<rect x="224" y="103" width="42" height="28" rx="5" class="fg sg"/>
+<text x="245" y="121.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">V3</text>
+<text x="180" y="166" class="tg" font-size="14" font-weight="620" text-anchor="middle">先归一化，再按 0.2、0.5、0.3 混合 V</text>
+</g>
+</g>
+</svg>

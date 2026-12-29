@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 207" width="720" height="414" role="img" aria-label="HTTP 服务。示意一段 SSE 事件流。先发角色，再发两个 token ID，末尾才是完成事件。 角色事件不计，id = 0 仍是一枚有效词元" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>HTTP 服务</title>
+<desc>先识别携带 token 的事件。角色信息和结束信号不计入，值为 0 的 token ID 仍有效。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="207" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">HTTP 服务</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">部署与服务</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<rect x="15" y="19" width="75" height="30" rx="5" class="fn"/>
+<text x="52.5" y="38.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">role</text>
+<path d="M52 49L52 77" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="52" cy="77" r="4" class="mn"/>
+<rect x="100" y="19" width="75" height="30" rx="5" class="fb"/>
+<text x="137.5" y="38.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">id = 0</text>
+<path d="M137 49L137 77" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="137" cy="77" r="4" class="mb"/>
+<rect x="185" y="19" width="75" height="30" rx="5" class="fb"/>
+<text x="222.5" y="38.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">id = 4</text>
+<path d="M222 49L222 77" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="222" cy="77" r="4" class="mb"/>
+<rect x="270" y="19" width="75" height="30" rx="5" class="fn"/>
+<text x="307.5" y="38.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">done</text>
+<path d="M307 49L307 77" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="307" cy="77" r="4" class="mn"/>
+<path d="M13 77L346 77" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M341.00 80.90L346 77L341.00 73.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 134H346"/>
+<g class="kd-after">
+<rect x="15" y="89" width="75" height="27" rx="5" class="fn sn"/>
+<text x="52.5" y="107.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">角色</text>
+<rect x="100" y="89" width="75" height="27" rx="5" class="fg sg"/>
+<text x="137.5" y="107.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">首枚</text>
+<rect x="185" y="89" width="75" height="27" rx="5" class="fb sb"/>
+<text x="222.5" y="107.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">次枚</text>
+<rect x="270" y="89" width="75" height="27" rx="5" class="fn sn"/>
+<text x="307.5" y="107.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">结束</text>
+<text x="180" y="156" class="tg" font-size="14" font-weight="620" text-anchor="middle">角色事件不计，id = 0 仍是一枚有效词元</text>
+</g>
+</g>
+</svg>

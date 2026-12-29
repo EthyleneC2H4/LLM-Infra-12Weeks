@@ -34,6 +34,14 @@ def catalog(document):
                 "alias": alias.get_text(),
                 "ask": ask.get_text(),
                 "answer": answer.get_text(),
+                "evidence": [
+                    {
+                        "path": a["data-file"],
+                        "line": int(a["data-line"]),
+                        "label": a.get_text(strip=True),
+                    }
+                    for a in source.select('a[data-file^="examples/"][data-line]')
+                ],
                 "links": {},
                 "resources": {},
             }

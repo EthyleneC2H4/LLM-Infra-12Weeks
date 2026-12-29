@@ -1,8 +1,9 @@
 {% from "icons.html" import icon %}
-<h1>知识标签</h1>
-<p class="k-lead">从一个知识点找回相关视频、实验和作业。先试着回答，再展开核对要点。想多练一次，就把它放进待复习。</p>
+<h1 id="topics-figures">知识标签</h1>
+<p class="k-lead">打开“图解预览”按图找知识点，或直接点一个词。先试着回答，再看图核对。卡片里可以回到相关视频、实验和作业。</p>
 <div class="k-tools" id="topics-saved">
   <label class="k-input">{{ icon('search') }}<input type="search" id="k-find" placeholder="搜知识点，试试 KV、微调、首字延迟" aria-label="搜索知识点和别名" autocomplete="off"></label>
+  <button type="button" id="k-previews" aria-pressed="false">{{ icon('picture') }}图解预览</button>
   <button type="button" id="k-only" aria-pressed="false">{{ icon('bookmark') }}待复习 <span id="k-pinned-count">0</span></button>
 </div>
 <div class="k-filters" role="group" aria-label="按领域筛选知识点">

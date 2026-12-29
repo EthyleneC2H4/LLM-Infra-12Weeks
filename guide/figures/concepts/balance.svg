@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 229" width="720" height="458" role="img" aria-label="专家负载均衡。DeepInfer 练习中的单副本放置。上排是卡 0 本地和卡 1 远端，下面是卡 0 目标槽位。 E2 本卡复制，E1 不动，只从远端取 E4" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>专家负载均衡</title>
+<desc>单副本练习里 E1 原位保留，E2 在本卡复制，只有 E4 需要跨卡。代价取决于专家原本在哪里。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="229" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">专家负载均衡</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">并行与通信</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="101" y="22" class="tb" font-size="14" font-weight="560" text-anchor="middle">卡 0 · 旧槽位</text>
+<text x="264" y="22" class="to" font-size="14" font-weight="560" text-anchor="middle">卡 1 · 远端</text>
+<rect x="22" y="33" width="47" height="29" rx="5" class="fb"/>
+<text x="45.5" y="52.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">E0</text>
+<rect x="72" y="33" width="47" height="29" rx="5" class="fb"/>
+<text x="95.5" y="52.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">E1</text>
+<rect x="122" y="33" width="47" height="29" rx="5" class="fb"/>
+<text x="145.5" y="52.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">E2</text>
+<rect x="190" y="33" width="47" height="29" rx="5" class="fo"/>
+<text x="213.5" y="52.26" class="to" font-size="14" font-weight="560" text-anchor="middle">E3</text>
+<rect x="240" y="33" width="47" height="29" rx="5" class="fo"/>
+<text x="263.5" y="52.26" class="to" font-size="14" font-weight="560" text-anchor="middle">E4</text>
+<rect x="290" y="33" width="47" height="29" rx="5" class="fo"/>
+<text x="313.5" y="52.26" class="to" font-size="14" font-weight="560" text-anchor="middle">E5</text>
+<rect x="22" y="105" width="47" height="29" rx="5" class="fn"/>
+<text x="45.5" y="124.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">E2</text>
+<rect x="72" y="105" width="47" height="29" rx="5" class="fn"/>
+<text x="95.5" y="124.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">E1</text>
+<rect x="122" y="105" width="47" height="29" rx="5" class="fn"/>
+<text x="145.5" y="124.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">E4</text>
+<text x="261" y="125" class="tn" font-size="14" font-weight="560" text-anchor="middle">卡 0 · 目标</text>
+<path class="line" stroke-width="1" d="M14 156H346"/>
+<g class="kd-after">
+<path d="M145 64L46 102" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M49.27 96.57L46 102L52.07 103.85" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M95 64L95 102" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M91.10 97.00L95 102L98.90 97.00" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M263 64L146 102" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M149.55 96.75L146 102L151.96 104.16" class="so" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="178" class="tg" font-size="14" font-weight="620" text-anchor="middle">E2 本卡复制，E1 不动，只从远端取 E4</text>
+</g>
+</g>
+</svg>

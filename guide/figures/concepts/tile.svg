@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 223" width="720" height="446" role="img" aria-label="矩阵分块。三次计算都要读取相同的数据块。对比每次从显存取回和先放入片上存储。 示意中从显存读 3 次变成 1 次，计算仍做 3 次" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>矩阵分块</title>
+<desc>让多个计算重复用这块数据，减少反复读取。块太大也可能占满片上资源，收益要实测。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="223" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">矩阵分块</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">GPU 与算子</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="54" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">显存</text>
+<text x="176" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">片上存储</text>
+<text x="299" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">计算</text>
+<rect x="15" y="35" width="77" height="40" rx="5" class="fb"/>
+<text x="53.5" y="59.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">块 A</text>
+<rect x="265" y="41" width="25" height="28" rx="5" class="fv"/>
+<text x="277.5" y="59.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="294" y="41" width="25" height="28" rx="5" class="fv"/>
+<text x="306.5" y="59.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<rect x="323" y="41" width="25" height="28" rx="5" class="fv"/>
+<text x="335.5" y="59.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<path d="M97 44L259 44" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M254.00 47.90L259 44L254.00 40.10" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M97 55L259 55" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M254.00 58.90L259 55L254.00 51.10" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M97 66L259 66" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M254.00 69.90L259 66L254.00 62.10" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="15" y="95" width="77" height="40" rx="5" class="fb"/>
+<text x="53.5" y="119.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">块 A</text>
+<rect x="265" y="101" width="25" height="28" rx="5" class="fv"/>
+<text x="277.5" y="119.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="294" y="101" width="25" height="28" rx="5" class="fv"/>
+<text x="306.5" y="119.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<rect x="323" y="101" width="25" height="28" rx="5" class="fv"/>
+<text x="335.5" y="119.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<path d="M97 115L134 115" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M129.00 118.90L134 115L129.00 111.10" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 150H346"/>
+<g class="kd-after">
+<rect x="139" y="98" width="80" height="34" rx="5" class="fg sg"/>
+<text x="179" y="119.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">复用 A</text>
+<path d="M221 115L259 104" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M255.28 109.14L259 104L253.11 101.64" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M221 115L259 115" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M254.00 118.90L259 115L254.00 111.10" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M221 115L259 126" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M253.11 128.36L259 126L255.28 120.86" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="172" class="tg" font-size="14" font-weight="620" text-anchor="middle">示意中从显存读 3 次变成 1 次，计算仍做 3 次</text>
+</g>
+</g>
+</svg>

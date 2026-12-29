@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 220" width="720" height="440" role="img" aria-label="KV Cache。W09 的提示为六枚，生成序列为 4、0、8、2 和结束符。每格是一枚词元。 写入缓存的是 6 + 4 = 10 枚，末枚尚未回送" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>KV Cache</title>
+<desc>预填充写入 6 枚。生成第 2 至第 5 枚时又送入 4 枚。最后选出的那一枚还没有送回去。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="220" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">KV Cache</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">推理与缓存</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="112" y="22" class="tb" font-size="14" font-weight="560" text-anchor="middle">输入 6 枚</text>
+<text x="266" y="22" class="tv" font-size="14" font-weight="560" text-anchor="middle">生成 5 枚</text>
+<rect x="17" y="35" width="27" height="29" rx="5" class="fb"/>
+<text x="30.5" y="54.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">^</text>
+<rect x="47" y="35" width="27" height="29" rx="5" class="fb"/>
+<text x="60.5" y="54.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="77" y="35" width="27" height="29" rx="5" class="fb"/>
+<text x="90.5" y="54.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">0</text>
+<rect x="107" y="35" width="27" height="29" rx="5" class="fb"/>
+<text x="120.5" y="54.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">8</text>
+<rect x="137" y="35" width="27" height="29" rx="5" class="fb"/>
+<text x="150.5" y="54.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<rect x="167" y="35" width="27" height="29" rx="5" class="fb"/>
+<text x="180.5" y="54.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">=</text>
+<rect x="197" y="35" width="27" height="29" rx="5" class="fv"/>
+<text x="210.5" y="54.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="227" y="35" width="27" height="29" rx="5" class="fv"/>
+<text x="240.5" y="54.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">0</text>
+<rect x="257" y="35" width="27" height="29" rx="5" class="fv"/>
+<text x="270.5" y="54.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">8</text>
+<rect x="287" y="35" width="27" height="29" rx="5" class="fv"/>
+<text x="300.5" y="54.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<rect x="317" y="35" width="27" height="29" rx="5" class="fv"/>
+<text x="330.5" y="54.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">;</text>
+<path d="M30 66L30 85" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M60 66L60 85" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M90 66L90 85" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M120 66L120 85" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M150 66L150 85" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M180 66L180 85" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M210 66L210 85" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M240 66L240 85" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M270 66L270 85" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M300 66L300 85" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<rect x="17" y="89" width="27" height="25" rx="5" class="fb"/>
+<text x="30.5" y="105.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">KV</text>
+<rect x="47" y="89" width="27" height="25" rx="5" class="fb"/>
+<text x="60.5" y="105.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">KV</text>
+<rect x="77" y="89" width="27" height="25" rx="5" class="fb"/>
+<text x="90.5" y="105.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">KV</text>
+<rect x="107" y="89" width="27" height="25" rx="5" class="fb"/>
+<text x="120.5" y="105.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">KV</text>
+<rect x="137" y="89" width="27" height="25" rx="5" class="fb"/>
+<text x="150.5" y="105.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">KV</text>
+<rect x="167" y="89" width="27" height="25" rx="5" class="fb"/>
+<text x="180.5" y="105.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">KV</text>
+<path d="M196 25L196 119" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="180" y="136" class="tn" font-size="13" font-weight="560" text-anchor="middle">下排每格存一个位置的键 K 和值 V</text>
+<path class="line" stroke-width="1" d="M14 147H346"/>
+<g class="kd-after">
+<rect x="197" y="89" width="27" height="25" rx="5" class="fg sg"/>
+<text x="210.5" y="105.92" class="tg" font-size="13" font-weight="560" text-anchor="middle">KV</text>
+<rect x="227" y="89" width="27" height="25" rx="5" class="fg sg"/>
+<text x="240.5" y="105.92" class="tg" font-size="13" font-weight="560" text-anchor="middle">KV</text>
+<rect x="257" y="89" width="27" height="25" rx="5" class="fg sg"/>
+<text x="270.5" y="105.92" class="tg" font-size="13" font-weight="560" text-anchor="middle">KV</text>
+<rect x="287" y="89" width="27" height="25" rx="5" class="fg sg"/>
+<text x="300.5" y="105.92" class="tg" font-size="13" font-weight="560" text-anchor="middle">KV</text>
+<rect x="317" y="89" width="27" height="25" rx="5" class="fo so"/>
+<text x="330.5" y="106.26" class="to" font-size="14" font-weight="560" text-anchor="middle">×</text>
+<text x="180" y="169" class="tg" font-size="14" font-weight="620" text-anchor="middle">写入缓存的是 6 + 4 = 10 枚，末枚尚未回送</text>
+</g>
+</g>
+</svg>

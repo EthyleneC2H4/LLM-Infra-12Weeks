@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 213" width="720" height="426" role="img" aria-label="算子编译。W06 的 CPU Inductor 记录，首次调用与预热后计时。图中框宽表示阶段，不表示耗时。 首次约 6.13 秒，热身后约 0.36 毫秒" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>算子编译</title>
+<desc>第一次可能要捕获计算并生成内核。单独记录编译成本，再比较固定输入下预热后的执行时间。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="213" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">算子编译</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">GPU 与算子</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="48" y="28" class="tn" font-size="14" font-weight="560" text-anchor="middle">首次</text>
+<rect x="89" y="9" width="99" height="30" rx="5" class="fo"/>
+<text x="138.5" y="28.42" class="to" font-size="13" font-weight="560" text-anchor="middle">捕获与编译</text>
+<path d="M190 24L209 24" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M204.00 27.90L209 24L204.00 20.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="212" y="9" width="58" height="30" rx="5" class="fg"/>
+<text x="241" y="28.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">执行</text>
+<text x="310" y="29" class="to" font-size="14" font-weight="560" text-anchor="middle">6.13 s</text>
+<text x="48" y="79" class="tn" font-size="14" font-weight="560" text-anchor="middle">热身后</text>
+<path d="M190 75L209 75" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M204.00 78.90L209 75L204.00 71.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="212" y="60" width="58" height="30" rx="5" class="fg"/>
+<text x="241" y="79.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">执行</text>
+<text x="310" y="80" class="tg" font-size="13" font-weight="560" text-anchor="middle">0.36 ms</text>
+<text x="180" y="119" class="tn" font-size="13" font-weight="560" text-anchor="middle">CPU · 同样输入，分开记两次时间</text>
+<path class="line" stroke-width="1" d="M14 140H346"/>
+<g class="kd-after">
+<rect x="89" y="60" width="99" height="30" rx="5" class="fb sb"/>
+<text x="138.5" y="79.42" class="tb" font-size="13" font-weight="560" text-anchor="middle">复用内核</text>
+<text x="180" y="162" class="tg" font-size="14" font-weight="620" text-anchor="middle">首次约 6.13 秒，热身后约 0.36 毫秒</text>
+</g>
+</g>
+</svg>

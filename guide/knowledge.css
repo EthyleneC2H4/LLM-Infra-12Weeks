@@ -298,6 +298,30 @@ h1 + .knowledge {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.62rem;
 }
+.k-illustrated .k-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+.k-illustrated .k-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+.k-illustrated .k-item .kd {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 0.65rem 0.06rem;
+  border-radius: 0.62rem;
+}
+.k-illustrated .k-item small {
+  margin-top: 0;
+}
+@media (max-width: 45em) {
+  .k-illustrated .k-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .k-item {
   border-radius: 0.72rem;
   background: var(--surface);
@@ -352,6 +376,29 @@ h1 + .knowledge {
   color: var(--label-ink);
   font-size: 0.95rem;
 }
+.k-location {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  gap: 0.5rem;
+}
+#k-area {
+  flex-shrink: 0;
+}
+#k-scrolled-title {
+  color: var(--ink);
+  font-size: 0.94rem;
+  font-weight: 570;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#k-scrolled-title::before {
+  content: "/";
+  font-weight: 400;
+  color: var(--muted);
+  margin-right: 0.5rem;
+}
 .k-body {
   padding: 1.3rem 1.45rem 1.55rem;
   overflow-wrap: anywhere;
@@ -382,6 +429,62 @@ h1 + .knowledge {
   font-size: 0.86rem;
   color: var(--brand);
   font-weight: 590;
+}
+.k-invite,
+#k-zoom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#k-zoom {
+  color: var(--brand);
+  gap: 0.3rem;
+  font-size: 0.86rem;
+  font-weight: 550;
+  min-height: 2.2rem;
+  padding: 0.24rem 0.42rem;
+  border-radius: 0.42rem;
+}
+#k-zoom .ic {
+  width: 1rem;
+  height: 1rem;
+}
+#k-zoom:is(:hover, [aria-pressed="true"]) {
+  background: var(--pale);
+}
+#k-figure {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--strong-line) transparent;
+  border-radius: 0.65rem;
+  margin: 0.68rem 0;
+}
+#k-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  margin: 0;
+}
+#k-figure .kd-after,
+.k-recall:has(#k-reveal[open]) .kd-before {
+  display: none;
+}
+.k-recall:has(#k-reveal[open]) #k-figure .kd-after {
+  display: inline;
+}
+#recall-card.k-large {
+  width: min(56rem, calc(100% - 1rem));
+}
+.k-large #k-figure svg {
+  min-width: clamp(31.25rem, 130vw, 48rem);
+}
+#k-pan {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0.3rem 0;
 }
 #k-question,
 #k-answer {
@@ -416,6 +519,26 @@ h1 + .knowledge {
 #k-answer {
   font-size: 0.96rem;
   color: var(--text);
+}
+#k-evidence,
+#k-evidence div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.84rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+#k-evidence button {
+  min-height: 2.2rem;
+  font-weight: 570;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  color: var(--brand);
+  text-decoration-color: var(--strong-line);
+}
+#k-evidence button:hover {
+  text-decoration-color: currentColor;
 }
 .k-related {
   margin-top: 1.1rem;
@@ -557,7 +680,11 @@ h1 + .knowledge {
     justify-content: space-between;
   }
   .k-body {
-    padding: 1.02rem;
+    padding: 0.88rem;
+  }
+  #recall-card {
+    max-height: 92vh;
+    max-height: 92dvh;
   }
   #k-title {
     font-size: 1.3rem;
@@ -566,7 +693,15 @@ h1 + .knowledge {
     font-size: 0.85rem;
   }
   .k-recall {
-    padding: 0.82rem 0.88rem 0.56rem;
+    padding: 0.54rem 0.78rem 0.42rem;
+  }
+  #k-figure {
+    margin-inline: -0.45rem;
+    max-width: none;
+  }
+  #k-zoom,
+  .k-recall #k-reveal summary {
+    min-height: 2.65rem;
   }
   #k-links a {
     min-height: 2.4rem;
@@ -584,14 +719,14 @@ h1 + .knowledge {
   }
   .k-tools button {
     min-height: 2.58rem;
+    padding-inline: 0.6rem;
   }
   #recall-card {
     width: calc(100% - 1.2rem);
     max-width: calc(100% - 1.2rem);
   }
   .k-card-top {
-    flex-direction: column;
-    align-items: flex-start;
+    gap: 0.25rem;
   }
 }
 @media print {

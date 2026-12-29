@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 223" width="720" height="446" role="img" aria-label="预填充与解码分离。预填充和解码使用两个设备池。跟踪同一请求的状态在两池之间如何交接。 两池要交接请求信息和可用的 KV 状态" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>预填充与解码分离</title>
+<desc>解码端要拿到可用的 KV 状态和请求信息。拆分可以独立分配资源，也引入传输和协调成本。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="223" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">预填充与解码分离</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">推理调度</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<rect x="14" y="40" width="94" height="50" rx="5" class="fb"/>
+<text x="61" y="69.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">预填充池</text>
+<rect x="253" y="40" width="94" height="50" rx="5" class="fg"/>
+<text x="300" y="69.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">解码池</text>
+<text x="61" y="23" class="tb" font-size="14" font-weight="560" text-anchor="middle">读提示</text>
+<text x="300" y="23" class="tg" font-size="14" font-weight="560" text-anchor="middle">连续生成</text>
+<path d="M111 51L249 51" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M244.00 54.90L249 51L244.00 47.10" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="41" class="tv" font-size="14" font-weight="560" text-anchor="middle">请求信息</text>
+<path d="M111 81L249 81" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M244.00 84.90L249 81L244.00 77.10" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 150H346"/>
+<g class="kd-after">
+<rect x="124" y="92" width="111" height="30" rx="5" class="fv sv"/>
+<text x="179.5" y="111.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">KV 状态</text>
+<text x="180" y="172" class="tg" font-size="14" font-weight="620" text-anchor="middle">两池要交接请求信息和可用的 KV 状态</text>
+</g>
+</g>
+</svg>

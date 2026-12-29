@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 211" width="720" height="422" role="img" aria-label="监督微调。Qwen 的工单示例，类别字母和紧急度数字组成回答。 示范目标是 B、1 和结束符，提示只作条件" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>监督微调</title>
+<desc>把工单作为提示，把正确编码和结束符作为监督目标。用哪些位置计算损失，由标签掩码决定。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="211" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">监督微调</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">后训练</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<rect x="14" y="11" width="332" height="33" rx="5" class="fb"/>
+<text x="180" y="32.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">包裹还没到，请加急处理</text>
+<path d="M180 46L180 62" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M176.10 57.00L180 62L183.90 57.00" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="66" width="135" height="30" rx="5" class="fn"/>
+<text x="81.5" y="85.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">工单提示</text>
+<text x="82" y="119" class="tn" font-size="14" font-weight="560" text-anchor="middle">不计入损失</text>
+<text x="247" y="119" class="tg" font-size="14" font-weight="560" text-anchor="middle">监督目标</text>
+<path class="line" stroke-width="1" d="M14 138H346"/>
+<g class="kd-after">
+<rect x="155" y="66" width="47" height="30" rx="5" class="fg sg"/>
+<text x="178.5" y="85.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">B</text>
+<rect x="208" y="66" width="47" height="30" rx="5" class="fg sg"/>
+<text x="231.5" y="85.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="261" y="66" width="83" height="30" rx="5" class="fg sg"/>
+<text x="302.5" y="85.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">结束符</text>
+<text x="180" y="160" class="tg" font-size="14" font-weight="620" text-anchor="middle">示范目标是 B、1 和结束符，提示只作条件</text>
+</g>
+</g>
+</svg>

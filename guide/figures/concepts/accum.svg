@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 195" width="720" height="390" role="img" aria-label="梯度累积。两张数据并行卡，每卡每个小批次 4 条样本。横向八格表示累积八次。 4 条 × 8 次 × 2 卡 = 64 条 / 更新" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>梯度累积</title>
+<desc>4 × 8 × 2 = 64 条。记录更新次数时也记下有效 token 数，便于比较不同批次设计。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="195" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">梯度累积</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">训练优化</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="15" y="33" class="tn" font-size="14" font-weight="560" text-anchor="start">卡 0</text>
+<rect x="55" y="14" width="28" height="26" rx="5" class="fb"/>
+<text x="69" y="31.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="86" y="14" width="28" height="26" rx="5" class="fb"/>
+<text x="100" y="31.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="117" y="14" width="28" height="26" rx="5" class="fb"/>
+<text x="131" y="31.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="148" y="14" width="28" height="26" rx="5" class="fb"/>
+<text x="162" y="31.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="179" y="14" width="28" height="26" rx="5" class="fb"/>
+<text x="193" y="31.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="210" y="14" width="28" height="26" rx="5" class="fb"/>
+<text x="224" y="31.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="241" y="14" width="28" height="26" rx="5" class="fb"/>
+<text x="255" y="31.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="272" y="14" width="28" height="26" rx="5" class="fb"/>
+<text x="286" y="31.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<path d="M304 27L322 27" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="15" y="72" class="tn" font-size="14" font-weight="560" text-anchor="start">卡 1</text>
+<rect x="55" y="53" width="28" height="26" rx="5" class="fv"/>
+<text x="69" y="70.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="86" y="53" width="28" height="26" rx="5" class="fv"/>
+<text x="100" y="70.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="117" y="53" width="28" height="26" rx="5" class="fv"/>
+<text x="131" y="70.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="148" y="53" width="28" height="26" rx="5" class="fv"/>
+<text x="162" y="70.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="179" y="53" width="28" height="26" rx="5" class="fv"/>
+<text x="193" y="70.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="210" y="53" width="28" height="26" rx="5" class="fv"/>
+<text x="224" y="70.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="241" y="53" width="28" height="26" rx="5" class="fv"/>
+<text x="255" y="70.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="272" y="53" width="28" height="26" rx="5" class="fv"/>
+<text x="286" y="70.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<path d="M304 66L322 66" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M322 27L322 102" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M322 102L286 102" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M291.00 98.10L286 102L291.00 105.90" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 122H346"/>
+<g class="kd-after">
+<rect x="71" y="88" width="210" height="26" rx="5" class="fg sg"/>
+<text x="176" y="105.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">合并梯度 · 更新一次</text>
+<text x="180" y="144" class="tg" font-size="14" font-weight="620" text-anchor="middle">4 条 × 8 次 × 2 卡 = 64 条 / 更新</text>
+</g>
+</g>
+</svg>

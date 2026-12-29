@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 223" width="720" height="446" role="img" aria-label="logits。三个输入位置各产生一行词表分数。示例只显示三个候选，采用贪心解码。 读最后一行，最大分数 2.1 对应词元 4" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>logits</title>
+<desc>读最后一个输入位置的词表分数。贪心解码直接取最大项，按概率采样则先把分数转成分布。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="223" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">logits</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">模型基础</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="46" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">输入</text>
+<text x="121" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">词 4</text>
+<text x="183" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">词 0</text>
+<text x="245" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">词 8</text>
+<rect x="19" y="33" width="52" height="27" rx="5" class="fb"/>
+<text x="45" y="51.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">8</text>
+<rect x="92" y="33" width="58" height="27" rx="5" class="fn"/>
+<text x="121" y="51.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">0.6</text>
+<rect x="154" y="33" width="58" height="27" rx="5" class="fn"/>
+<text x="183" y="51.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">1.6</text>
+<rect x="216" y="33" width="58" height="27" rx="5" class="fn"/>
+<text x="245" y="51.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">-0.1</text>
+<rect x="19" y="69" width="52" height="27" rx="5" class="fb"/>
+<text x="45" y="87.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<rect x="92" y="69" width="58" height="27" rx="5" class="fn"/>
+<text x="121" y="87.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">0.3</text>
+<rect x="154" y="69" width="58" height="27" rx="5" class="fn"/>
+<text x="183" y="87.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">1.4</text>
+<rect x="216" y="69" width="58" height="27" rx="5" class="fn"/>
+<text x="245" y="87.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">0.8</text>
+<rect x="19" y="105" width="52" height="27" rx="5" class="fb"/>
+<text x="45" y="123.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">=</text>
+<rect x="154" y="105" width="58" height="27" rx="5" class="fn"/>
+<text x="183" y="123.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">0.7</text>
+<rect x="216" y="105" width="58" height="27" rx="5" class="fn"/>
+<text x="245" y="123.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">-0.2</text>
+<path class="line" stroke-width="1" d="M14 150H346"/>
+<g class="kd-after">
+<path d="M280 118L302 118" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M297.00 121.90L302 118L297.00 114.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="308" y="105" width="36" height="27" rx="5" class="fg sg"/>
+<text x="326" y="123.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="92" y="105" width="58" height="27" rx="5" class="fg sg"/>
+<text x="121" y="123.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">2.1</text>
+<text x="180" y="172" class="tg" font-size="14" font-weight="620" text-anchor="middle">读最后一行，最大分数 2.1 对应词元 4</text>
+</g>
+</g>
+</svg>

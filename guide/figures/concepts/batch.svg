@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 217" width="720" height="434" role="img" aria-label="连续批处理。第 11 周两槽位例子的前四轮。请求 B 只需一轮，A 要八轮。 连续补位第 2 轮就接 C · 全部 16 → 11 轮" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>连续批处理</title>
+<desc>连续批处理可以在后续调度轮次补入新请求。若一批请求恰好同时结束，这种优势可能很小。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="217" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">连续批处理</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">推理调度</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="143" y="24" class="tn" font-size="13" font-weight="560" text-anchor="middle">轮 1</text>
+<text x="201" y="24" class="tn" font-size="13" font-weight="560" text-anchor="middle">轮 2</text>
+<text x="259" y="24" class="tn" font-size="13" font-weight="560" text-anchor="middle">轮 3</text>
+<text x="317" y="24" class="tn" font-size="13" font-weight="560" text-anchor="middle">轮 4</text>
+<text x="55" y="57" class="tn" font-size="14" font-weight="560" text-anchor="middle">固定批次</text>
+<rect x="115" y="34" width="55" height="21" rx="5" class="fb"/>
+<text x="142.5" y="48.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">A</text>
+<rect x="173" y="34" width="55" height="21" rx="5" class="fb"/>
+<text x="200.5" y="48.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">A</text>
+<rect x="231" y="34" width="55" height="21" rx="5" class="fb"/>
+<text x="258.5" y="48.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">A</text>
+<rect x="289" y="34" width="55" height="21" rx="5" class="fb"/>
+<text x="316.5" y="48.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">A</text>
+<rect x="115" y="57" width="55" height="21" rx="5" class="fv"/>
+<text x="142.5" y="71.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">B</text>
+<rect x="173" y="57" width="55" height="21" rx="5" class="fn"/>
+<text x="200.5" y="71.92" class="tn" font-size="13" font-weight="560" text-anchor="middle">空</text>
+<rect x="231" y="57" width="55" height="21" rx="5" class="fn"/>
+<text x="258.5" y="71.92" class="tn" font-size="13" font-weight="560" text-anchor="middle">空</text>
+<rect x="289" y="57" width="55" height="21" rx="5" class="fn"/>
+<text x="316.5" y="71.92" class="tn" font-size="13" font-weight="560" text-anchor="middle">空</text>
+<text x="55" y="112" class="tn" font-size="14" font-weight="560" text-anchor="middle">连续补位</text>
+<rect x="115" y="89" width="55" height="21" rx="5" class="fb"/>
+<text x="142.5" y="103.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">A</text>
+<rect x="173" y="89" width="55" height="21" rx="5" class="fb"/>
+<text x="200.5" y="103.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">A</text>
+<rect x="231" y="89" width="55" height="21" rx="5" class="fb"/>
+<text x="258.5" y="103.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">A</text>
+<rect x="289" y="89" width="55" height="21" rx="5" class="fb"/>
+<text x="316.5" y="103.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">A</text>
+<rect x="115" y="112" width="55" height="21" rx="5" class="fv"/>
+<text x="142.5" y="126.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">B</text>
+<path class="line" stroke-width="1" d="M14 144H346"/>
+<g class="kd-after">
+<rect x="173" y="112" width="55" height="21" rx="5" class="fg sg"/>
+<text x="200.5" y="126.92" class="tg" font-size="13" font-weight="560" text-anchor="middle">C</text>
+<rect x="231" y="112" width="55" height="21" rx="5" class="fg sg"/>
+<text x="258.5" y="126.92" class="tg" font-size="13" font-weight="560" text-anchor="middle">C</text>
+<rect x="289" y="112" width="55" height="21" rx="5" class="fo so"/>
+<text x="316.5" y="126.92" class="to" font-size="13" font-weight="560" text-anchor="middle">D</text>
+<text x="180" y="166" class="tg" font-size="14" font-weight="620" text-anchor="middle">连续补位第 2 轮就接 C · 全部 16 → 11 轮</text>
+</g>
+</g>
+</svg>

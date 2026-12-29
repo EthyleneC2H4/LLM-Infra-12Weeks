@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 221" width="720" height="442" role="img" aria-label="CUDA 线程块。每个线程处理一个元素。八个线程块各有 128 个线程，最后一块从下标 896 开始。 尾块 107 个有效，另 21 个必须跳过" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>CUDA 线程块</title>
+<desc>需要 8 块，共 1,024 个线程。尾部 21 个线程必须在读写前检查下标。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="221" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">CUDA 线程块</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">GPU 与算子</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="15" y="21" class="tn" font-size="14" font-weight="560" text-anchor="start">块号 · 每块 128 线程</text>
+<rect x="15" y="32" width="39" height="27" rx="5" class="fb"/>
+<text x="34.5" y="50.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">0</text>
+<rect x="57" y="32" width="39" height="27" rx="5" class="fb"/>
+<text x="76.5" y="50.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="99" y="32" width="39" height="27" rx="5" class="fb"/>
+<text x="118.5" y="50.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<rect x="141" y="32" width="39" height="27" rx="5" class="fb"/>
+<text x="160.5" y="50.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<rect x="183" y="32" width="39" height="27" rx="5" class="fb"/>
+<text x="202.5" y="50.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="225" y="32" width="39" height="27" rx="5" class="fb"/>
+<text x="244.5" y="50.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">5</text>
+<rect x="267" y="32" width="39" height="27" rx="5" class="fb"/>
+<text x="286.5" y="50.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">6</text>
+<rect x="309" y="32" width="39" height="27" rx="5" class="fo"/>
+<text x="328.5" y="50.26" class="to" font-size="14" font-weight="560" text-anchor="middle">7</text>
+<path d="M327 60V70H177V80" class="so" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="15" y="82" width="270" height="30" rx="5" class="fg"/>
+<text x="150" y="101.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">下标 896–1,002</text>
+<text x="15" y="134" class="tn" font-size="13" font-weight="560" text-anchor="start">最后一块</text>
+<text x="344" y="134" class="to" font-size="13" font-weight="560" text-anchor="end">线程下标到 1,023</text>
+<path class="line" stroke-width="1" d="M14 148H346"/>
+<g class="kd-after">
+<rect x="287" y="82" width="58" height="30" rx="5" class="fo so"/>
+<text x="316" y="101.76" class="to" font-size="14" font-weight="560" text-anchor="middle">21</text>
+<text x="180" y="170" class="tg" font-size="14" font-weight="620" text-anchor="middle">尾块 107 个有效，另 21 个必须跳过</text>
+</g>
+</g>
+</svg>

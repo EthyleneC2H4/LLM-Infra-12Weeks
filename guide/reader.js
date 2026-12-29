@@ -982,6 +982,7 @@
     data,
     () => state.reviewTags,
     (key, value) => change("reviewTags", key, value),
+    openPreview,
   );
   function filterVideos() {
     const concept = get("video-concept").value;
@@ -1706,7 +1707,11 @@
     }
     if (target && !page.contains(target)) target = null;
     if (active === "topics" && !history.state?.guide) {
-      if (place === "saved") {
+      if (place === "figures") {
+        knowledge.showArea();
+        knowledge.showPreviews(true);
+        target = null;
+      } else if (place === "saved") {
         knowledge.showArea("", true);
         target = null;
       } else if (Object.hasOwn(data.domains, place)) {

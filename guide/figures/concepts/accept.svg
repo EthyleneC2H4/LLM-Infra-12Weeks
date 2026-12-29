@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 231" width="720" height="462" role="img" aria-label="草稿接受率。按固定版 DeepInfer 的统计约定，非空对两侧都包含一枚主模型词元。 草稿接受率 = (3 + 2) ÷ (5 + 5) = 50%" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>草稿接受率</title>
+<desc>在这版 DeepInfer 中，每个非空对两侧各扣一枚主模型 token。得到 5 ÷ 10 = 50%。没有草稿时该比率无定义。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="231" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">草稿接受率</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">推理与缓存</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="54" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">原始计数</text>
+<text x="179" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">草稿数</text>
+<text x="299" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">接受数</text>
+<rect x="15" y="35" width="81" height="30" rx="5" class="fb"/>
+<text x="55.5" y="54.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">6 ∶ 4</text>
+<path d="M101 50L126 50" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M121.00 53.90L126 50L121.00 46.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="15" y="74" width="81" height="30" rx="5" class="fn"/>
+<text x="55.5" y="93.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">0 ∶ 0</text>
+<path d="M101 89L126 89" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M121.00 92.90L126 89L121.00 85.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="15" y="113" width="81" height="30" rx="5" class="fb"/>
+<text x="55.5" y="132.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">6 ∶ 3</text>
+<path d="M101 128L126 128" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M121.00 131.90L126 128L121.00 124.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 158H346"/>
+<g class="kd-after">
+<rect x="131" y="35" width="95" height="30" rx="5" class="fv sv"/>
+<text x="178.5" y="54.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">6 − 1</text>
+<rect x="251" y="35" width="95" height="30" rx="5" class="fg sg"/>
+<text x="298.5" y="54.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">4 − 1</text>
+<rect x="131" y="74" width="95" height="30" rx="5" class="fn sn"/>
+<text x="178.5" y="93.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">跳过</text>
+<rect x="251" y="74" width="95" height="30" rx="5" class="fn sn"/>
+<text x="298.5" y="93.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">跳过</text>
+<rect x="131" y="113" width="95" height="30" rx="5" class="fv sv"/>
+<text x="178.5" y="132.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">6 − 1</text>
+<rect x="251" y="113" width="95" height="30" rx="5" class="fg sg"/>
+<text x="298.5" y="132.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">3 − 1</text>
+<text x="180" y="180" class="tg" font-size="14" font-weight="620" text-anchor="middle">草稿接受率 = (3 + 2) ÷ (5 + 5) = 50%</text>
+</g>
+</g>
+</svg>

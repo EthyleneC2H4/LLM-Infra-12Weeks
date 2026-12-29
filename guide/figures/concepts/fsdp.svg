@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 218" width="720" height="436" role="img" aria-label="FSDP。用一层参数的两片 A、B 为例。前向临时拼出两片，梯度归约后只保留本地部分。 参数按需聚合，梯度分片归约" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>FSDP</title>
+<desc>常驻的参数、梯度和优化器状态可分片。执行某层前需要聚合所需参数，归约梯度后再保留各自的片。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="218" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">FSDP</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">并行与通信</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="84" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">常驻参数</text>
+<text x="190" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">计算本层</text>
+<text x="303" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">归约后梯度</text>
+<text x="28" y="59" class="tn" font-size="14" font-weight="560" text-anchor="middle">卡 0</text>
+<rect x="57" y="39" width="52" height="30" rx="5" class="fb"/>
+<text x="83" y="58.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">A</text>
+<path d="M114 54L144 54" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M139.00 57.90L144 54L139.00 50.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="149" y="39" width="40" height="30" rx="5" class="fb"/>
+<text x="169" y="58.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">A</text>
+<rect x="192" y="39" width="40" height="30" rx="5" class="fv"/>
+<text x="212" y="58.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">B</text>
+<path d="M237 54L266 54" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M261.00 57.90L266 54L261.00 50.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="114" class="tn" font-size="14" font-weight="560" text-anchor="middle">卡 1</text>
+<rect x="57" y="94" width="52" height="30" rx="5" class="fv"/>
+<text x="83" y="113.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">B</text>
+<path d="M114 109L144 109" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M139.00 112.90L144 109L139.00 105.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="149" y="94" width="40" height="30" rx="5" class="fb"/>
+<text x="169" y="113.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">A</text>
+<rect x="192" y="94" width="40" height="30" rx="5" class="fv"/>
+<text x="212" y="113.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">B</text>
+<path d="M237 109L266 109" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M261.00 112.90L266 109L261.00 105.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 145H346"/>
+<g class="kd-after">
+<rect x="271" y="39" width="63" height="30" rx="5" class="fb sb"/>
+<text x="302.5" y="58.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">∇A</text>
+<rect x="271" y="94" width="63" height="30" rx="5" class="fv sv"/>
+<text x="302.5" y="113.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">∇B</text>
+<text x="180" y="167" class="tg" font-size="14" font-weight="620" text-anchor="middle">参数按需聚合，梯度分片归约</text>
+</g>
+</g>
+</svg>

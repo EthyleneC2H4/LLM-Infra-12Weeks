@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 220" width="720" height="440" role="img" aria-label="长尾采样。RollPacker 图 3 的三个短轮分别有一题较慢。沿着被推迟的题号找到下一步。 第 3、5、12 题在长轮用新策略重采" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>长尾采样</title>
+<desc>把落下的提示移入长题队列，用新一轮策略重新生成。核对题目覆盖与额外采样工作。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="220" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">长尾采样</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">后训练</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="13" y="31" class="tn" font-size="14" font-weight="560" text-anchor="start">短轮 1</text>
+<rect x="66" y="13" width="28" height="26" rx="5" class="fg"/>
+<text x="80" y="30.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="97" y="13" width="28" height="26" rx="5" class="fg"/>
+<text x="111" y="30.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<rect x="128" y="13" width="28" height="26" rx="5" class="fo"/>
+<text x="142" y="30.76" class="to" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<rect x="159" y="13" width="28" height="26" rx="5" class="fg"/>
+<text x="173" y="30.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<path d="M193 26L222 70" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M215.99 67.97L222 70L222.50 63.68" class="so" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="13" y="73" class="tn" font-size="14" font-weight="560" text-anchor="start">短轮 2</text>
+<rect x="66" y="55" width="28" height="26" rx="5" class="fo"/>
+<text x="80" y="72.76" class="to" font-size="14" font-weight="560" text-anchor="middle">5</text>
+<rect x="97" y="55" width="28" height="26" rx="5" class="fg"/>
+<text x="111" y="72.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">6</text>
+<rect x="128" y="55" width="28" height="26" rx="5" class="fg"/>
+<text x="142" y="72.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">7</text>
+<rect x="159" y="55" width="28" height="26" rx="5" class="fg"/>
+<text x="173" y="72.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">8</text>
+<path d="M193 68L222 70" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M216.74 73.55L222 70L217.28 65.77" class="so" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="13" y="115" class="tn" font-size="14" font-weight="560" text-anchor="start">短轮 3</text>
+<rect x="66" y="97" width="28" height="26" rx="5" class="fg"/>
+<text x="80" y="114.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">9</text>
+<rect x="97" y="97" width="28" height="26" rx="5" class="fg"/>
+<text x="111" y="114.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">10</text>
+<rect x="128" y="97" width="28" height="26" rx="5" class="fg"/>
+<text x="142" y="114.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">11</text>
+<rect x="159" y="97" width="28" height="26" rx="5" class="fo"/>
+<text x="173" y="114.76" class="to" font-size="14" font-weight="560" text-anchor="middle">12</text>
+<path d="M193 110L222 70" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M222.22 76.34L222 70L215.91 71.76" class="so" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 147H346"/>
+<g class="kd-after">
+<rect x="228" y="49" width="115" height="41" rx="5" class="fo so"/>
+<text x="285.5" y="74.26" class="to" font-size="14" font-weight="560" text-anchor="middle">3 · 5 · 12</text>
+<text x="285" y="113" class="to" font-size="14" font-weight="560" text-anchor="middle">长轮重采</text>
+<text x="180" y="169" class="tg" font-size="14" font-weight="620" text-anchor="middle">第 3、5、12 题在长轮用新策略重采</text>
+</g>
+</g>
+</svg>

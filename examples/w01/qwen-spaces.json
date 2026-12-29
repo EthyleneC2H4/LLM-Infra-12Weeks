@@ -1,0 +1,25 @@
+{
+  "tokenizer": "Qwen/Qwen2.5-0.5B-Instruct",
+  "add_special_tokens": false,
+  "sample": [
+    {
+      "text": "hello world",
+      "raw_token_ids": [
+        14990,
+        1879
+      ],
+      "tokens": 2,
+      "roundtrip": "hello world"
+    },
+    {
+      "text": "hello  world",
+      "raw_token_ids": [
+        14990,
+        220,
+        1879
+      ],
+      "tokens": 3,
+      "roundtrip": "hello  world"
+    }
+  ]
+}

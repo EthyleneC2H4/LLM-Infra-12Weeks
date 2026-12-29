@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 219" width="720" height="438" role="img" aria-label="可观测性。客户端、引擎和设备上的片段来自不同请求。用同一请求编号找一条完整路径。 按请求 ID 对齐，区分排队、计算与回传" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>可观测性</title>
+<desc>用户端时钟能看到体验，队列、缓存与设备记录帮助定位原因。用同一个请求或时间窗把它们对齐。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="219" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">可观测性</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">部署与服务</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="12" y="29" class="tn" font-size="14" font-weight="560" text-anchor="start">客户端</text>
+<rect x="164" y="10" width="86" height="30" rx="5" class="fn"/>
+<text x="207" y="29.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">#4</text>
+<rect x="256" y="10" width="86" height="30" rx="5" class="fn"/>
+<text x="299" y="29.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">#9</text>
+<text x="12" y="74" class="tn" font-size="14" font-weight="560" text-anchor="start">引擎</text>
+<rect x="72" y="55" width="86" height="30" rx="5" class="fn"/>
+<text x="115" y="74.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">#4</text>
+<rect x="256" y="55" width="86" height="30" rx="5" class="fn"/>
+<text x="299" y="74.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">#9</text>
+<text x="12" y="119" class="tn" font-size="14" font-weight="560" text-anchor="start">设备</text>
+<rect x="72" y="100" width="86" height="30" rx="5" class="fn"/>
+<text x="115" y="119.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">#9</text>
+<rect x="164" y="100" width="86" height="30" rx="5" class="fn"/>
+<text x="207" y="119.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">#4</text>
+<path class="line" stroke-width="1" d="M14 146H346"/>
+<g class="kd-after">
+<rect x="72" y="10" width="86" height="30" rx="5" class="fg sg"/>
+<text x="115" y="29.42" class="tg" font-size="13" font-weight="560" text-anchor="middle">#7 首字慢</text>
+<rect x="164" y="55" width="86" height="30" rx="5" class="fg sg"/>
+<text x="207" y="74.42" class="tg" font-size="13" font-weight="560" text-anchor="middle">#7 排队久</text>
+<rect x="256" y="100" width="86" height="30" rx="5" class="fg sg"/>
+<text x="299" y="119.42" class="tg" font-size="13" font-weight="560" text-anchor="middle">#7 计算短</text>
+<path d="M115 41L207 54" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M201.50 57.16L207 54L202.59 49.44" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M207 86L299 99" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M293.50 102.16L299 99L294.59 94.44" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="168" class="tg" font-size="14" font-weight="620" text-anchor="middle">按请求 ID 对齐，区分排队、计算与回传</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 224" width="720" height="448" role="img" aria-label="数据泄漏。训练和评估之间有一个回路。哪一份数据可以把结果反馈给调参步骤？ 用开发集选版本，定版后才打开测试集" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>数据泄漏</title>
+<desc>选择模型时已经间接使用了测试集信息。调试留给开发集，测试集留到版本确定后再使用。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="224" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">数据泄漏</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">数据与评测</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<rect x="13" y="60" width="86" height="30" rx="5" class="fb"/>
+<text x="56" y="79.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">调参数</text>
+<path d="M102 75L130 75" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M125.00 78.90L130 75L125.00 71.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="133" y="60" width="90" height="30" rx="5" class="fv"/>
+<text x="178" y="79.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">候选模型</text>
+<path d="M226 75L259 28" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M259.32 34.33L259 28L252.94 29.85" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="263" y="13" width="84" height="30" rx="5" class="fg"/>
+<text x="305" y="32.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">开发集</text>
+<path d="M56 28L261 28" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M56 28L56 57" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52.10 52.00L56 57L59.90 52.00" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M226 75L259 120" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M252.90 118.27L259 120L259.19 113.66" class="so" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="263" y="105" width="84" height="30" rx="5" class="fo"/>
+<text x="305" y="124.76" class="to" font-size="14" font-weight="560" text-anchor="middle">测试集</text>
+<path d="M56 120L261 120" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M56 120L56 93" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M59.90 98.00L56 93L52.10 98.00" class="so" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 151H346"/>
+<g class="kd-after">
+<rect x="115" y="13" width="82" height="30" rx="5" class="fg sg"/>
+<text x="156" y="32.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">可反馈</text>
+<rect x="115" y="105" width="82" height="30" rx="5" class="fo so"/>
+<text x="156" y="124.76" class="to" font-size="14" font-weight="560" text-anchor="middle">停</text>
+<text x="180" y="173" class="tg" font-size="14" font-weight="620" text-anchor="middle">用开发集选版本，定版后才打开测试集</text>
+</g>
+</g>
+</svg>

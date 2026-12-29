@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 222" width="720" height="444" role="img" aria-label="Transformer。三个位置用三条水平线表示。注意力可跨位置，前馈网络在每个位置内处理特征。 注意力跨位置，前馈层逐位置变换" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>Transformer</title>
+<desc>注意力让不同位置共享信息，前馈层对每个位置分别做特征变换。残差连接保留一条直接路径。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="222" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">Transformer</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">模型基础</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="36" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">位置</text>
+<text x="130" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">注意力</text>
+<text x="228" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">前馈层</text>
+<text x="322" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">输出</text>
+<rect x="16" y="32" width="40" height="27" rx="5" class="fn"/>
+<text x="36" y="50.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">甲</text>
+<path d="M57 45L99 45" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94.00 48.90L99 45L94.00 41.10" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="103" y="32" width="53" height="27" rx="5" class="fb"/>
+<text x="129.5" y="50.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">A1</text>
+<path d="M159 45L197 45" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M192.00 48.90L197 45L192.00 41.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="201" y="32" width="54" height="27" rx="5" class="fv"/>
+<text x="228" y="50.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">FFN</text>
+<path d="M259 45L297 45" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M292.00 48.90L297 45L292.00 41.10" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="301" y="32" width="42" height="27" rx="5" class="fg"/>
+<text x="322" y="50.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">甲′</text>
+<rect x="16" y="69" width="40" height="27" rx="5" class="fn"/>
+<text x="36" y="87.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">乙</text>
+<path d="M57 82L99 82" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94.00 85.90L99 82L94.00 78.10" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="103" y="69" width="53" height="27" rx="5" class="fb"/>
+<text x="129.5" y="87.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">A2</text>
+<path d="M159 82L197 82" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M192.00 85.90L197 82L192.00 78.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="201" y="69" width="54" height="27" rx="5" class="fv"/>
+<text x="228" y="87.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">FFN</text>
+<path d="M259 82L297 82" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M292.00 85.90L297 82L292.00 78.10" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="301" y="69" width="42" height="27" rx="5" class="fg"/>
+<text x="322" y="87.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">乙′</text>
+<rect x="16" y="106" width="40" height="27" rx="5" class="fn"/>
+<text x="36" y="124.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">丙</text>
+<path d="M57 119L99 119" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94.00 122.90L99 119L94.00 115.10" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="103" y="106" width="53" height="27" rx="5" class="fb"/>
+<text x="129.5" y="124.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">A3</text>
+<path d="M159 119L197 119" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M192.00 122.90L197 119L192.00 115.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="201" y="106" width="54" height="27" rx="5" class="fv"/>
+<text x="228" y="124.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">FFN</text>
+<path d="M259 119L297 119" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M292.00 122.90L297 119L292.00 115.10" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="301" y="106" width="42" height="27" rx="5" class="fg"/>
+<text x="322" y="124.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">丙′</text>
+<path class="line" stroke-width="1" d="M14 149H346"/>
+<g class="kd-after">
+<path d="M58 45L101 82" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94.67 81.70L101 82L99.75 75.78" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 45L101 119" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M95.12 116.64L101 119L101.86 112.72" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 82L101 119" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94.67 118.70L101 119L99.75 112.78" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="171" class="tg" font-size="14" font-weight="620" text-anchor="middle">注意力跨位置，前馈层逐位置变换</text>
+</g>
+</g>
+</svg>

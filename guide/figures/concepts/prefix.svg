@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 253" width="720" height="506" role="img" aria-label="前缀缓存。两次请求只有日期不同，比较日期放开头和放在固定前缀之后。方框表示一段内容。 变化的日期放在末尾，前两段就能对齐" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>前缀缓存</title>
+<desc>复用依赖从开头连续相同的内容和兼容条件。开头变化会更早截断可复用前缀。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="253" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">前缀缓存</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">推理调度</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="13" y="44" class="tn" font-size="14" font-weight="560" text-anchor="start">日期在前</text>
+<rect x="91" y="12" width="80" height="27" rx="5" class="fo"/>
+<text x="131" y="30.26" class="to" font-size="14" font-weight="560" text-anchor="middle">周一</text>
+<rect x="176" y="12" width="80" height="27" rx="5" class="fn"/>
+<text x="216" y="30.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">规则</text>
+<rect x="261" y="12" width="80" height="27" rx="5" class="fn"/>
+<text x="301" y="30.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">文档</text>
+<rect x="91" y="45" width="80" height="27" rx="5" class="fo"/>
+<text x="131" y="63.26" class="to" font-size="14" font-weight="560" text-anchor="middle">周二</text>
+<rect x="176" y="45" width="80" height="27" rx="5" class="fn"/>
+<text x="216" y="63.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">规则</text>
+<rect x="261" y="45" width="80" height="27" rx="5" class="fn"/>
+<text x="301" y="63.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">文档</text>
+<text x="13" y="132" class="tn" font-size="14" font-weight="560" text-anchor="start">日期在后</text>
+<rect x="91" y="100" width="80" height="27" rx="5" class="fn"/>
+<text x="131" y="118.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">规则</text>
+<rect x="176" y="100" width="80" height="27" rx="5" class="fn"/>
+<text x="216" y="118.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">文档</text>
+<rect x="261" y="100" width="80" height="27" rx="5" class="fo"/>
+<text x="301" y="118.26" class="to" font-size="14" font-weight="560" text-anchor="middle">周一</text>
+<rect x="91" y="133" width="80" height="27" rx="5" class="fn"/>
+<text x="131" y="151.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">规则</text>
+<rect x="176" y="133" width="80" height="27" rx="5" class="fn"/>
+<text x="216" y="151.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">文档</text>
+<rect x="261" y="133" width="80" height="27" rx="5" class="fo"/>
+<text x="301" y="151.26" class="to" font-size="14" font-weight="560" text-anchor="middle">周二</text>
+<path class="line" stroke-width="1" d="M14 180H346"/>
+<g class="kd-after">
+<path d="M89 10L89 75" class="so" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M91 167L256 167" class="sg" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="202" class="tg" font-size="14" font-weight="620" text-anchor="middle">变化的日期放在末尾，前两段就能对齐</text>
+</g>
+</g>
+</svg>

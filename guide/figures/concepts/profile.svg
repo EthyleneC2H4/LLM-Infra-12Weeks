@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 212" width="720" height="424" role="img" aria-label="性能剖析。示意同一操作的第一次执行和预热后执行。每个时间段都在相同计时边界内。 异步计时应等设备完成，别只量提交" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>性能剖析</title>
+<desc>把第一次执行与预热后的多次执行分开，说明是否含拷贝，并在异步设备上对齐计时边界。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="212" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">性能剖析</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">GPU 与算子</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="13" y="34" class="tn" font-size="14" font-weight="560" text-anchor="start">首次</text>
+<rect x="74" y="13" width="88" height="33" rx="5" class="fo"/>
+<text x="118" y="34.26" class="to" font-size="14" font-weight="560" text-anchor="middle">初始化</text>
+<rect x="164" y="13" width="61" height="33" rx="5" class="fb"/>
+<text x="194.5" y="34.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">拷贝</text>
+<rect x="227" y="13" width="95" height="33" rx="5" class="fg"/>
+<text x="274.5" y="34.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">算子</text>
+<path d="M325 9L325 50" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="13" y="84" class="tn" font-size="14" font-weight="560" text-anchor="start">热身后</text>
+<rect x="74" y="63" width="61" height="33" rx="5" class="fb"/>
+<text x="104.5" y="84.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">拷贝</text>
+<rect x="137" y="63" width="95" height="33" rx="5" class="fg"/>
+<text x="184.5" y="84.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">算子</text>
+<path d="M235 59L235 100" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M76 118L325 118" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M320.00 121.90L325 118L320.00 114.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 139H346"/>
+<g class="kd-after">
+<text x="198" y="113" class="tv" font-size="13" font-weight="560" text-anchor="middle">完成后再停表</text>
+<text x="180" y="161" class="tg" font-size="14" font-weight="620" text-anchor="middle">异步计时应等设备完成，别只量提交</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 216" width="720" height="432" role="img" aria-label="请求排队。W12 第 1 轮、输入 64、并发 4、开启缓存。取请求 31 的客户端首字与服务端排队时长。 约 77% 花在排队，余量还含传输等工作" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>请求排队</title>
+<desc>固定输入长度和缓存条件，对同一条请求比较排队与首字时间，再改变并发复测。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="216" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">请求排队</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">部署与服务</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="180" y="24" class="tn" font-size="14" font-weight="560" text-anchor="middle">W12 · 请求 31 的首字时间</text>
+<path d="M24 53L336 53" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="46" class="tb" font-size="14" font-weight="560" text-anchor="middle">TTFT  5.717 ms</text>
+<rect x="24" y="64" width="237.489" height="35" rx="5" class="fo"/>
+<text x="142.744" y="86.26" class="to" font-size="14" font-weight="560" text-anchor="middle">排队 4.407 ms</text>
+<rect x="264.489" y="64" width="71.5112" height="35" rx="5" class="fb"/>
+<text x="300.244" y="86.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">其他</text>
+<path class="line" stroke-width="1" d="M14 143H346"/>
+<g class="kd-after">
+<rect x="88" y="106" width="184" height="27" rx="5" class="fg sg"/>
+<text x="180" y="124.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">余量约 1.310 ms</text>
+<text x="180" y="165" class="tg" font-size="14" font-weight="620" text-anchor="middle">约 77% 花在排队，余量还含传输等工作</text>
+</g>
+</g>
+</svg>

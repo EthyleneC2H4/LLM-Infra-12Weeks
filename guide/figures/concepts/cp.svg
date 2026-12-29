@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 208" width="720" height="416" role="img" aria-label="上下文并行。八张卡，每两张合算一段上下文。专家并行可以复用相同设备。 8 ÷ 2 = 4 组，不能再乘一次专家并行度" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>上下文并行</title>
+<desc>按本课的离线入口是 4 组，设备总数为 DP × CP。专家并行可复用这些设备，不能再乘一次 EP。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="208" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">上下文并行</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">并行与通信</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<rect x="14" y="24" width="38" height="31" rx="5" class="fb"/>
+<text x="33" y="43.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">卡0</text>
+<rect x="55" y="24" width="38" height="31" rx="5" class="fv"/>
+<text x="74" y="43.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">卡1</text>
+<path d="M18 63v8h70v-8" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M53 72L53 84" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M49.10 79.00L53 84L56.90 79.00" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="98" y="24" width="38" height="31" rx="5" class="fb"/>
+<text x="117" y="43.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">卡2</text>
+<rect x="139" y="24" width="38" height="31" rx="5" class="fv"/>
+<text x="158" y="43.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">卡3</text>
+<path d="M102 63v8h70v-8" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M137 72L137 84" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M133.10 79.00L137 84L140.90 79.00" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="182" y="24" width="38" height="31" rx="5" class="fb"/>
+<text x="201" y="43.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">卡4</text>
+<rect x="223" y="24" width="38" height="31" rx="5" class="fv"/>
+<text x="242" y="43.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">卡5</text>
+<path d="M186 63v8h70v-8" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M221 72L221 84" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M217.10 79.00L221 84L224.90 79.00" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="266" y="24" width="38" height="31" rx="5" class="fb"/>
+<text x="285" y="43.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">卡6</text>
+<rect x="307" y="24" width="38" height="31" rx="5" class="fv"/>
+<text x="326" y="43.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">卡7</text>
+<path d="M270 63v8h70v-8" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M305 72L305 84" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M301.10 79.00L305 84L308.90 79.00" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 135H346"/>
+<g class="kd-after">
+<rect x="14" y="86" width="78" height="31" rx="5" class="fg sg"/>
+<text x="53" y="105.92" class="tg" font-size="13" font-weight="560" text-anchor="middle">上下文 A</text>
+<rect x="98" y="86" width="78" height="31" rx="5" class="fg sg"/>
+<text x="137" y="105.92" class="tg" font-size="13" font-weight="560" text-anchor="middle">上下文 B</text>
+<rect x="182" y="86" width="78" height="31" rx="5" class="fg sg"/>
+<text x="221" y="105.92" class="tg" font-size="13" font-weight="560" text-anchor="middle">上下文 C</text>
+<rect x="266" y="86" width="78" height="31" rx="5" class="fg sg"/>
+<text x="305" y="105.92" class="tg" font-size="13" font-weight="560" text-anchor="middle">上下文 D</text>
+<text x="180" y="157" class="tg" font-size="14" font-weight="620" text-anchor="middle">8 ÷ 2 = 4 组，不能再乘一次专家并行度</text>
+</g>
+</g>
+</svg>

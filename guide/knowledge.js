@@ -1,9 +1,15 @@
 // 知识卡留在课文上方。课程进度与复习清单分别保存。
-function setupKnowledge(data, readMarks, saveMark) {
+function setupKnowledge(data, readMarks, saveMark, openPreview) {
   "use strict";
   const { concepts, domains } = data;
   const get = (id) => document.getElementById(id);
   const card = get("recall-card");
+  const reveal = get("k-reveal");
+  const figure = get("k-figure");
+  const zoom = get("k-zoom");
+  const previews = get("k-previews");
+  const pan = get("k-pan");
+  const contextTitle = get("k-scrolled-title");
   const query = get("k-find");
   const only = get("k-only");
   const groups = [...document.querySelectorAll(".k-section")];
@@ -92,16 +98,130 @@ function setupKnowledge(data, readMarks, saveMark) {
     filter();
   }
 
+  function illustration(key) {
+    return get("k-img-" + key).content.firstElementChild.cloneNode(true);
+  }
+  function showPreviews(enabled) {
+    if (enabled === get("topics").classList.contains("k-illustrated")) return;
+    previews.setAttribute("aria-pressed", String(enabled));
+    get("topics").classList.toggle("k-illustrated", enabled);
+    for (const item of cardLinks) {
+      if (!enabled) {
+        item.querySelector(".kd")?.remove();
+        continue;
+      }
+      const thumb = illustration(item.dataset.concept);
+      thumb.querySelector(".kd-after").remove();
+      thumb.removeAttribute("data-answer-label");
+      thumb.setAttribute("aria-hidden", "true");
+      item.append(thumb);
+    }
+  }
+  const cardLinks = [...document.querySelectorAll("#topics .k-item")];
+  previews.onclick = () => {
+    const enabled = previews.getAttribute("aria-pressed") !== "true";
+    showPreviews(enabled);
+    if (["#topics", "#topics-figures"].includes(location.hash)) {
+      try {
+        history.replaceState(null, "", enabled ? "#topics-figures" : "#topics");
+      } catch {
+        /* Preview mode also works in readers that disable URL changes. */
+      }
+    }
+  };
+  // Keep just the current SVG in the dialog. Its answer layer belongs to this
+  // card only; revisiting a marked topic always starts with the question.
+  function fitFigure() {
+    const wide = card.open && figure.scrollWidth > figure.clientWidth + 1;
+    pan.hidden = !wide;
+    if (wide) {
+      figure.tabIndex = 0;
+      figure.setAttribute("role", "region");
+      figure.setAttribute("aria-label", "可横向移动的图解");
+      figure.setAttribute("aria-describedby", "k-pan");
+    } else {
+      for (const name of ["tabindex", "role", "aria-label", "aria-describedby"])
+        figure.removeAttribute(name);
+    }
+  }
+  function locateTitle() {
+    const title = get("k-title").getBoundingClientRect();
+    const head = card.querySelector(".dialoghead").getBoundingClientRect();
+    contextTitle.hidden = title.top >= head.bottom - 2;
+  }
+  card.addEventListener("scroll", locateTitle, { passive: true });
+  function magnify(large) {
+    card.classList.toggle("k-large", large);
+    zoom.setAttribute("aria-pressed", String(large));
+    zoom.querySelector("span").textContent = large ? "恢复大小" : "放大图解";
+    figure.scrollLeft = 0;
+    fitFigure();
+  }
+  zoom.onclick = () => {
+    magnify(!card.classList.contains("k-large"));
+    if (!pan.hidden) figure.focus({ preventScroll: true });
+  };
+  card.addEventListener("cancel", (event) => {
+    if (!card.classList.contains("k-large")) return;
+    event.preventDefault();
+    magnify(false);
+    zoom.focus({ preventScroll: true });
+  });
+  figure.onkeydown = (event) => {
+    if (event.key !== "End" && event.key !== "Home") return;
+    event.preventDefault();
+    figure.scrollLeft = event.key === "End" ? figure.scrollWidth : 0;
+  };
+  window.addEventListener("resize", () => {
+    if (card.open) {
+      fitFigure();
+      locateTitle();
+    }
+  });
+  reveal.ontoggle = () => {
+    const svg = figure.firstElementChild;
+    if (!svg) return;
+    svg.setAttribute(
+      "aria-label",
+      reveal.open ? svg.dataset.answerLabel : svg.dataset.promptLabel,
+    );
+    if (reveal.open && card.open) {
+      const extra =
+        reveal.getBoundingClientRect().bottom -
+        card.getBoundingClientRect().bottom +
+        16;
+      if (extra > 0) card.scrollTop += extra;
+    }
+  };
   function show(key) {
     selected = key;
     const info = concepts[key];
     get("k-area").textContent = domains[info.field];
     get("k-area").dataset.area = info.field;
     get("k-title").textContent = info.label;
+    contextTitle.textContent = info.label;
+    contextTitle.hidden = true;
     get("k-alias").textContent = info.alias;
     get("k-question").textContent = info.ask;
     get("k-answer").textContent = info.answer;
-    get("k-reveal").open = false;
+    const records = get("k-evidence");
+    records.hidden = !info.evidence.length;
+    const sources = records.querySelector("div");
+    sources.replaceChildren();
+    for (const ref of info.evidence) {
+      const action = document.createElement("button");
+      action.type = "button";
+      action.textContent = ref.label;
+      action.setAttribute("aria-haspopup", "dialog");
+      action.title = ref.path + " · 第 " + ref.line + " 行";
+      action.onclick = () =>
+        openPreview(ref.path, ref.line, info.label + " · " + ref.label);
+      sources.append(action);
+    }
+    reveal.open = false;
+    const svg = illustration(key);
+    svg.dataset.promptLabel = svg.getAttribute("aria-label");
+    figure.replaceChildren(svg);
     const more = get("k-resources");
     more.open = false;
     more.hidden = !Object.keys(info.resources).length;
@@ -142,6 +262,7 @@ function setupKnowledge(data, readMarks, saveMark) {
     }
     paint();
     card.showModal();
+    magnify(false);
     card.scrollTop = 0;
   }
 
@@ -186,5 +307,5 @@ function setupKnowledge(data, readMarks, saveMark) {
     }
     if (group.children.length) topicFilter.append(group);
   }
-  return { show, paint, showArea, exact };
+  return { show, paint, showArea, showPreviews, exact };
 }

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 226" width="720" height="452" role="img" aria-label="数值误差。三种候选的示意分数。两条路径都把候选甲排在第一位，但其他分数可能不同。 两条路径都选甲，最大绝对差仍有 0.4" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>数值误差</title>
+<desc>比较逐位置的分数差和约定容差。相同的最高分项并不要求整个分数向量完全相同。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="226" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">数值误差</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">量化与存储</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="126" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">甲</text>
+<text x="210" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">乙</text>
+<text x="294" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">丙</text>
+<text x="43" y="52" class="tn" font-size="14" font-weight="560" text-anchor="middle">原路径</text>
+<rect x="85" y="32" width="78" height="29" rx="5" class="fg"/>
+<text x="124" y="51.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">2.1</text>
+<rect x="169" y="32" width="78" height="29" rx="5" class="fn"/>
+<text x="208" y="51.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">1.6</text>
+<rect x="253" y="32" width="78" height="29" rx="5" class="fn"/>
+<text x="292" y="51.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">0.2</text>
+<text x="43" y="91" class="tn" font-size="14" font-weight="560" text-anchor="middle">新路径</text>
+<rect x="85" y="71" width="78" height="29" rx="5" class="fg"/>
+<text x="124" y="90.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">2.1</text>
+<rect x="169" y="71" width="78" height="29" rx="5" class="fn"/>
+<text x="208" y="90.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">1.2</text>
+<rect x="253" y="71" width="78" height="29" rx="5" class="fn"/>
+<text x="292" y="90.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">0.3</text>
+<text x="43" y="135" class="tn" font-size="14" font-weight="560" text-anchor="middle">绝对差</text>
+<path class="line" stroke-width="1" d="M14 153H346"/>
+<g class="kd-after">
+<rect x="85" y="111" width="78" height="30" rx="5" class="fn sn"/>
+<text x="124" y="130.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">0</text>
+<rect x="169" y="111" width="78" height="30" rx="5" class="fo so"/>
+<text x="208" y="130.76" class="to" font-size="14" font-weight="560" text-anchor="middle">0.4</text>
+<rect x="253" y="111" width="78" height="30" rx="5" class="fn sn"/>
+<text x="292" y="130.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">0.1</text>
+<text x="180" y="175" class="tg" font-size="14" font-weight="620" text-anchor="middle">两条路径都选甲，最大绝对差仍有 0.4</text>
+</g>
+</g>
+</svg>

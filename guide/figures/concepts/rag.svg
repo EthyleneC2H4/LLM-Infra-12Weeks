@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 230" width="720" height="460" role="img" aria-label="检索增强生成。历史请求含 A、B、C。本次检索得到 B、A、D，三次请求的开头提示相同。 对齐为 ABD 可复用 AB，仍须保留原排名" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>检索增强生成</title>
+<desc>检索结果会组成模型输入。文档相同仍要检查顺序、开头的提示和缓存是否有效。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="230" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">检索增强生成</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">推理与缓存</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="37" y="34" class="tn" font-size="14" font-weight="560" text-anchor="middle">历史</text>
+<rect x="69" y="14" width="65" height="30" rx="5" class="fb"/>
+<text x="101.5" y="33.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">提示</text>
+<rect x="142" y="14" width="50" height="30" rx="5" class="fn"/>
+<text x="167" y="33.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">A</text>
+<rect x="196" y="14" width="50" height="30" rx="5" class="fn"/>
+<text x="221" y="33.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">B</text>
+<rect x="250" y="14" width="50" height="30" rx="5" class="fn"/>
+<text x="275" y="33.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">C</text>
+<text x="322" y="34" class="tn" font-size="13" font-weight="560" text-anchor="middle">→ 问</text>
+<text x="37" y="82" class="tn" font-size="14" font-weight="560" text-anchor="middle">检索</text>
+<rect x="69" y="62" width="65" height="30" rx="5" class="fb"/>
+<text x="101.5" y="81.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">提示</text>
+<rect x="142" y="62" width="50" height="30" rx="5" class="fv"/>
+<text x="167" y="81.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">B</text>
+<rect x="196" y="62" width="50" height="30" rx="5" class="fv"/>
+<text x="221" y="81.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">A</text>
+<rect x="250" y="62" width="50" height="30" rx="5" class="fv"/>
+<text x="275" y="81.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">D</text>
+<text x="322" y="82" class="tn" font-size="13" font-weight="560" text-anchor="middle">→ 问</text>
+<text x="37" y="130" class="tn" font-size="14" font-weight="560" text-anchor="middle">重排</text>
+<rect x="69" y="110" width="65" height="30" rx="5" class="fb"/>
+<text x="101.5" y="129.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">提示</text>
+<text x="322" y="130" class="tn" font-size="13" font-weight="560" text-anchor="middle">→ 问</text>
+<path class="line" stroke-width="1" d="M14 157H346"/>
+<g class="kd-after">
+<rect x="142" y="110" width="50" height="30" rx="5" class="fg sg"/>
+<text x="167" y="129.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">A</text>
+<rect x="196" y="110" width="50" height="30" rx="5" class="fg sg"/>
+<text x="221" y="129.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">B</text>
+<rect x="250" y="110" width="50" height="30" rx="5" class="fn sn"/>
+<text x="275" y="129.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">D</text>
+<path d="M167 93L221 108" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M215.14 110.42L221 108L217.23 102.90" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M221 93L167 108" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M170.77 102.90L167 108L172.86 110.42" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="179" class="tg" font-size="14" font-weight="620" text-anchor="middle">对齐为 ABD 可复用 AB，仍须保留原排名</text>
+</g>
+</g>
+</svg>

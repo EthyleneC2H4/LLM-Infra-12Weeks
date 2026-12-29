@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 220" width="720" height="440" role="img" aria-label="异常值。第 10 周只把第二行峰值从 1 改到 32，比较第一行的平均绝对误差。 W10 · 共享尺度放大了第一行误差" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>异常值</title>
+<desc>整张矩阵共享尺度时会相互影响。改成逐行尺度后，本课的另一行不会跟着改变。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="220" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">异常值</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">量化与存储</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="66" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">第一行 MAE</text>
+<text x="184" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">峰值 1</text>
+<text x="294" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">峰值 32</text>
+<text x="25" y="56" class="tn" font-size="14" font-weight="560" text-anchor="start">共享尺度</text>
+<rect x="136" y="36" width="95" height="30" rx="5" class="fb"/>
+<text x="183.5" y="55.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">0.0357</text>
+<path d="M234 51L244 51" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M239.00 54.90L244 51L239.00 47.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="25" y="101" class="tn" font-size="14" font-weight="560" text-anchor="start">逐行尺度</text>
+<rect x="136" y="81" width="95" height="30" rx="5" class="fb"/>
+<text x="183.5" y="100.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">0.0357</text>
+<path d="M234 96L244 96" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M239.00 99.90L244 96L239.00 92.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="134" class="tn" font-size="13" font-weight="560" text-anchor="middle">第一行的 4 个数始终保持不变</text>
+<path class="line" stroke-width="1" d="M14 147H346"/>
+<g class="kd-after">
+<rect x="247" y="36" width="97" height="30" rx="5" class="fo so"/>
+<text x="295.5" y="55.76" class="to" font-size="14" font-weight="560" text-anchor="middle">0.6250</text>
+<rect x="247" y="81" width="97" height="30" rx="5" class="fg sg"/>
+<text x="295.5" y="100.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">0.0357</text>
+<text x="180" y="169" class="tg" font-size="14" font-weight="620" text-anchor="middle">W10 · 共享尺度放大了第一行误差</text>
+</g>
+</g>
+</svg>

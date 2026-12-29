@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 203" width="720" height="406" role="img" aria-label="数据去重。示意集合中每个 ID 在同一侧只出现一次，再检查左右两侧的交集。 示意中 08 重复。W03 跨集重复从 32 降到 0" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>数据去重</title>
+<desc>同一条记录可能在两个集合里各留一份。先确定跨集合的去重键和保留顺序，再核对两侧的交集。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="203" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">数据去重</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">数据与评测</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="16" y="34" class="tn" font-size="14" font-weight="560" text-anchor="start">训练集</text>
+<rect x="86" y="15" width="72" height="30" rx="5" class="fb"/>
+<text x="122" y="34.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">03</text>
+<rect x="258" y="15" width="72" height="30" rx="5" class="fb"/>
+<text x="294" y="34.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">12</text>
+<text x="16" y="92" class="tn" font-size="14" font-weight="560" text-anchor="start">验证集</text>
+<rect x="172" y="73" width="72" height="30" rx="5" class="fv"/>
+<text x="208" y="92.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">15</text>
+<rect x="258" y="73" width="72" height="30" rx="5" class="fv"/>
+<text x="294" y="92.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">26</text>
+<path class="line" stroke-width="1" d="M14 130H346"/>
+<g class="kd-after">
+<rect x="172" y="15" width="72" height="30" rx="5" class="fo so"/>
+<text x="208" y="34.76" class="to" font-size="14" font-weight="560" text-anchor="middle">08</text>
+<rect x="86" y="73" width="72" height="30" rx="5" class="fo so"/>
+<text x="122" y="92.76" class="to" font-size="14" font-weight="560" text-anchor="middle">08</text>
+<path d="M208 46L122 71" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M125.71 65.86L122 71L127.89 73.35" class="so" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="152" class="tg" font-size="14" font-weight="620" text-anchor="middle">示意中 08 重复。W03 跨集重复从 32 降到 0</text>
+</g>
+</g>
+</svg>

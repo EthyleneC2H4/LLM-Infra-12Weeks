@@ -145,3 +145,134 @@ def check_label_search(page: Page):
         )
         page.keyboard.press("Escape")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def check_diagrams(page: Page):
+    """Exercise both states of every drawing, then check keyboard zoom and navigation."""
+    page.set_viewport_size({"width": 390, "height": 840})
+    page.goto(BOOK + "#topics")
+    count = page.locator("#topics .k-item").count()
+    assert count == 84
+    page.evaluate("""()=>{
+      window.artChecks=[];
+      const close=document.querySelector('#recall-card [data-close]');
+      const box=document.querySelector('#k-figure');
+      const reveal=document.querySelector('#k-reveal');
+      for(const item of document.querySelectorAll('#topics .k-item')){
+        item.click();
+        const svg=box.querySelector('svg');
+        if(!svg)throw Error('no SVG for '+item.dataset.concept);
+        const label=svg.getAttribute('aria-label');
+        if(reveal.open || !svg.querySelector('.kd-before').getClientRects().length ||
+            svg.querySelector('.kd-after').getClientRects().length)
+          throw Error('answer visible before reveal '+item.dataset.concept);
+        reveal.querySelector('summary').click();
+        if(!reveal.open || svg.querySelector('.kd-before').getClientRects().length ||
+            !svg.querySelector('.kd-after').getClientRects().length)
+          throw Error('diagram did not reveal '+item.dataset.concept);
+        window.artChecks.push([item.dataset.concept,box.scrollWidth<=box.clientWidth+1,label]);
+        close.click();
+      }
+    }""")
+    checks = page.evaluate("window.artChecks")
+    assert len(checks) == len({r[0] for r in checks}) == count
+    assert all(ok and label for _, ok, label in checks)
+    card = page.locator("#recall-card")
+    for width, concept in ((1280, "lora"), (320, "kv"), (390, "p95")):
+        page.set_viewport_size({"width": width, "height": 800})
+        page.goto(BOOK + "#topics-" + concept)
+        pic = page.locator("#k-figure svg")
+        expect(pic).to_be_visible()
+        before = pic.get_attribute("aria-label")
+        initial = pic.bounding_box()["width"]
+        expect(page.locator("#k-answer")).to_be_hidden()
+        page.locator("#k-reveal summary").click()
+        expect(pic).to_have_attribute("aria-label", pic.get_attribute("data-answer-label"))
+        assert pic.get_attribute("aria-label") != before
+        page.locator("#k-zoom").press("Enter")
+        expect(page.locator("#k-zoom")).to_have_attribute("aria-pressed", "true")
+        assert pic.bounding_box()["width"] > initial
+        assert card.evaluate("d=>d.scrollWidth<=d.clientWidth+1")
+        if width <= 390:
+            expect(page.locator("#k-pan")).to_be_visible()
+            page.locator("#k-figure").press("End")
+            page.wait_for_function("document.querySelector('#k-figure').scrollLeft>0")
+        page.keyboard.press("Escape")
+        expect(card).to_be_visible()
+        expect(page.locator("#k-zoom")).to_have_attribute("aria-pressed", "false")
+        expect(page.locator("#k-answer")).to_be_visible()
+        page.locator("#k-reveal summary").press("Enter")
+        expect(pic).to_have_attribute("aria-label", before)
+        page.keyboard.press("Escape")
+        expect(card).to_be_hidden()
+        if width == 1280:
+            page.locator("#theme").click()
+
+
+def check_figure_records(page: Page):
+    """Open each record at its exact line, then resume the revealed card."""
+    page.set_viewport_size({"width": 390, "height": 812})
+    page.goto(BOOK + "#topics")
+    sources = page.evaluate("""() => {
+       const {concepts,files}=JSON.parse(document.getElementById("localdata").textContent);
+       return Object.entries(concepts).filter(([,c])=>c.evidence.length).map(([key,c])=>[
+           key,c.evidence.map(r=>({...r,target:files[r.path].split("\\n")[r.line-1].trim()}))
+       ]);
+    }""")
+    assert len(sources) >= 30
+    for key, refs in sources:
+        page.goto(BOOK + "#topics-" + key)
+        expect(page.locator("#k-evidence")).to_be_hidden()
+        page.locator("#k-reveal summary").click()
+        expect(page.locator("#k-evidence button")).to_have_count(len(refs))
+        for i, ref in enumerate(refs):
+            trigger = page.locator("#k-evidence button").nth(i)
+            expect(trigger).to_have_text(ref["label"])
+            trigger.click()
+            expect(page.locator("#previewname")).to_have_text(ref["path"])
+            expect(page.locator("#previewbody mark")).to_have_text(ref["target"])
+            expect(page.locator("#previewbody mark")).to_be_in_viewport()
+            page.keyboard.press("Escape")
+            expect(page.locator("#preview")).to_be_hidden()
+            expect(page.locator("#k-figure .kd-after")).to_be_visible()
+            expect(page.locator("#k-answer")).to_be_visible()
+        page.keyboard.press("Escape")
+    expect(page.locator("#nprogress")).to_have_text("0 / 48")
+
+
+def check_figure_index(page: Page):
+    """Previews preserve filters and never expose the answer layer."""
+    page.goto(BOOK + "#topics")
+    toggle = page.locator("#k-previews")
+    expect(toggle).to_have_attribute("aria-pressed", "false")
+    expect(page.locator(".k-item .kd")).to_have_count(0)
+    toggle.click()
+    expect(page.locator(".k-item .kd")).to_have_count(84)
+    expect(page.locator(".k-item .kd-after")).to_have_count(0)
+    page.locator('[data-domain-filter="inference"]').click()
+    expect(page.locator(".k-item:visible .kd")).to_have_count(11)
+    page.locator("#k-find").fill("KV Cache")
+    expect(page.locator(".k-item:visible .kd")).to_have_count(1)
+    page.locator("#topics-kv .kd").click()
+    expect(page.locator("#k-title")).to_have_text("KV Cache")
+    page.locator("#k-reveal summary").click()
+    expect(page.locator("#k-figure .kd-after")).to_be_visible()
+    page.locator("#k-pin").click()
+    page.keyboard.press("Escape")
+    page.locator("#k-clear").click()
+    page.locator("#k-only").click()
+    expect(page.locator(".k-item:visible .kd")).to_have_count(1)
+    toggle.click()
+    expect(page.locator(".k-item .kd")).to_have_count(0)
+    expect(page.locator("#k-only")).to_have_attribute("aria-pressed", "true")
+    page.set_viewport_size({"width": 320, "height": 755})
+    page.goto(BOOK + "#topics-figures")
+    expect(toggle).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#topics h1")).to_be_in_viewport()
+    expect(page.locator("#k-find")).to_be_in_viewport()
+    expect(page.locator(".k-item:visible .kd")).to_have_count(84)
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.locator("#topics-pp .kd").click()
+    expect(page.locator("#k-figure .kd-before")).to_be_visible()
+    expect(page.locator("#k-answer")).to_be_hidden()
+    expect(page.locator("#nprogress")).to_have_text("0 / 48")

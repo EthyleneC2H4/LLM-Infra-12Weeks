@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 208" width="720" height="416" role="img" aria-label="TTFT。教学时钟以毫秒计。客户端在 0 发请求，5 收到角色信息，20 收到第一枚 token。 TTFT = 20 − 0 = 20 ms，忽略角色事件" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>TTFT</title>
+<desc>从客户端发出请求前计到收到第一枚有效 token。再配对服务端排队记录，判断等待发生在哪里。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="208" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">TTFT</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">部署与服务</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<path d="M25 65L335 65" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M330.00 68.90L335 65L330.00 61.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="34" cy="65" r="4" class="mn"/>
+<text x="34" y="31" class="tn" font-size="14" font-weight="560" text-anchor="middle">发出</text>
+<text x="34" y="53" class="tn" font-size="13" font-weight="560" text-anchor="middle">0 ms</text>
+<circle cx="104" cy="65" r="4" class="mn"/>
+<text x="104" y="31" class="tn" font-size="14" font-weight="560" text-anchor="middle">角色</text>
+<text x="104" y="53" class="tn" font-size="13" font-weight="560" text-anchor="middle">5 ms</text>
+<circle cx="314" cy="65" r="4" class="mg"/>
+<text x="314" y="31" class="tg" font-size="14" font-weight="560" text-anchor="middle">首枚</text>
+<text x="314" y="53" class="tg" font-size="13" font-weight="560" text-anchor="middle">20 ms</text>
+<path class="line" stroke-width="1" d="M14 135H346"/>
+<g class="kd-after">
+<path d="M34 74V87H314V74" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="176" y="112" class="tg" font-size="16" font-weight="560" text-anchor="middle">首枚等待 20 ms</text>
+<text x="180" y="157" class="tg" font-size="14" font-weight="620" text-anchor="middle">TTFT = 20 − 0 = 20 ms，忽略角色事件</text>
+</g>
+</g>
+</svg>

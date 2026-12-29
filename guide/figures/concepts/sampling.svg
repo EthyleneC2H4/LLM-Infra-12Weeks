@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 219" width="720" height="438" role="img" aria-label="解码策略。一张紧急物流工单的正确编码是 B1。第一位只允许 A 至 D，第二位只允许 0 或 1。 A1 的格式合格，部门选错，正确答案是 B1" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>解码策略</title>
+<desc>限制候选只能保证形式。先比较格式合格数，再比较同一批工单上真正分对的条数。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="219" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">解码策略</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">推理与缓存</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="15" y="22" class="tn" font-size="14" font-weight="560" text-anchor="start">第 1 位 · 部门</text>
+<text x="283" y="22" class="tn" font-size="14" font-weight="560" text-anchor="middle">第 2 位 · 紧急度</text>
+<rect x="17" y="35" width="40" height="26" rx="5" class="fv"/>
+<text x="37" y="52.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">A</text>
+<rect x="60" y="35" width="40" height="26" rx="5" class="fn"/>
+<text x="80" y="52.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">B</text>
+<rect x="103" y="35" width="40" height="26" rx="5" class="fn"/>
+<text x="123" y="52.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">C</text>
+<rect x="146" y="35" width="40" height="26" rx="5" class="fn"/>
+<text x="166" y="52.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">D</text>
+<rect x="242" y="35" width="40" height="26" rx="5" class="fn"/>
+<text x="262" y="52.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">0</text>
+<rect x="285" y="35" width="40" height="26" rx="5" class="fv"/>
+<text x="305" y="52.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<path d="M38 63L119 105" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M112.77 106.16L119 105L116.36 99.24" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M302 63L178 105" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M181.48 99.70L178 105L183.99 107.09" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="112" y="107" width="70" height="30" rx="5" class="fv"/>
+<text x="147" y="126.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">A1</text>
+<path d="M186 122L214 122" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M209.00 125.90L214 122L209.00 118.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 146H346"/>
+<g class="kd-after">
+<rect x="218" y="106" width="127" height="31" rx="5" class="fo so"/>
+<text x="281.5" y="126.26" class="to" font-size="14" font-weight="560" text-anchor="middle">格式 ✓　部门 ×</text>
+<text x="180" y="168" class="tg" font-size="14" font-weight="620" text-anchor="middle">A1 的格式合格，部门选错，正确答案是 B1</text>
+</g>
+</g>
+</svg>

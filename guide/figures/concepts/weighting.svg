@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 195" width="720" height="390" role="img" aria-label="有效词元加权。每一格是一枚有效目标。蓝组两枚均值 1，紫组六枚均值 3。 (2 × 1 + 6 × 3) ÷ 8 = 2.5" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>有效词元加权</title>
+<desc>先还原损失总和，再除以有效目标总数，得到 (1 × 2 + 3 × 6) ÷ 8 = 2.5。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="195" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">有效词元加权</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">训练优化</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="56" y="25" class="tb" font-size="14" font-weight="560" text-anchor="middle">2 枚</text>
+<text x="219" y="25" class="tv" font-size="14" font-weight="560" text-anchor="middle">6 枚</text>
+<rect x="16" y="37" width="38" height="32" rx="5" class="fb"/>
+<text x="35" y="57.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="57" y="37" width="38" height="32" rx="5" class="fb"/>
+<text x="76" y="57.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="98" y="37" width="38" height="32" rx="5" class="fv"/>
+<text x="117" y="57.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<rect x="139" y="37" width="38" height="32" rx="5" class="fv"/>
+<text x="158" y="57.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<rect x="180" y="37" width="38" height="32" rx="5" class="fv"/>
+<text x="199" y="57.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<rect x="221" y="37" width="38" height="32" rx="5" class="fv"/>
+<text x="240" y="57.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<rect x="262" y="37" width="38" height="32" rx="5" class="fv"/>
+<text x="281" y="57.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<rect x="303" y="37" width="38" height="32" rx="5" class="fv"/>
+<text x="322" y="57.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<path d="M56 70L127 86" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M121.26 88.71L127 86L122.98 81.10" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M219 70L201 86" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M202.15 79.76L201 86L207.33 85.59" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 122H346"/>
+<g class="kd-after">
+<rect x="83" y="87" width="194" height="27" rx="5" class="fg sg"/>
+<text x="180" y="105.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">20 ÷ 8 = 2.5</text>
+<text x="180" y="144" class="tg" font-size="14" font-weight="620" text-anchor="middle">(2 × 1 + 6 × 3) ÷ 8 = 2.5</text>
+</g>
+</g>
+</svg>

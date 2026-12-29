@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 218" width="720" height="436" role="img" aria-label="自动扩缩容。副本从申请资源、加载、预热到可用有时间差，期间队列可能继续增长。 新副本完成预热后，队列才可能开始回落" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>自动扩缩容</title>
+<desc>新副本要经过资源分配、加载与预热。观察等待队列、缓存压力和就绪时间，才能判断扩容何时生效。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="218" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">自动扩缩容</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">部署与服务</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<rect x="14" y="11" width="71" height="31" rx="5" class="fn"/>
+<text x="49.5" y="30.92" class="tn" font-size="13" font-weight="560" text-anchor="middle">申请</text>
+<path d="M89 26.5L97 26.5" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M92.00 30.40L97 26.5L92.00 22.60" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="101" y="11" width="71" height="31" rx="5" class="fb"/>
+<text x="136.5" y="30.92" class="tb" font-size="13" font-weight="560" text-anchor="middle">加载</text>
+<path d="M176 26.5L184 26.5" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M179.00 30.40L184 26.5L179.00 22.60" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="188" y="11" width="71" height="31" rx="5" class="fv"/>
+<text x="223.5" y="30.92" class="tv" font-size="13" font-weight="560" text-anchor="middle">预热</text>
+<path d="M263 26.5L271 26.5" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M266.00 30.40L271 26.5L266.00 22.60" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="275" y="11" width="71" height="31" rx="5" class="fg"/>
+<text x="310.5" y="30.92" class="tg" font-size="13" font-weight="560" text-anchor="middle">就绪</text>
+<text x="15" y="72" class="tn" font-size="13" font-weight="560" text-anchor="start">队列长度示意</text>
+<rect x="15" y="125" width="16" height="8" rx="2" class="fo"/>
+<rect x="36" y="120" width="16" height="13" rx="2" class="fo"/>
+<rect x="57" y="115" width="16" height="18" rx="2" class="fo"/>
+<rect x="78" y="110" width="16" height="23" rx="2" class="fo"/>
+<rect x="99" y="102" width="16" height="31" rx="2" class="fo"/>
+<rect x="120" y="94" width="16" height="39" rx="2" class="fo"/>
+<rect x="141" y="87" width="16" height="46" rx="2" class="fo"/>
+<rect x="162" y="81" width="16" height="52" rx="2" class="fo"/>
+<rect x="183" y="73" width="16" height="60" rx="2" class="fo"/>
+<rect x="204" y="66" width="16" height="67" rx="2" class="fo"/>
+<rect x="225" y="61" width="16" height="72" rx="2" class="fo"/>
+<rect x="246" y="56" width="16" height="77" rx="2" class="fo"/>
+<path d="M264 44L264 136" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path class="line" stroke-width="1" d="M14 145H346"/>
+<g class="kd-after">
+<rect x="267" y="65" width="16" height="68" rx="2" class="mg"/>
+<rect x="288" y="79" width="16" height="54" rx="2" class="mg"/>
+<rect x="309" y="97" width="16" height="36" rx="2" class="mg"/>
+<rect x="330" y="112" width="16" height="21" rx="2" class="mg"/>
+<text x="180" y="167" class="tg" font-size="14" font-weight="620" text-anchor="middle">新副本完成预热后，队列才可能开始回落</text>
+</g>
+</g>
+</svg>

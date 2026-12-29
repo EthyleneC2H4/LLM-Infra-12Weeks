@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 219" width="720" height="438" role="img" aria-label="长上下文。每行代表一条请求。蓝条是一次预填充处理的未命中输入，紫色小格是解码轮次。 输入影响预填充，输出还增加逐步解码" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>长上下文</title>
+<desc>更长的未命中输入会增加预填充工作。更多输出通常意味着更多轮逐步解码，读写的缓存也会变化。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="219" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">长上下文</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">推理与缓存</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="12" y="31" class="tn" font-size="14" font-weight="560" text-anchor="start">基准</text>
+<rect x="78" y="11" width="72" height="30" rx="5" class="fb"/>
+<text x="114" y="30.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">读提示</text>
+<rect x="157" y="11" width="32" height="30" rx="5" class="fv"/>
+<text x="173" y="30.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="192" y="11" width="32" height="30" rx="5" class="fv"/>
+<text x="208" y="30.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<text x="12" y="71" class="tn" font-size="14" font-weight="560" text-anchor="start">长输入</text>
+<rect x="78" y="51" width="151" height="30" rx="5" class="fb"/>
+<text x="153.5" y="70.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">读提示</text>
+<rect x="236" y="51" width="32" height="30" rx="5" class="fv"/>
+<text x="252" y="70.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="271" y="51" width="32" height="30" rx="5" class="fv"/>
+<text x="287" y="70.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<text x="12" y="111" class="tn" font-size="14" font-weight="560" text-anchor="start">长输出</text>
+<rect x="78" y="91" width="72" height="30" rx="5" class="fb"/>
+<text x="114" y="110.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">读提示</text>
+<rect x="157" y="91" width="32" height="30" rx="5" class="fv"/>
+<text x="173" y="110.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="192" y="91" width="32" height="30" rx="5" class="fv"/>
+<text x="208" y="110.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<rect x="227" y="91" width="32" height="30" rx="5" class="fv"/>
+<text x="243" y="110.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<rect x="262" y="91" width="32" height="30" rx="5" class="fv"/>
+<text x="278" y="110.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="297" y="91" width="32" height="30" rx="5" class="fv"/>
+<text x="313" y="110.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">5</text>
+<path class="line" stroke-width="1" d="M14 146H346"/>
+<g class="kd-after">
+<text x="204" y="141" class="tn" font-size="12" font-weight="560" text-anchor="middle">数字表示第几轮解码，宽度不代表耗时</text>
+<text x="180" y="168" class="tg" font-size="14" font-weight="620" text-anchor="middle">输入影响预填充，输出还增加逐步解码</text>
+</g>
+</g>
+</svg>

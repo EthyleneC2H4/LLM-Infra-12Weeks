@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 210" width="720" height="420" role="img" aria-label="分页缓存。两个请求的前九枚 token 相同。每块能放四枚，浅灰色表示不同的后续内容。 9 ÷ 4 得 2 整块，余下 1 枚落在尾块" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>分页缓存</title>
+<desc>取整后能共享 2 个完整块。剩下 1 个位置落在尾块，本课的简化规则不直接共享这一块。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="210" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">分页缓存</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">推理调度</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="107" y="21" class="tn" font-size="14" font-weight="560" text-anchor="middle">块 1</text>
+<rect x="65" y="30" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="86.5" y="30" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="108" y="30" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="129.5" y="30" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="65" y="66" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="86.5" y="66" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="108" y="66" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="129.5" y="66" width="18.5" height="26" rx="3" class="fb"/>
+<text x="201" y="21" class="tn" font-size="14" font-weight="560" text-anchor="middle">块 2</text>
+<rect x="159" y="30" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="180.5" y="30" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="202" y="30" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="223.5" y="30" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="159" y="66" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="180.5" y="66" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="202" y="66" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="223.5" y="66" width="18.5" height="26" rx="3" class="fb"/>
+<text x="295" y="21" class="tn" font-size="14" font-weight="560" text-anchor="middle">块 3</text>
+<rect x="253" y="30" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="274.5" y="30" width="18.5" height="26" rx="3" class="fn"/>
+<rect x="296" y="30" width="18.5" height="26" rx="3" class="fn"/>
+<rect x="317.5" y="30" width="18.5" height="26" rx="3" class="fn"/>
+<rect x="253" y="66" width="18.5" height="26" rx="3" class="fb"/>
+<rect x="274.5" y="66" width="18.5" height="26" rx="3" class="fn"/>
+<rect x="296" y="66" width="18.5" height="26" rx="3" class="fn"/>
+<rect x="317.5" y="66" width="18.5" height="26" rx="3" class="fn"/>
+<text x="13" y="49" class="tn" font-size="13" font-weight="560" text-anchor="start">请求甲</text>
+<text x="13" y="85" class="tn" font-size="13" font-weight="560" text-anchor="start">请求乙</text>
+<path class="line" stroke-width="1" d="M14 137H346"/>
+<g class="kd-after">
+<rect x="65" y="101" width="83" height="26" rx="5" class="fg sg"/>
+<text x="106.5" y="118.42" class="tg" font-size="13" font-weight="560" text-anchor="middle">可共享</text>
+<rect x="159" y="101" width="83" height="26" rx="5" class="fg sg"/>
+<text x="200.5" y="118.42" class="tg" font-size="13" font-weight="560" text-anchor="middle">可共享</text>
+<rect x="253" y="101" width="83" height="26" rx="5" class="fo so"/>
+<text x="294.5" y="118.42" class="to" font-size="13" font-weight="560" text-anchor="middle">尾块</text>
+<text x="180" y="159" class="tg" font-size="14" font-weight="620" text-anchor="middle">9 ÷ 4 得 2 整块，余下 1 枚落在尾块</text>
+</g>
+</g>
+</svg>

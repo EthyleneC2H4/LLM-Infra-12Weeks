@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 216" width="720" height="432" role="img" aria-label="缩放因子。对称 4 位示意，最大正码为 7。两行最大绝对值分别是 1 和 7。 第一行步长从 1 变为 1/7，另存一份尺度" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>缩放因子</title>
+<desc>缩放因子决定可表示的范围和间隔。分组改变哪些数共用尺度，也改变要存多少个尺度。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="216" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">缩放因子</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">量化与存储</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="180" y="21" class="tn" font-size="14" font-weight="560" text-anchor="middle">4 位对称量化 · 只画第一行的 0 到 1</text>
+<text x="12" y="57" class="tn" font-size="14" font-weight="560" text-anchor="start">全矩阵</text>
+<path d="M84 52L258 52" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="84" cy="52" r="4" class="mb"/>
+<circle cx="258" cy="52" r="4" class="mb"/>
+<text x="84" y="74" class="tn" font-size="12" font-weight="560" text-anchor="middle">0</text>
+<text x="258" y="74" class="tn" font-size="12" font-weight="560" text-anchor="middle">1</text>
+<text x="12" y="108" class="tn" font-size="14" font-weight="560" text-anchor="start">按行</text>
+<path d="M84 103L258 103" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="84" cy="103" r="4" class="mg"/>
+<circle cx="108.857" cy="103" r="4" class="mg"/>
+<circle cx="133.714" cy="103" r="4" class="mg"/>
+<circle cx="158.571" cy="103" r="4" class="mg"/>
+<circle cx="183.429" cy="103" r="4" class="mg"/>
+<circle cx="208.286" cy="103" r="4" class="mg"/>
+<circle cx="233.143" cy="103" r="4" class="mg"/>
+<circle cx="258" cy="103" r="4" class="mg"/>
+<text x="84" y="125" class="tn" font-size="12" font-weight="560" text-anchor="middle">0</text>
+<text x="258" y="125" class="tn" font-size="12" font-weight="560" text-anchor="middle">1</text>
+<path class="line" stroke-width="1" d="M14 143H346"/>
+<g class="kd-after">
+<rect x="280" y="37" width="65" height="30" rx="5" class="fb sb"/>
+<text x="312.5" y="56.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="280" y="88" width="65" height="30" rx="5" class="fg sg"/>
+<text x="312.5" y="107.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">1 / 7</text>
+<text x="180" y="165" class="tg" font-size="14" font-weight="620" text-anchor="middle">第一行步长从 1 变为 1/7，另存一份尺度</text>
+</g>
+</g>
+</svg>

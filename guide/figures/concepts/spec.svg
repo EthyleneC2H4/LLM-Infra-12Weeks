@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 215" width="720" height="430" role="img" aria-label="推测解码。顺序验证的简化示例，五枚候选中第三枚未通过，后续依赖了被否决的前缀。 示例接收前两枚，第三枚由主模型修正" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>推测解码</title>
+<desc>目标模型仍要验证候选。要同时看接受了多少和验证每一步花了多长时间。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="215" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">推测解码</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">推理与缓存</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="41" y="32" class="tn" font-size="14" font-weight="560" text-anchor="middle">草稿</text>
+<rect x="83" y="13" width="50" height="29" rx="5" class="fb"/>
+<text x="108" y="32.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">A</text>
+<rect x="136" y="13" width="50" height="29" rx="5" class="fb"/>
+<text x="161" y="32.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">B</text>
+<rect x="189" y="13" width="50" height="29" rx="5" class="fb"/>
+<text x="214" y="32.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">C</text>
+<rect x="242" y="13" width="50" height="29" rx="5" class="fb"/>
+<text x="267" y="32.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">D</text>
+<rect x="295" y="13" width="50" height="29" rx="5" class="fb"/>
+<text x="320" y="32.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">E</text>
+<path d="M108 45L108 64" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M161 45L161 64" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M214 45L214 64" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M267 45L267 64" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M320 45L320 64" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="41" y="84" class="tn" font-size="14" font-weight="560" text-anchor="middle">验证</text>
+<rect x="83" y="65" width="50" height="29" rx="5" class="fg"/>
+<text x="108" y="84.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">✓</text>
+<rect x="136" y="65" width="50" height="29" rx="5" class="fg"/>
+<text x="161" y="84.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">✓</text>
+<rect x="189" y="65" width="50" height="29" rx="5" class="fo"/>
+<text x="214" y="84.26" class="to" font-size="14" font-weight="560" text-anchor="middle">×</text>
+<rect x="242" y="65" width="50" height="29" rx="5" class="fn"/>
+<text x="267" y="84.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">—</text>
+<rect x="295" y="65" width="50" height="29" rx="5" class="fn"/>
+<text x="320" y="84.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">—</text>
+<text x="41" y="125" class="tn" font-size="14" font-weight="560" text-anchor="middle">保留</text>
+<path class="line" stroke-width="1" d="M14 142H346"/>
+<g class="kd-after">
+<rect x="83" y="106" width="50" height="27" rx="5" class="fg sg"/>
+<text x="108" y="124.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">A</text>
+<rect x="136" y="106" width="50" height="27" rx="5" class="fg sg"/>
+<text x="161" y="124.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">B</text>
+<rect x="189" y="106" width="50" height="27" rx="5" class="fv sv"/>
+<text x="214" y="124.26" class="tv" font-size="14" font-weight="560" text-anchor="middle">新词</text>
+<rect x="242" y="106" width="50" height="27" rx="5" class="fn sn"/>
+<text x="267" y="124.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">—</text>
+<rect x="295" y="106" width="50" height="27" rx="5" class="fn sn"/>
+<text x="320" y="124.26" class="tn" font-size="14" font-weight="560" text-anchor="middle">—</text>
+<text x="180" y="164" class="tg" font-size="14" font-weight="620" text-anchor="middle">示例接收前两枚，第三枚由主模型修正</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 226" width="720" height="452" role="img" aria-label="显存估算。假设设备容量为 16 GB。训练预算按权重 4、梯度 4、优化器 8 和激活 3 GB 示意。 示意合计 19 GB，尚未计入临时张量" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>显存估算</title>
+<desc>除了权重，还要给梯度、优化器状态、激活和临时张量留空间。分别估算，再与同一口径的实测对照。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="226" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">显存估算</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">GPU 与算子</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="280" y="18" class="to" font-size="14" font-weight="560" text-anchor="middle">16 GB</text>
+<text x="15" y="31" class="tn" font-size="14" font-weight="560" text-anchor="start">只加载权重</text>
+<rect x="15" y="41" width="65" height="25" rx="5" class="fb"/>
+<text x="47.5" y="58.26" class="tb" font-size="14" font-weight="560" text-anchor="middle">4 GB</text>
+<text x="15" y="88" class="tn" font-size="14" font-weight="560" text-anchor="start">训练时还需</text>
+<rect x="15" y="99" width="65" height="32" rx="5" class="fb"/>
+<text x="47.5" y="119.42" class="tb" font-size="13" font-weight="560" text-anchor="middle">权重 4</text>
+<rect x="81" y="99" width="65" height="32" rx="5" class="fv"/>
+<text x="113.5" y="119.42" class="tv" font-size="13" font-weight="560" text-anchor="middle">梯度 4</text>
+<rect x="147" y="99" width="131" height="32" rx="5" class="fg"/>
+<text x="212.5" y="119.42" class="tg" font-size="13" font-weight="560" text-anchor="middle">优化器 8</text>
+<path d="M279 24L279 142" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path class="line" stroke-width="1" d="M14 153H346"/>
+<g class="kd-after">
+<rect x="280" y="99" width="50" height="32" rx="5" class="fo so"/>
+<text x="305" y="119.42" class="to" font-size="13" font-weight="560" text-anchor="middle">激活 3</text>
+<text x="180" y="175" class="tg" font-size="14" font-weight="620" text-anchor="middle">示意合计 19 GB，尚未计入临时张量</text>
+</g>
+</g>
+</svg>

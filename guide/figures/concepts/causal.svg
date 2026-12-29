@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 237" width="720" height="474" role="img" aria-label="因果掩码。方阵行是查询位置，列是被查看的位置。第四列的输入被改动。 第 2 行只看前两列，预测不受影响" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>因果掩码</title>
+<desc>在关闭随机性的因果模型里，前面的预测应在数值容差内保持不变。用下三角图检查每行能看到哪些位置。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="237" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">因果掩码</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">模型基础</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="71" y="25" class="tn" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<text x="34" y="54" class="tn" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="58" y="35" width="26" height="26" rx="5" class="fg"/>
+<text x="71" y="52.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">✓</text>
+<rect x="88" y="35" width="26" height="26" rx="5" class="fn"/>
+<text x="101" y="52.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">×</text>
+<rect x="118" y="35" width="26" height="26" rx="5" class="fn"/>
+<text x="131" y="52.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">×</text>
+<rect x="148" y="35" width="26" height="26" rx="5" class="fn"/>
+<text x="161" y="52.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">×</text>
+<text x="101" y="25" class="tn" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<text x="34" y="84" class="tv" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<text x="131" y="25" class="tn" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<text x="34" y="114" class="tn" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<rect x="58" y="95" width="26" height="26" rx="5" class="fg"/>
+<text x="71" y="112.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">✓</text>
+<rect x="88" y="95" width="26" height="26" rx="5" class="fg"/>
+<text x="101" y="112.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">✓</text>
+<rect x="118" y="95" width="26" height="26" rx="5" class="fg"/>
+<text x="131" y="112.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">✓</text>
+<rect x="148" y="95" width="26" height="26" rx="5" class="fn"/>
+<text x="161" y="112.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">×</text>
+<text x="161" y="25" class="to" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<text x="34" y="144" class="tn" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<rect x="58" y="125" width="26" height="26" rx="5" class="fg"/>
+<text x="71" y="142.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">✓</text>
+<rect x="88" y="125" width="26" height="26" rx="5" class="fg"/>
+<text x="101" y="142.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">✓</text>
+<rect x="118" y="125" width="26" height="26" rx="5" class="fg"/>
+<text x="131" y="142.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">✓</text>
+<rect x="148" y="125" width="26" height="26" rx="5" class="fg"/>
+<text x="161" y="142.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">✓</text>
+<text x="253" y="40" class="tn" font-size="14" font-weight="560" text-anchor="middle">列 = 输入位置</text>
+<text x="255" y="68" class="tn" font-size="14" font-weight="560" text-anchor="middle">行 = 查询位置</text>
+<rect x="191" y="85" width="128" height="27" rx="5" class="fn"/>
+<text x="255" y="102.92" class="tn" font-size="13" font-weight="560" text-anchor="middle">✓ 可见   × 遮住</text>
+<text x="257" y="137" class="to" font-size="14" font-weight="560" text-anchor="middle">改写第 4 列</text>
+<path class="line" stroke-width="1" d="M14 164H346"/>
+<g class="kd-after">
+<rect x="58" y="65" width="26" height="26" rx="5" class="fg sg"/>
+<text x="71" y="82.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">✓</text>
+<rect x="88" y="65" width="26" height="26" rx="5" class="fg sg"/>
+<text x="101" y="82.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">✓</text>
+<rect x="118" y="65" width="26" height="26" rx="5" class="fn sn"/>
+<text x="131" y="82.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">×</text>
+<rect x="148" y="65" width="26" height="26" rx="5" class="fn sn"/>
+<text x="161" y="82.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">×</text>
+<text x="180" y="186" class="tg" font-size="14" font-weight="620" text-anchor="middle">第 2 行只看前两列，预测不受影响</text>
+</g>
+</g>
+</svg>

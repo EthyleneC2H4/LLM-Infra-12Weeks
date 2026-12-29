@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 209" width="720" height="418" role="img" aria-label="GQA。Qwen2.5-0.5B 每层有 14 个查询头。将它们分为两组，各自访问共享的一组 K 和 V。 14 个查询头共享 2 个 KV 头，容量按 2 算" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>GQA</title>
+<desc>用 2 个 KV 头。未压缩、无共享的理想缓存每个位置占 2 × 层数 × KV 头数 × 头维度 × 元素字节数。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="209" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">GQA</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">推理与缓存</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="180" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">14 个查询头  Q</text>
+<rect x="14" y="34" width="20" height="23" rx="5" class="fb"/>
+<text x="24" y="49.58" class="tb" font-size="12" font-weight="560" text-anchor="middle">1</text>
+<path d="M24 60L93 86" class="sb" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="37" y="34" width="20" height="23" rx="5" class="fb"/>
+<text x="47" y="49.58" class="tb" font-size="12" font-weight="560" text-anchor="middle">2</text>
+<path d="M47 60L93 86" class="sb" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="60" y="34" width="20" height="23" rx="5" class="fb"/>
+<text x="70" y="49.58" class="tb" font-size="12" font-weight="560" text-anchor="middle">3</text>
+<path d="M70 60L93 86" class="sb" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="83" y="34" width="20" height="23" rx="5" class="fb"/>
+<text x="93" y="49.58" class="tb" font-size="12" font-weight="560" text-anchor="middle">4</text>
+<path d="M93 60L93 86" class="sb" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="106" y="34" width="20" height="23" rx="5" class="fb"/>
+<text x="116" y="49.58" class="tb" font-size="12" font-weight="560" text-anchor="middle">5</text>
+<path d="M116 60L93 86" class="sb" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="129" y="34" width="20" height="23" rx="5" class="fb"/>
+<text x="139" y="49.58" class="tb" font-size="12" font-weight="560" text-anchor="middle">6</text>
+<path d="M139 60L93 86" class="sb" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="152" y="34" width="20" height="23" rx="5" class="fb"/>
+<text x="162" y="49.58" class="tb" font-size="12" font-weight="560" text-anchor="middle">7</text>
+<path d="M162 60L93 86" class="sb" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="186" y="34" width="20" height="23" rx="5" class="fv"/>
+<text x="196" y="49.58" class="tv" font-size="12" font-weight="560" text-anchor="middle">8</text>
+<path d="M196 60L265 86" class="sv" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="209" y="34" width="20" height="23" rx="5" class="fv"/>
+<text x="219" y="49.58" class="tv" font-size="12" font-weight="560" text-anchor="middle">9</text>
+<path d="M219 60L265 86" class="sv" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="232" y="34" width="20" height="23" rx="5" class="fv"/>
+<text x="242" y="49.58" class="tv" font-size="12" font-weight="560" text-anchor="middle">10</text>
+<path d="M242 60L265 86" class="sv" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="255" y="34" width="20" height="23" rx="5" class="fv"/>
+<text x="265" y="49.58" class="tv" font-size="12" font-weight="560" text-anchor="middle">11</text>
+<path d="M265 60L265 86" class="sv" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="278" y="34" width="20" height="23" rx="5" class="fv"/>
+<text x="288" y="49.58" class="tv" font-size="12" font-weight="560" text-anchor="middle">12</text>
+<path d="M288 60L265 86" class="sv" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="301" y="34" width="20" height="23" rx="5" class="fv"/>
+<text x="311" y="49.58" class="tv" font-size="12" font-weight="560" text-anchor="middle">13</text>
+<path d="M311 60L265 86" class="sv" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="324" y="34" width="20" height="23" rx="5" class="fv"/>
+<text x="334" y="49.58" class="tv" font-size="12" font-weight="560" text-anchor="middle">14</text>
+<path d="M334 60L265 86" class="sv" stroke-width="1.15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 136H346"/>
+<g class="kd-after">
+<rect x="38" y="90" width="110" height="30" rx="5" class="fb sb"/>
+<text x="93" y="109.42" class="tb" font-size="13" font-weight="560" text-anchor="middle">K1  +  V1</text>
+<rect x="210" y="90" width="110" height="30" rx="5" class="fv sv"/>
+<text x="265" y="109.42" class="tv" font-size="13" font-weight="560" text-anchor="middle">K2  +  V2</text>
+<text x="180" y="158" class="tg" font-size="14" font-weight="620" text-anchor="middle">14 个查询头共享 2 个 KV 头，容量按 2 算</text>
+</g>
+</g>
+</svg>

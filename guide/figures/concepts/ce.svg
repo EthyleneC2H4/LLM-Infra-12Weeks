@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 221" width="720" height="442" role="img" aria-label="交叉熵。横轴是正确词的预测概率，纵轴是负对数损失。 单位置损失从 2.30 降到 0.69" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>交叉熵</title>
+<desc>正确词概率越高，负对数越小。汇总时先确定哪些目标有效，再除以有效目标数。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="221" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">交叉熵</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">训练优化</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="54" y="18" class="tn" font-size="14" font-weight="560" text-anchor="middle">损失</text>
+<path d="M44 25L44 120" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M44 120L337 120" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M332.00 123.90L337 120L332.00 116.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="242" y="139" class="tn" font-size="14" font-weight="560" text-anchor="middle">正确词概率</text>
+<path d="M66.08 26.55L68.84 30.91L71.60 34.80L74.36 38.33L77.12 41.55L79.88 44.51L82.64 47.25L85.40 49.81L88.16 52.19L90.92 54.44L93.68 56.55L96.44 58.55L99.20 60.45L101.96 62.26L104.72 63.98L107.48 65.62L110.24 67.20L113.00 68.71L115.76 70.16L118.52 71.55L121.28 72.90L124.04 74.20L126.80 75.45L129.56 76.67L132.32 77.84L135.08 78.98L137.84 80.08L140.60 81.16L143.36 82.20L146.12 83.21L148.88 84.20L151.64 85.16L154.40 86.10L157.16 87.01L159.92 87.90L162.68 88.77L165.44 89.62L168.20 90.46L170.96 91.27L173.72 92.06L176.48 92.84L179.24 93.61L182.00 94.35L184.76 95.09L187.52 95.80L190.28 96.51L193.04 97.20L195.80 97.88L198.56 98.55L201.32 99.20L204.08 99.85L206.84 100.48L209.60 101.10L212.36 101.71L215.12 102.31L217.88 102.90L220.64 103.49L223.40 104.06L226.16 104.63L228.92 105.18L231.68 105.73L234.44 106.27L237.20 106.80L239.96 107.33L242.72 107.85L245.48 108.36L248.24 108.86L251.00 109.36L253.76 109.85L256.52 110.33L259.28 110.81L262.04 111.28L264.80 111.74L267.56 112.20L270.32 112.66L273.08 113.11L275.84 113.55L278.60 113.99L281.36 114.42L284.12 114.85L286.88 115.27L289.64 115.69L292.40 116.10L295.16 116.51L297.92 116.91L300.68 117.31L303.44 117.71L306.20 118.10L308.96 118.49L311.72 118.87L314.48 119.25L317.24 119.63L320.00 120.00" class="sb" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M71.6 34.8044L71.6 120" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<circle cx="71.6" cy="34.8044" r="4" class="mo"/>
+<text x="71.6" y="139" class="to" font-size="14" font-weight="560" text-anchor="middle">0.1</text>
+<path d="M182 94.3536L182 120" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<circle cx="182" cy="94.3536" r="4" class="mg"/>
+<text x="182" y="139" class="tg" font-size="14" font-weight="560" text-anchor="middle">0.5</text>
+<text x="324" y="43" class="tb" font-size="16" font-weight="560" text-anchor="end">L = −ln p</text>
+<path class="line" stroke-width="1" d="M14 148H346"/>
+<g class="kd-after">
+<rect x="83.6" y="7.80435" width="53" height="24" rx="5" class="fo so"/>
+<text x="110.1" y="24.5644" class="to" font-size="14" font-weight="560" text-anchor="middle">2.30</text>
+<rect x="194" y="67.3536" width="53" height="24" rx="5" class="fg sg"/>
+<text x="220.5" y="84.1136" class="tg" font-size="14" font-weight="560" text-anchor="middle">0.69</text>
+<text x="180" y="170" class="tg" font-size="14" font-weight="620" text-anchor="middle">单位置损失从 2.30 降到 0.69</text>
+</g>
+</g>
+</svg>

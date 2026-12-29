@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 223" width="720" height="446" role="img" aria-label="流水线并行。只示意前向。三段流水线处理三个微批次，同一字母是同一个微批。 第 3 拍三段都在工作，两端仍有空档" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>流水线并行</title>
+<desc>不同微批次可以同时处在不同阶段，减少前后阶段空等。启动和排空仍会留下空闲时间。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="223" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">流水线并行</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">并行与通信</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="96" y="24" class="tn" font-size="13" font-weight="560" text-anchor="middle">拍 1</text>
+<text x="152" y="24" class="tn" font-size="13" font-weight="560" text-anchor="middle">拍 2</text>
+<text x="208" y="24" class="tn" font-size="13" font-weight="560" text-anchor="middle">拍 3</text>
+<text x="264" y="24" class="tn" font-size="13" font-weight="560" text-anchor="middle">拍 4</text>
+<text x="320" y="24" class="tn" font-size="13" font-weight="560" text-anchor="middle">拍 5</text>
+<text x="33" y="56" class="tn" font-size="14" font-weight="560" text-anchor="middle">段 1</text>
+<rect x="70" y="37" width="52" height="28" rx="5" class="fb"/>
+<text x="96" y="55.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">A</text>
+<rect x="126" y="37" width="52" height="28" rx="5" class="fv"/>
+<text x="152" y="55.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">B</text>
+<rect x="182" y="37" width="52" height="28" rx="5" class="fg"/>
+<text x="208" y="55.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">C</text>
+<rect x="238" y="37" width="52" height="28" rx="5" class="fn sn" stroke-dasharray="3 3"/>
+<rect x="294" y="37" width="52" height="28" rx="5" class="fn sn" stroke-dasharray="3 3"/>
+<text x="33" y="92" class="tn" font-size="14" font-weight="560" text-anchor="middle">段 2</text>
+<rect x="70" y="73" width="52" height="28" rx="5" class="fn sn" stroke-dasharray="3 3"/>
+<rect x="126" y="73" width="52" height="28" rx="5" class="fb"/>
+<text x="152" y="91.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">A</text>
+<rect x="182" y="73" width="52" height="28" rx="5" class="fv"/>
+<text x="208" y="91.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">B</text>
+<rect x="238" y="73" width="52" height="28" rx="5" class="fg"/>
+<text x="264" y="91.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">C</text>
+<rect x="294" y="73" width="52" height="28" rx="5" class="fn sn" stroke-dasharray="3 3"/>
+<text x="33" y="128" class="tn" font-size="14" font-weight="560" text-anchor="middle">段 3</text>
+<rect x="70" y="109" width="52" height="28" rx="5" class="fn sn" stroke-dasharray="3 3"/>
+<rect x="126" y="109" width="52" height="28" rx="5" class="fn sn" stroke-dasharray="3 3"/>
+<rect x="182" y="109" width="52" height="28" rx="5" class="fb"/>
+<text x="208" y="127.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">A</text>
+<rect x="238" y="109" width="52" height="28" rx="5" class="fv"/>
+<text x="264" y="127.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">B</text>
+<rect x="294" y="109" width="52" height="28" rx="5" class="fg"/>
+<text x="320" y="127.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">C</text>
+<path class="line" stroke-width="1" d="M14 150H346"/>
+<g class="kd-after">
+<path d="M179 32H237V142H179Z" class="sg" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="172" class="tg" font-size="14" font-weight="620" text-anchor="middle">第 3 拍三段都在工作，两端仍有空档</text>
+</g>
+</g>
+</svg>

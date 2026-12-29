@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 216" width="720" height="432" role="img" aria-label="单批过拟合。第 2 周第 60 步后，同一个模型分别在训练批次和留出批次上做完整序列匹配。 训练批次全对，留出批次仍可能全错" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>单批过拟合</title>
+<desc>这说明这条训练路径有能力拟合样本。要判断能否泛化，还得换成留出的样本测。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="216" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">单批过拟合</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">训练优化</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<rect x="84" y="9" width="192" height="30" rx="5" class="fv"/>
+<text x="180" y="28.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">同一模型 · W02 第 60 步</text>
+<path d="M180 40L90 56" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94.24 51.29L90 56L95.61 58.96" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="90" y="76" class="tn" font-size="14" font-weight="560" text-anchor="middle">训练批次 · 3771</text>
+<path d="M180 40L270 56" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M264.39 58.96L270 56L265.76 51.29" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="270" y="76" class="tn" font-size="14" font-weight="560" text-anchor="middle">留出批次 · 7947</text>
+<path class="line" stroke-width="1" d="M14 143H346"/>
+<g class="kd-after">
+<rect x="15" y="87" width="150" height="35" rx="5" class="fg sg"/>
+<text x="90" y="109.26" class="tg" font-size="14" font-weight="560" text-anchor="middle">3771  ✓</text>
+<rect x="195" y="87" width="150" height="35" rx="5" class="fo so"/>
+<text x="270" y="109.26" class="to" font-size="14" font-weight="560" text-anchor="middle">7261  ×</text>
+<text x="180" y="165" class="tg" font-size="14" font-weight="620" text-anchor="middle">训练批次全对，留出批次仍可能全错</text>
+</g>
+</g>
+</svg>

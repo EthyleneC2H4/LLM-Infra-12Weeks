@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 199" width="720" height="398" role="img" aria-label="TPOT。示意五枚 token 的到达时刻，依次为 10、14、20、23 和 30 毫秒。 TPOT = (30 − 10) ÷ 4 = 5 ms" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>TPOT</title>
+<desc>有 4 个间隔。按本课定义，首末到达时间差除以 4。只有一枚时没有可供平均的后续间隔。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="199" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">TPOT</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">部署与服务</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<path d="M38 61L318 61" class="sb" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="38" cy="61" r="5" class="mb"/>
+<text x="38" y="37" class="tb" font-size="14" font-weight="560" text-anchor="middle">10</text>
+<circle cx="94" cy="61" r="5" class="mb"/>
+<text x="94" y="37" class="tb" font-size="14" font-weight="560" text-anchor="middle">14</text>
+<circle cx="178" cy="61" r="5" class="mb"/>
+<text x="178" y="37" class="tb" font-size="14" font-weight="560" text-anchor="middle">20</text>
+<circle cx="220" cy="61" r="5" class="mb"/>
+<text x="220" y="37" class="tb" font-size="14" font-weight="560" text-anchor="middle">23</text>
+<circle cx="318" cy="61" r="5" class="mb"/>
+<text x="318" y="37" class="tb" font-size="14" font-weight="560" text-anchor="middle">30</text>
+<path class="line" stroke-width="1" d="M14 126H346"/>
+<g class="kd-after">
+<path d="M41 73v8H91v-8" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="66" y="102" class="tg" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<path d="M97 73v8H175v-8" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="136" y="102" class="tg" font-size="14" font-weight="560" text-anchor="middle">6</text>
+<path d="M181 73v8H217v-8" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="199" y="102" class="tg" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<path d="M223 73v8H315v-8" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="269" y="102" class="tg" font-size="14" font-weight="560" text-anchor="middle">7</text>
+<text x="180" y="148" class="tg" font-size="14" font-weight="620" text-anchor="middle">TPOT = (30 − 10) ÷ 4 = 5 ms</text>
+</g>
+</g>
+</svg>

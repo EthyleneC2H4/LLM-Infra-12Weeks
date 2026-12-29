@@ -12,7 +12,7 @@
 
 **[前沿系统精读 · 6 讲](Frontier.md)**　每讲 20 分钟，读一张论文原图，先猜结果，再切换三组条件，沿关键代码复算。可替换本周进阶练习。先从[专家通信](Frontier.md#moe)找出计算单元空等的 5 毫秒，或从[检索复用](Frontier.md#rag)看看为什么重排后依然没命中。[交互算例预览](guide/frontier-preview.png)
 
-**[知识标签](topics.md)**　按 10 个领域复习 84 个知识点。试试 [KV Cache](topics.md#kv)，先回答“为什么输入 6 枚、生成 5 枚，缓存长度是 10”，再回到[第 9 周](weeks/09.md)、[Qwen](Qwen.md#1) 或 [DeepInfer](DeepInfer.md#09) 动手核对。交互版可把没想起来的词加入待复习。[查看课程标签示例](guide/knowledge-preview.png)
+**[知识标签 · 84 张图解](topics.md)**　按 10 个领域复习。先看[缓存位置](guide/figures/concepts/kv.svg)、[流水线](guide/figures/concepts/pp.svg)或[P95 请求对照](guide/figures/concepts/p95.svg)。交互版先给线索，点“看图核对要点”再揭示关键步骤。可放大、查看原始记录或加入待复习。[预览知识卡](guide/knowledge-preview.png)
 
 ## 选择入口
 

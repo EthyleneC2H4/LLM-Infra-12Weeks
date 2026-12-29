@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 220" width="720" height="440" role="img" aria-label="集合通信。两卡对向量逐元素求和。先归约到各自的一片，再将两片收集到每张卡。 求和 AllReduce 后两卡都得到 [4, 6]" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>集合通信</title>
+<desc>所有参与进程都拿到相同的完整和。可以用先分片归约、再收集各片的方式理解它。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="220" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">集合通信</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">并行与通信</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="92" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">初始</text>
+<text x="190" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">分片求和</text>
+<text x="303" y="23" class="tn" font-size="14" font-weight="560" text-anchor="middle">收集后</text>
+<text x="28" y="59" class="tn" font-size="14" font-weight="560" text-anchor="middle">卡 0</text>
+<rect x="56" y="38" width="34" height="32" rx="5" class="fb"/>
+<text x="73" y="58.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="93" y="38" width="34" height="32" rx="5" class="fv"/>
+<text x="110" y="58.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<path d="M133 54L160 54" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M155.00 57.90L160 54L155.00 50.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="165" y="38" width="51" height="32" rx="5" class="fb"/>
+<text x="190.5" y="58.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<path d="M221 54L254 54" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M249.00 57.90L254 54L249.00 50.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="115" class="tn" font-size="14" font-weight="560" text-anchor="middle">卡 1</text>
+<rect x="56" y="94" width="34" height="32" rx="5" class="fb"/>
+<text x="73" y="114.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<rect x="93" y="94" width="34" height="32" rx="5" class="fv"/>
+<text x="110" y="114.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<path d="M133 110L160 110" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M155.00 113.90L160 110L155.00 106.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="165" y="94" width="51" height="32" rx="5" class="fv"/>
+<text x="190.5" y="114.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">6</text>
+<path d="M221 110L254 110" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M249.00 113.90L254 110L249.00 106.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 147H346"/>
+<g class="kd-after">
+<rect x="260" y="38" width="85" height="32" rx="5" class="fg sg"/>
+<text x="302.5" y="58.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">[4, 6]</text>
+<rect x="260" y="94" width="85" height="32" rx="5" class="fg sg"/>
+<text x="302.5" y="114.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">[4, 6]</text>
+<path d="M221 54L254 103" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M247.97 101.03L254 103L254.44 96.67" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M221 110L254 61" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M254.44 67.33L254 61L247.97 62.97" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="169" class="tg" font-size="14" font-weight="620" text-anchor="middle">求和 AllReduce 后两卡都得到 [4, 6]</text>
+</g>
+</g>
+</svg>

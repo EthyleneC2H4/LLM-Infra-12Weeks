@@ -1,6 +1,6 @@
 <dialog id="recall-card" aria-labelledby="k-title">
   <div class="dialoghead">
-    <b id="k-area"></b>
+    <div class="k-location"><b id="k-area"></b><span id="k-scrolled-title" aria-hidden="true" hidden></span></div>
     <button class="icon-btn" type="button" data-close aria-label="关闭知识卡片">{{ icon('close') }}</button>
   </div>
   <div class="k-body">
@@ -10,9 +10,18 @@
     </div>
     <p id="k-alias"></p>
     <section class="k-recall">
-      <b>先回想</b>
+      <div class="k-invite">
+        <b>先回想</b>
+        <button id="k-zoom" type="button" aria-controls="k-figure" aria-pressed="false">{{ icon('search') }}<span>放大图解</span></button>
+      </div>
       <p id="k-question"></p>
-      <details id="k-reveal"><summary>核对要点</summary><p id="k-answer"></p></details>
+      <div id="k-figure"></div>
+      <p id="k-pan" hidden>左右滑动或按方向键查看全图</p>
+      <details id="k-reveal">
+        <summary aria-controls="k-figure k-answer">看图核对要点</summary>
+        <p id="k-answer"></p>
+        <div id="k-evidence" hidden><span>图中记录</span><div></div></div>
+      </details>
     </section>
     <div class="k-related"><h3>在哪些课用到</h3><a href="#topics">全部标签 {{ icon('arrow') }}</a></div>
     <div id="k-links"></div>
@@ -22,3 +31,6 @@
     </details>
   </div>
 </dialog>
+{% for key, illustration in pictures.items() %}
+<template data-k-image="{{ key }}" id="k-img-{{ key }}">{{ illustration|safe }}</template>
+{% endfor %}

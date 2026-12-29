@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 218" width="720" height="436" role="img" aria-label="在线 softmax。在线归一化时，分子是未归一化的加权和，分母是权重和。两者都用同一基准。 两边都乘 exp(−3) ≈ 0.0498，旧比值不变" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>在线 softmax</title>
+<desc>都乘 exp(2 − 5)。精读的分数已换到以 2 为底的坐标，那里从 2 换到 5 要乘 2 的 −3 次方。沿用旧基准时缩放倍数为 1。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="218" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">在线 softmax</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">GPU 与算子</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<rect x="13" y="9" width="128" height="30" rx="5" class="fb"/>
+<text x="77" y="28.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">旧基准 2</text>
+<path d="M146 24L210 24" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M205.00 27.90L210 24L205.00 20.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="216" y="9" width="131" height="30" rx="5" class="fv"/>
+<text x="281.5" y="28.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">新基准 5</text>
+<rect x="20" y="52" width="81" height="30" rx="5" class="fn"/>
+<text x="60.5" y="71.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">旧分子</text>
+<text x="118" y="73" class="tn" font-size="17" font-weight="560" text-anchor="middle">×</text>
+<path d="M248 67L266 67" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M261.00 70.90L266 67L261.00 63.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="308" y="72" class="tn" font-size="13" font-weight="560" text-anchor="middle">换算分子</text>
+<rect x="20" y="98" width="81" height="30" rx="5" class="fn"/>
+<text x="60.5" y="117.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">旧分母</text>
+<text x="118" y="119" class="tn" font-size="17" font-weight="560" text-anchor="middle">×</text>
+<path d="M248 113L266 113" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M261.00 116.90L266 113L261.00 109.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="308" y="118" class="tn" font-size="13" font-weight="560" text-anchor="middle">换算分母</text>
+<path d="M18 90L242 90" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 145H346"/>
+<g class="kd-after">
+<rect x="136" y="52" width="106" height="30" rx="5" class="fg sg"/>
+<text x="189" y="71.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">exp(2 − 5)</text>
+<rect x="136" y="98" width="106" height="30" rx="5" class="fg sg"/>
+<text x="189" y="117.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">exp(2 − 5)</text>
+<text x="180" y="167" class="tg" font-size="14" font-weight="620" text-anchor="middle">两边都乘 exp(−3) ≈ 0.0498，旧比值不变</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 214" width="720" height="428" role="img" aria-label="通信重叠。前沿精读第 3 讲。第三块在第 13 毫秒才就绪，计算单元第 8 毫秒就已空闲。 取较晚时刻 13 ms，空等 13 − 8 = 5 ms" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>通信重叠</title>
+<desc>所需输入都已到达，计算资源也已空闲，两个条件必须同时满足。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="214" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">通信重叠</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">并行与通信</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<path d="M66 23L66 110" class="line" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="66" y="129" class="tn" font-size="13" font-weight="560" text-anchor="middle">0</text>
+<path d="M100 23L100 110" class="line" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="100" y="129" class="tn" font-size="13" font-weight="560" text-anchor="middle">2</text>
+<path d="M134 23L134 110" class="line" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="134" y="129" class="tn" font-size="13" font-weight="560" text-anchor="middle">4</text>
+<path d="M202 23L202 110" class="line" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="202" y="129" class="tn" font-size="13" font-weight="560" text-anchor="middle">8</text>
+<path d="M287 23L287 110" class="line" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="287" y="129" class="tn" font-size="13" font-weight="560" text-anchor="middle">13</text>
+<path d="M338 23L338 110" class="line" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="338" y="129" class="tn" font-size="13" font-weight="560" text-anchor="middle">16</text>
+<text x="32" y="47" class="tn" font-size="14" font-weight="560" text-anchor="middle">传输</text>
+<rect x="66" y="28" width="32" height="30" rx="5" class="fb"/>
+<text x="82" y="47.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="100" y="28" width="32" height="30" rx="5" class="fb"/>
+<text x="116" y="47.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<rect x="134" y="28" width="151" height="30" rx="5" class="fb"/>
+<text x="209.5" y="47.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<text x="32" y="93" class="tn" font-size="14" font-weight="560" text-anchor="middle">计算</text>
+<rect x="100" y="74" width="49" height="30" rx="5" class="fg"/>
+<text x="124.5" y="93.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">1</text>
+<rect x="151" y="74" width="49" height="30" rx="5" class="fg"/>
+<text x="175.5" y="93.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">2</text>
+<text x="31" y="129" class="tn" font-size="13" font-weight="560" text-anchor="middle">ms</text>
+<path class="line" stroke-width="1" d="M14 141H346"/>
+<g class="kd-after">
+<rect x="202" y="74" width="83" height="30" rx="5" class="fo"/>
+<text x="243.5" y="93.76" class="to" font-size="14" font-weight="560" text-anchor="middle">空等 5</text>
+<rect x="287" y="74" width="49" height="30" rx="5" class="fg"/>
+<text x="311.5" y="93.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">3</text>
+<text x="180" y="163" class="tg" font-size="14" font-weight="620" text-anchor="middle">取较晚时刻 13 ms，空等 13 − 8 = 5 ms</text>
+</g>
+</g>
+</svg>

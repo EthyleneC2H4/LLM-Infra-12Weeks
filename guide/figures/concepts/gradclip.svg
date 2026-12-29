@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 204" width="720" height="408" role="img" aria-label="梯度裁剪。范数上限为 1，比较裁剪前的两个梯度范数和阈值。 0.6 不变，1.6 按比例缩至约 1.0" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>梯度裁剪</title>
+<desc>先看裁剪前的总范数，再和阈值比较。超过阈值时按比例缩小梯度，之后才执行参数更新。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="204" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">梯度裁剪</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">训练优化</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<path d="M219 23L219 118" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="219" y="17" class="to" font-size="13" font-weight="560" text-anchor="middle">阈值 1.0</text>
+<text x="35" y="52" class="tn" font-size="14" font-weight="560" text-anchor="middle">0.6</text>
+<rect x="64" y="37" width="93" height="18" rx="5" class="fb"/>
+<path d="M64 46L157 46" class="sb" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="35" y="102" class="tn" font-size="14" font-weight="560" text-anchor="middle">1.6</text>
+<rect x="64" y="87" width="248" height="18" rx="5" class="fv"/>
+<path d="M64 96L312 96" class="sv" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 131H346"/>
+<g class="kd-after">
+<path d="M64 60L157 60" class="sg" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="65" class="tg" font-size="13" font-weight="560" text-anchor="middle">0.6</text>
+<path d="M64 110L219 110" class="sg" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="242" y="115" class="tg" font-size="13" font-weight="560" text-anchor="middle">1.0</text>
+<text x="180" y="153" class="tg" font-size="14" font-weight="620" text-anchor="middle">0.6 不变，1.6 按比例缩至约 1.0</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 214" width="720" height="428" role="img" aria-label="张量并行。点积沿求和维分为两半。卡 0 对应前两项，卡 1 对应后两项。 2 × 3 + 1 × 4 = 10，两个部分和应相加" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>张量并行</title>
+<desc>每片只提供相同输出位置上的部分和，恢复完整输出要相加。若切的是输出维，合并方式随之改变。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="214" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">张量并行</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">并行与通信</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="32" y="40" class="tn" font-size="14" font-weight="560" text-anchor="middle">卡 0</text>
+<rect x="60" y="20" width="83" height="30" rx="5" class="fb"/>
+<text x="101.5" y="39.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">2 × 3</text>
+<path d="M148 35L166 35" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M161.00 38.90L166 35L161.00 31.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="170" y="20" width="44" height="30" rx="5" class="fb"/>
+<text x="192" y="39.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">6</text>
+<path d="M218 35L251 66" class="sb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M244.69 65.42L251 66L250.03 59.73" class="sb" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32" y="103" class="tn" font-size="14" font-weight="560" text-anchor="middle">卡 1</text>
+<rect x="60" y="83" width="83" height="30" rx="5" class="fv"/>
+<text x="101.5" y="102.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">1 × 4</text>
+<path d="M148 98L166 98" class="sn" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M161.00 101.90L166 98L161.00 94.10" class="sn" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="170" y="83" width="44" height="30" rx="5" class="fv"/>
+<text x="192" y="102.76" class="tv" font-size="14" font-weight="560" text-anchor="middle">4</text>
+<path d="M218 98L251 66" class="sv" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250.13 72.28L251 66L244.70 66.68" class="sv" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 141H346"/>
+<g class="kd-after">
+<rect x="254" y="48" width="91" height="36" rx="5" class="fg sg"/>
+<text x="299.5" y="70.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">6 + 4</text>
+<text x="180" y="163" class="tg" font-size="14" font-weight="620" text-anchor="middle">2 × 3 + 1 × 4 = 10，两个部分和应相加</text>
+</g>
+</g>
+</svg>

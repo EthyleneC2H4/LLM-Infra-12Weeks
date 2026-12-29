@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 209" width="720" height="418" role="img" aria-label="对照实验。同一模型起点的两次训练。横向对照种子、学习率和更新次数。 固定数据顺序和训练配置，只改更新步数" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>对照实验</title>
+<desc>固定起点、数据、顺序、随机种子和学习率。若同时改了多个条件，结果只说明整套配方有差异。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="209" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">对照实验</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">数据与评测</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<text x="118" y="25" class="tn" font-size="14" font-weight="560" text-anchor="middle">种子</text>
+<text x="208" y="25" class="tn" font-size="14" font-weight="560" text-anchor="middle">学习率</text>
+<text x="303" y="25" class="tn" font-size="14" font-weight="560" text-anchor="middle">步数</text>
+<text x="38" y="56" class="tn" font-size="14" font-weight="560" text-anchor="middle">方案甲</text>
+<rect x="80" y="37" width="76" height="30" rx="5" class="fn"/>
+<text x="118" y="56.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">42</text>
+<rect x="163" y="37" width="90" height="30" rx="5" class="fn"/>
+<text x="208" y="56.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">0.003</text>
+<text x="38" y="105" class="tn" font-size="14" font-weight="560" text-anchor="middle">方案乙</text>
+<rect x="80" y="86" width="76" height="30" rx="5" class="fn"/>
+<text x="118" y="105.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">42</text>
+<rect x="163" y="86" width="90" height="30" rx="5" class="fn"/>
+<text x="208" y="105.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">0.003</text>
+<path class="line" stroke-width="1" d="M14 136H346"/>
+<g class="kd-after">
+<rect x="262" y="37" width="82" height="30" rx="5" class="fb sb"/>
+<text x="303" y="56.76" class="tb" font-size="14" font-weight="560" text-anchor="middle">70</text>
+<rect x="262" y="86" width="82" height="30" rx="5" class="fg sg"/>
+<text x="303" y="105.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">140</text>
+<text x="180" y="158" class="tg" font-size="14" font-weight="620" text-anchor="middle">固定数据顺序和训练配置，只改更新步数</text>
+</g>
+</g>
+</svg>

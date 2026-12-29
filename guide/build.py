@@ -14,10 +14,12 @@ from urllib.parse import unquote
 
 from activities import QUESTIONS
 from bs4 import BeautifulSoup, NavigableString
+from concept_art import render_cards
+from concept_art import styles as diagram_styles
 from deepinfer_page import TOPICS, render_deepinfer
 from frontier_page import render_frontier, sync_paper_images
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
-from knowledge import Knowledge
+from knowledge import Knowledge, catalog
 from lesson_links import (
     anchor_sections,
     connect_lessons,
@@ -131,6 +133,12 @@ def read_page(path, files):
             ):
                 files[ref] = local.read_text(encoding="utf-8")
                 a["data-file"] = ref
+                if path == "topics.md" and ref.startswith("examples/"):
+                    if not re.fullmatch(r"L[1-9]\d*", fragment) or int(fragment[1:]) > len(
+                        files[ref].splitlines()
+                    ):
+                        raise ValueError(f"请为图中记录指定有效行号 {href}")
+                    a["data-line"] = fragment[1:]
     for pre in document.find_all("pre"):
         if pre.select_one("code.language-bash"):
             wrap = pre.wrap(document.new_tag("div", attrs={"class": "cmd"}))
@@ -513,10 +521,13 @@ def weekly_page(page, week, next_short, quiz, clips):
     )
 
 
-def build():
+def build(*, check=False):
     files = {}
     docs = {slug: path for slug, (path, _) in DOCUMENTS.items()}
     titles = {slug: title for slug, (_, title) in DOCUMENTS.items()}
+    # Generate the SVG targets before read_page verifies the relative Markdown links.
+    terms = html(MARKDOWN.render((ROOT / docs["topics"]).read_text(encoding="utf-8")))
+    pictures = render_cards(*catalog(terms), check=check)
     source = {slug: read_page(file, files) for slug, file in docs.items()}
     knowledge = Knowledge(source, template)
     clips = parse_clips(source["videos"])
@@ -603,10 +614,13 @@ def build():
             weeks=weeks,
             titles=titles,
             pages=pages,
+            pictures=pictures,
             data=packed,
             font=base64.b64encode((HERE / "fonts/latin.woff2").read_bytes()).decode("ascii"),
             license=(HERE / "fonts/OFL.txt").read_text(encoding="utf-8").strip(),
-            css="\n".join(
+            css=diagram_styles()
+            + "\n"
+            + "\n".join(
                 (HERE / name).read_text(encoding="utf-8")
                 for name in (
                     "style.css",
@@ -642,7 +656,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="仅检查，不覆盖现有指南")
     output = ROOT / "index.html"
     args = parser.parse_args()
-    text = build()
+    text = build(check=args.check)
     sync_paper_images(args.check)
     if args.check:
         if not output.exists() or output.read_text(encoding="utf-8") != text:

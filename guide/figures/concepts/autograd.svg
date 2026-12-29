@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kd" viewBox="0 0 360 197" width="720" height="394" role="img" aria-label="反向传播。同一个标量参数 w 被两条分支使用，反传时收到两个带符号的贡献。 同一参数收到 +3 和 −1，梯度为 +2" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>反向传播</title>
+<desc>两条路径的贡献相加。跨训练步保留的旧梯度也会累加，所以独立更新前要清掉不需要的梯度。</desc>
+<style>.kd .paper{fill:#ffffff}
+.kd .line{stroke:#d8e4e1}
+.kd .tn{fill:#415c58}
+.kd .fn{fill:#eaf0ee}
+.kd .sn{stroke:#79938d}
+.kd .mn{fill:#79938d}
+.kd .tb{fill:#254f85}
+.kd .fb{fill:#e1edff}
+.kd .sb{stroke:#497ab5}
+.kd .mb{fill:#497ab5}
+.kd .tg{fill:#065e50}
+.kd .fg{fill:#d7f2e6}
+.kd .sg{stroke:#13826d}
+.kd .mg{fill:#13826d}
+.kd .to{fill:#8d4119}
+.kd .fo{fill:#ffead8}
+.kd .so{stroke:#c0682c}
+.kd .mo{fill:#c0682c}
+.kd .tv{fill:#654189}
+.kd .fv{fill:#eee6f9}
+.kd .sv{stroke:#8660ac}
+.kd .mv{fill:#8660ac}</style>
+<rect width="360" height="197" rx="10" class="paper"/>
+<text x="14" y="26" class="tg" font-size="17" font-weight="650">反向传播</text>
+<text x="346" y="25" class="tn" font-size="13" text-anchor="end">训练优化</text>
+<path d="M14 38H346" class="line"/>
+<g class="kd-sheet" transform="translate(0 39)">
+<rect x="256" y="42" width="89" height="34" rx="5" class="fn"/>
+<text x="300.5" y="63.76" class="tn" font-size="14" font-weight="560" text-anchor="middle">同一损失</text>
+<rect x="115" y="12" width="110" height="32" rx="5" class="fg"/>
+<text x="170" y="32.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">路径一 · +3</text>
+<path d="M255 57L229 28" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M235.24 29.12L229 28L229.43 34.33" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M112 28L87 57" class="sg" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M87.31 50.67L87 57L93.22 55.76" class="sg" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="115" y="75" width="110" height="32" rx="5" class="fo"/>
+<text x="170" y="95.76" class="to" font-size="14" font-weight="560" text-anchor="middle">路径二 · −1</text>
+<path d="M255 57L229 91" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M228.94 84.66L229 91L235.14 89.40" class="so" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M112 91L87 57" class="so" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M93.10 58.72L87 57L86.82 63.34" class="so" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" stroke-width="1" d="M14 124H346"/>
+<g class="kd-after">
+<rect x="12" y="41" width="72" height="34" rx="5" class="fg sg"/>
+<text x="48" y="62.76" class="tg" font-size="14" font-weight="560" text-anchor="middle">梯度 +2</text>
+<text x="180" y="146" class="tg" font-size="14" font-weight="620" text-anchor="middle">同一参数收到 +3 和 −1，梯度为 +2</text>
+</g>
+</g>
+</svg>
