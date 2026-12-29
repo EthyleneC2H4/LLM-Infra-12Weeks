@@ -16,8 +16,9 @@
   let active = "home",
     editing = null,
     toastTimer;
-  const storageKey = "llminfra.12weeks.v1";
-  const themeKey = "llminfra.theme";
+  const { project, legacy } = data;
+  const storageKey = project.slug + ".progress.v1";
+  const themeKey = project.slug + ".theme";
 
   // Playback happens on the original site. Store only times the learner enters.
   const diWeeks = weeks.filter((w) => w.deepinfer).map((w) => "w" + w.no);
@@ -209,7 +210,9 @@
     return safe;
   }
   function readLatest() {
-    const text = localStorage.getItem(storageKey);
+    // The old record stays intact. The first edit writes to the new namespace.
+    const text =
+      localStorage.getItem(storageKey) ?? localStorage.getItem(legacy.progress);
     return text === null ? empty() : readState(JSON.parse(text));
   }
   function toast(message) {
@@ -295,7 +298,8 @@
   }
   let theme;
   try {
-    theme = localStorage.getItem(themeKey);
+    theme =
+      localStorage.getItem(themeKey) ?? localStorage.getItem(legacy.theme);
   } catch {}
   setTheme(theme ? theme === "dark" : prefersDark.matches);
   get("theme").onclick = () => {
@@ -1325,7 +1329,7 @@
   }
   function exportNotes() {
     const lines = [
-      "# 大模型系统 · 学习周记",
+      "# " + project.name + " · 学习周记",
       "",
       "当前进度 " + get("nprogress").textContent,
       "",
@@ -1505,7 +1509,7 @@
       );
     }
     download(
-      "LLM-Infra-周记.md",
+      project.name + "-周记.md",
       lines.join("\n"),
       "text/markdown;charset=utf-8",
     );
@@ -1519,7 +1523,7 @@
         null,
         2,
       );
-      download("LLM-Infra-学习备份.json", dump, "application/json");
+      download(project.name + "-学习备份.json", dump, "application/json");
       toast("学习记录备份已生成");
     };
   get("restore").onclick = () => get("backup-file").click();
@@ -1528,7 +1532,7 @@
     if (!file) return;
     try {
       const dump = JSON.parse(await file.text());
-      if (dump.format !== storageKey)
+      if (dump.format !== storageKey && dump.format !== legacy.progress)
         throw new Error("文件不是本指南导出的备份");
       const imported = readState(dump.progress, true);
       const count = Object.values(imported.done).filter(Boolean).length;
@@ -1682,7 +1686,10 @@
     const page = one("article:not([hidden])");
     navActive();
     get("crumb").textContent = data.titles[active];
-    document.title = data.titles[active] + " · 大模型系统学习手册";
+    document.title =
+      active === "home"
+        ? project.name + " · " + project.english
+        : data.titles[active] + " · " + project.name;
     get("source").href = data.docs[active];
     let target = place ? get(active + "-" + place) : null;
     if (active === "frontier") {

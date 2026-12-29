@@ -286,6 +286,21 @@ def check_existing_records(page: Page):
             "stops": {"kCc8FmEb1nY_472s": 900},
         },
     }
+    # Simulate a reader returning to the same site after the project was renamed.
+    page.evaluate(
+        """d => {
+          localStorage.setItem(d.format, JSON.stringify(d.progress));
+          localStorage.setItem("llminfra.theme","dark");
+        }""",
+        data,
+    )
+    page.reload()
+    expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    expect(page.locator("#notew01")).to_have_value(data["progress"]["notes"]["w01"])
+    expect(page.locator("#nprogress")).to_have_text("1 / 48")
+    page.evaluate("localStorage.clear()")
+    page.reload()
+    expect(page.locator("#nprogress")).to_have_text("0 / 48")
     page.once("dialog", lambda d: d.accept())
     page.locator("#backup-file").set_input_files(
         {
@@ -310,9 +325,16 @@ def check_existing_records(page: Page):
     page.goto(BOOK + "#home")
     expect(page.locator("#startvideo")).to_have_attribute("href", re.compile("t=1860s$"))
     page.goto(BOOK + "#notebook")
+    with page.expect_download() as notes:
+        page.locator("#notebook .export").click()
+    assert notes.value.suggested_filename == "从词元到集群-周记.md"
+    assert notes.value.path().read_text(encoding="utf8").startswith("# 从词元到集群 · 学习周记")
     with page.expect_download() as dl:
         page.locator("#notebook .backup").click()
-    saved = json.loads(dl.value.path().read_text(encoding="utf8"))["progress"]
+    assert dl.value.suggested_filename == "从词元到集群-学习备份.json"
+    exported = json.loads(dl.value.path().read_text(encoding="utf8"))
+    assert exported["format"] == "token-to-cluster.progress.v1"
+    saved = exported["progress"]
     for k in ["notes", "answers", "done", "seen"]:
         assert data["progress"][k] == saved[k]
     assert saved["stops"]["kCc8FmEb1nY_472s"] == 1860

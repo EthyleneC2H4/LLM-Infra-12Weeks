@@ -20,7 +20,7 @@ def parse_lengths(text):
 
 
 def run():
-    parser = argparse.ArgumentParser(description="大模型系统 · 每周实验。周数可写 1 或 01。")
+    parser = argparse.ArgumentParser(description="从词元到集群 · 每周实验。周数可写 1 或 01。")
     parser.add_argument("week", type=int, choices=range(1, 13))
     parser.add_argument("--tag", default="base", help="本轮报告名，由字母、数字、- 和 _ 组成")
     parser.add_argument(

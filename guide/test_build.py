@@ -241,7 +241,7 @@ class BookChecks(unittest.TestCase):
                 (private / "private.json").write_text(
                     json.dumps({"marker": secret}), encoding="utf-8"
                 )
-            (repo / "LLM-Infra-学习备份.json").write_text(secret, encoding="utf-8")
+            (repo / "从词元到集群-学习备份.json").write_text(secret, encoding="utf-8")
             subprocess.run(cmd, cwd=repo, check=True, capture_output=True)
             built = (repo / "index.html").read_text(encoding="utf-8")
             self.assertIn(change, built)

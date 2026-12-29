@@ -33,6 +33,14 @@ from qwen_page import render_qwen
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+PROJECT = {
+    "name": "从词元到集群",
+    "english": "Token to Cluster",
+    "slug": "token-to-cluster",
+    "subtitle": "大模型系统实作指南",
+}
+# Only used to read progress and preferences saved by previous releases.
+LEGACY = {"progress": "llminfra.12weeks.v1", "theme": "llminfra.theme"}
 TEMPLATES = Environment(
     loader=FileSystemLoader(HERE / "templates"),
     autoescape=True,
@@ -551,7 +559,7 @@ def build(*, check=False):
     next(h for h in home.select("h2") if h.get_text() == "12 周路线").decompose()
     start = next(h for h in home.select("h2") if h.get_text().startswith("先写自己的答案"))
     more = str(start) + "".join(str(sibling) for sibling in start.next_siblings)
-    pages = {"home": template("home", weeks=weeks, more=more)}
+    pages = {"home": template("home", weeks=weeks, more=more, project=PROJECT)}
     pages["topics"] = template(
         "knowledge-index", fields=knowledge.fields, concepts=knowledge.concepts
     )
@@ -593,6 +601,8 @@ def build(*, check=False):
         locate_files(page, slug, files, ROOT)
         pages[slug] = str(page)
     data = {
+        "project": PROJECT,
+        "legacy": LEGACY,
         "titles": titles,
         "docs": docs,
         "weeks": weeks,
@@ -611,6 +621,11 @@ def build(*, check=False):
     return (
         template(
             "shell",
+            project=PROJECT,
+            legacy=LEGACY,
+            favicon=base64.b64encode((HERE / "templates/brand.svg").read_bytes()).decode(
+                "ascii"
+            ),
             weeks=weeks,
             titles=titles,
             pages=pages,

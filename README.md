@@ -1,10 +1,10 @@
-# 大模型训练、推理与 AI Infra
+# 从词元到集群 · Token to Cluster
 
-**12 周中文实作课** · 每周 6–8 小时 · 48 个课次 · 中英文视频 · CPU 核心实验
+**大模型系统实作指南** · 12 周 · 每周 6–8 小时 · 48 个课次 · 中英文视频 · CPU 核心实验
 
-从一次流式请求出发，拆解模型如何选出下一个 token，训练一个小型 Transformer，再把同一份权重接入 SSE 服务。当上下文变长或并发上升时，**用户要等多久，时间花在哪一步？** 最后一周用实测数据回答这个问题。
+从预测下一枚词元（token）开始，训练一个小型 Transformer，再把同一份权重接入流式推理服务。沿途用双进程实验和分片模拟理解集群如何分工。上下文变长、请求变多时，**用户要等多久，时间花在哪一步？** 最后一周用实测数据回答这个问题。
 
-[第 1 周](weeks/01.md) · [课程与教材](resources.md) · [视频课表](videos.md) · [实验手册](labs/README.md) · [题解](solutions/README.md) · [复盘](review.md)
+**[在线学习](https://ethylenec2h4.github.io/token-to-cluster/)** · [下载离线包](https://github.com/EthyleneC2H4/token-to-cluster/archive/refs/heads/main.zip) · [第 1 周](weeks/01.md) · [课程与教材](resources.md) · [视频课表](videos.md) · [实验手册](labs/README.md) · [题解](solutions/README.md) · [复盘](review.md)
 
 **[Qwen 小模型实战 · 4 周](Qwen.md)**　用同一个 Qwen2.5-0.5B-Instruct 从本机推理、HTTP 部署和 KV 复用，做到继续训练、LoRA 监督微调、在线 RLOO 与选做的 DPO。先做[第一条工单](Qwen.md#start)，再按[五组实测](Qwen.md#board)检查模型究竟改对了什么。每周 6–8 小时，主线第 4 周后可插入。普通练习可用 CPU，[租卡](Qwen.md#cloud)是选项。[交互对照页预览](guide/qwen-preview.png)
 
@@ -16,12 +16,13 @@
 
 ## 选择入口
 
-- **打开交互版**　有仓库访问权限时，用 **Code → Download ZIP** 下载并解压，或用下方命令克隆。双击根目录的 [`index.html`](index.html)，选择“开始第一课”。阅读、作答和查看内置样例不需要启动服务器。
+- **打开交互版**　直接[在线阅读](https://ethylenec2h4.github.io/token-to-cluster/)，或下载解压、克隆后双击根目录的 [`index.html`](index.html)，选择“开始第一课”。阅读、作答和查看内置样例不需要启动服务器。
 - **直接在 GitHub 阅读**　从[分词与预测](weeks/01.md)开始，或按阶段进入[后训练](weeks/04.md)、[系统资源估算](weeks/05.md)、[推理和 KV 缓存](weeks/09.md)及[服务压测](weeks/12.md)。
 - **动手跑实验**　按照[环境说明](labs/README.md)准备 Python 和 PyTorch。先写预测，再对照[实测样例](examples/README.md)检查假设。
 
 ```bash
-git clone https://github.com/EthyleneC2H4/LLM-Infra-12Weeks.git
+git clone https://github.com/EthyleneC2H4/token-to-cluster.git
+cd token-to-cluster
 ```
 
 [![交互指南首页显示下一课、12 周进度和分阶段路线](guide/preview.png)](guide/README.md)

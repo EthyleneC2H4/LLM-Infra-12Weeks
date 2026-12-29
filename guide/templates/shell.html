@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>大模型系统 · 12 周学习手册</title>
-  <script>try { const theme=localStorage.getItem('llminfra.theme'); document.documentElement.dataset.theme=theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch {}</script>
+  <title>{{ project.name }} · {{ project.english }}</title>
+  <meta name="description" content="{{ project.name }} · {{ project.english }}，用 12 周实作学习大模型训练、分布式计算与推理服务。">
+  <link rel="canonical" href="https://ethylenec2h4.github.io/{{ project.slug }}/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{{ favicon }}">
+  <script>try { const theme=localStorage.getItem('{{ project.slug }}.theme') ?? localStorage.getItem('{{ legacy.theme }}'); document.documentElement.dataset.theme=theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch {}</script>
   <style>
   /* {{ license|safe }} */
   @font-face{font-family:"Instrument Sans";font-display:swap;font-weight:400 700;src:url("data:font/woff2;base64,{{ font|safe }}") format("woff2")}
@@ -20,9 +23,9 @@
 <div id="wrap">
   <aside id="aside" aria-label="学习目录">
     <div class="branding">
-      <a class="brand" href="#home" aria-label="LLM Infra 学习概览">
-        <span class="brand-mark">{{ icon("stack") }}</span>
-        <span>LLM Infra</span>
+      <a class="brand" href="#home" aria-label="{{ project.name }} · {{ project.english }} 学习概览">
+        <span class="brand-mark" aria-hidden="true">{% include "brand.svg" %}</span>
+        <span>{{ project.english }}</span>
       </a>
       <button class="icon-btn" id="close-nav" aria-label="收起目录">{{ icon('close') }}</button>
     </div>
@@ -76,7 +79,7 @@
       {% endfor %}
     </div>
     <footer><span id="storage-footer">学习记录仅保存在当前浏览器</span>
-      <div><a href="#maintain">使用说明</a><a href="https://github.com/EthyleneC2H4/LLM-Infra-12Weeks" target="_blank" rel="noopener noreferrer">GitHub {{ icon('external') }}</a></div>
+      <div><a href="#maintain">使用说明</a><a href="https://github.com/EthyleneC2H4/{{ project.slug }}" target="_blank" rel="noopener noreferrer">GitHub {{ icon('external') }}</a></div>
     </footer>
   </main>
 </div>
