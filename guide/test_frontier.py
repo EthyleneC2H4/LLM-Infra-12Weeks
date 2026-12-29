@@ -37,7 +37,7 @@ class FrontierReader(unittest.TestCase):
                 unit = self.book.select_one(f'#frontier [data-paper="{topic}"]')
                 self.assertIsNotNone(unit.select_one(f"h2#frontier-{topic} + .knowledge"))
                 self.assertIsNotNone(unit.select_one(f'[data-write="w{week}"][data-entry]'))
-                self.assertIsNotNone(unit.select_one(f'a[href="#w{week}"]'))
+                self.assertIsNotNone(unit.select_one(f'a[href="#w{week}-extra"]'))
                 self.assertIn(len(unit.select("details")), (2, 3))
                 self.assertFalse(unit.select("details[open]"))
                 self.assertEqual(len(unit.select("button[data-scenario]")), 3)
@@ -86,8 +86,10 @@ class FrontierReader(unittest.TestCase):
             section = text.split(f'<a name="{key}"></a>')[1].split("<a name=")[0]
             for path in ("labs/frontier.py", "examples/frontier/cases.json"):
                 with self.subTest(topic=key, path=path):
-                    tag = unit.select_one(f'a[data-file="{path}"]')
-                    self.assertIn(f"({path}#L{tag['data-line']})", section)
+                    tags = unit.select(f'a[data-file="{path}"]')
+                    self.assertEqual(len(tags), 1 if path.endswith(".py") else 4)
+                    for tag in tags:
+                        self.assertIn(f"({path}#L{tag['data-line']})", section)
 
     def test_the_illustrations_and_actual_implementations_are_bundled(self):
         files = self.data["files"]
@@ -102,8 +104,9 @@ class FrontierReader(unittest.TestCase):
         for topic in CASES:
             unit = self.book.select_one(f'[data-paper="{topic}"]')
             with self.subTest(topic=topic):
-                figures = unit.select("figure img")
-                self.assertEqual(len(figures), 2)
+                figures = unit.select(".paper-figure img, .paper-output img")
+                self.assertEqual(len(figures), 4)
+                self.assertEqual(len({img["src"] for img in figures}), 4)
                 for img in figures:
                     self.assertTrue(img["alt"])
                     prefix, raw = img["src"].split(",", 1)
@@ -122,7 +125,7 @@ class FrontierReader(unittest.TestCase):
                 )
                 self.assertIn(f"python3 labs/frontier.py {topic}", unit.get_text())
                 report = unit.select_one(
-                    'a[data-file="examples/frontier/cases.json"][data-line]'
+                    '.paper-all[data-file="examples/frontier/cases.json"][data-line]'
                 )
                 index = int(report["data-line"]) - 1
                 self.assertEqual(
@@ -130,3 +133,66 @@ class FrontierReader(unittest.TestCase):
                 )
                 self.assertEqual(len(unit.select(".paper-output")), len(samples[topic]))
         self.assertFalse(self.book.select('#frontier iframe, #frontier img[src^="http"]'))
+
+    def test_tutorial_joins_the_figure_to_the_source_and_all_three_outputs(self):
+        files = self.data["files"]
+        report = files["examples/frontier/cases.json"]
+        samples = json.loads(report)
+        for key in CASES:
+            unit = self.book.select_one(f'[data-paper="{key}"]')
+            with self.subTest(key=key):
+                self.assertTrue(unit.select_one('.paper-figure a[href*="#page="]'))
+                self.assertTrue(unit.select_one('.paper-reading a[href*="#page="]'))
+                self.assertTrue(unit.select_one('.paper-implementation a[href*="/blob/"]'))
+                lines = unit.select(".paper-function [data-trace-line]")
+                self.assertEqual(len(lines), 3)
+                for i, line in enumerate(lines):
+                    self.assertIn(line.get_text().strip(), files["labs/frontier.py"])
+                    self.assertEqual(
+                        line.has_attr("data-current-line"), line["data-trace-line"] == "0"
+                    )
+                expected = {
+                    "moe": "idle_ms",
+                    "roll": "overhead",
+                    "rag": "same_header",
+                    "pd": "min(",
+                    "fsdp": "aligned",
+                    "fa4": "old_scale",
+                }
+                self.assertIn(
+                    expected[key], unit.select_one('[data-trace-line="2"]').get_text()
+                )
+                buttons = unit.select(".paper-predict [data-guess]")
+                self.assertEqual(len(buttons), 3)
+                self.assertEqual(sum(btn.has_attr("data-correct") for btn in buttons), 1)
+                self.assertLess(
+                    str(unit).index("paper-predict"), str(unit).index("paper-output")
+                )
+                for i, (frame, sample) in enumerate(
+                    zip(unit.select(".paper-output"), samples[key], strict=True), 1
+                ):
+                    self.assertTrue(frame.img["alt"])
+                    link = frame.select_one('a[data-file="examples/frontier/cases.json"]')
+                    index = int(link["data-line"]) - 1
+                    lines = report.splitlines()
+                    self.assertIn('"' + link["data-result"] + '":', lines[index])
+                    owner = next(s for s in reversed(lines[:index]) if '"call":' in s)
+                    self.assertIn(sample["call"], owner)
+                    self.assertIn(f"python3 labs/frontier.py {key} --case {i}", unit.get_text())
+
+    def test_paper_and_teaching_baselines_are_explicit(self):
+        text = (ROOT / "Frontier.md").read_text()
+        for term in (
+            "18.64 ÷ 12.27",
+            "1.52",
+            "3.96 ÷ 3.07",
+            "2.18",
+            "22 ms",
+            "3、5、12",
+            "C6",
+            "16/19",
+            "local_units",
+            "1.1 个百分点",
+        ):
+            self.assertIn(term, text, term)
+            self.assertIn(term, self.book.find(id="frontier").get_text(), term)

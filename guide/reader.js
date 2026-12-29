@@ -788,31 +788,88 @@
       paintPapers();
     };
   }
-  function choosePaper(key) {
+  const paperCases = new Map();
+  function choosePaper(key, condition) {
     const selected = Object.hasOwn(data.papers, key);
     get("paper-map").hidden = selected;
     get("paper-jump").hidden = !selected;
     get("frontier").classList.toggle("reading-paper", selected);
     for (const section of all("[data-paper]"))
       section.hidden = section.dataset.paper !== key;
-    if (selected) get("paper-select").value = key;
+    if (selected) {
+      get("paper-select").value = key;
+      const index = /^[123]$/.test(condition) ? Number(condition) - 1 : 0;
+      paperCases.get(key)(index);
+    }
   }
   get("paper-select").onchange = (e) => follow("#frontier-" + e.target.value);
   for (const exercise of all(".paper-try")) {
     const options = all("[data-scenario]", exercise);
     const outputs = all(".paper-output", exercise);
     const unit = exercise.closest("[data-paper]");
-    for (const [index, button] of options.entries()) {
-      button.onclick = () => {
-        options.forEach((b, i) =>
-          b.setAttribute("aria-pressed", String(i === index)),
-        );
-        outputs.forEach((row, i) => {
-          row.hidden = i !== index;
-        });
-        one(".paper-example-name", unit).textContent = button.textContent;
-        one(".paper-call", unit).textContent = button.dataset.call;
+    const key = unit.dataset.paper;
+    const commands = all("[data-paper-command]", unit);
+    const choices = all("[data-guess]", unit);
+    const feedback = one(".paper-feedback", unit);
+    const solution = Number(one(".paper-predict", unit).dataset.tryCase);
+    const implementation = one(".paper-implementation", unit);
+    const lines = options.map((_, i) =>
+      one('[data-trace-line="' + i + '"]', implementation),
+    );
+    // Keep the chart, result, copied function and command on the same input.
+    function showCase(index, saveLink = false) {
+      for (const [i, option] of options.entries()) {
+        option.setAttribute("aria-pressed", String(i === index));
+        lines[i].toggleAttribute("data-current-line", i === index);
+        outputs[i].hidden = commands[i].hidden = i !== index;
+      }
+      one(".paper-example-name", unit).textContent = one(
+        ".scenario-name",
+        options[index],
+      ).textContent;
+      one(".paper-call", unit).textContent = options[index].dataset.call;
+      one("[data-source-step] code", unit).textContent =
+        lines[index].textContent.trim();
+      if (saveLink) {
+        // A copied URL or a reload should reconstruct this case. Switching inputs
+        // does not add three stops to Back or change any course completion flags.
+        try {
+          const hash = "#frontier-" + key + "-" + (index + 1);
+          history.replaceState(null, "", hash);
+        } catch {
+          /* Some file viewers cannot replace the URL. */
+        }
+      }
+    }
+    paperCases.set(key, showCase);
+    for (const choice of choices) {
+      choice.onclick = () => {
+        for (const other of choices)
+          other.setAttribute("aria-pressed", String(other === choice));
+        const correct = choice.hasAttribute("data-correct");
+        feedback.hidden = false;
+        feedback.textContent =
+          (correct ? "答对了。" : "再想一步。") + choice.dataset.feedback;
+        feedback.classList.toggle("right", correct);
+        if (correct) showCase(solution, true);
       };
+    }
+    one("[data-source-step]", unit).onclick = () => {
+      implementation.open = true;
+      one(".paper-code pre", implementation).scrollLeft = 0;
+      const focus = one("[data-current-line]", implementation);
+      focus.focus({ preventScroll: true });
+      focus.scrollIntoView({
+        block: "center",
+        inline: "nearest",
+        behavior: "instant",
+      });
+    };
+    one("[data-back-case]", unit).onclick = () => {
+      focusAt(one('[data-scenario][aria-pressed="true"]', exercise));
+    };
+    for (const [index, button] of options.entries()) {
+      button.onclick = () => showCase(index, true);
       button.onkeydown = (e) => {
         if (!["ArrowRight", "ArrowLeft", "End", "Home"].includes(e.key)) return;
         e.preventDefault();
@@ -1614,7 +1671,9 @@
   window.addEventListener("resize", observeScroll);
   function go(event) {
     if (event) one("dialog[open]")?.close();
-    const [id, place] = (location.hash.slice(1) || "home").split("-");
+    const [id, place, condition] = (location.hash.slice(1) || "home").split(
+      "-",
+    );
     active = Object.hasOwn(data.titles, id) ? id : "home";
     menu(false, false);
     for (const item of all("[data-page]"))
@@ -1626,11 +1685,23 @@
     get("source").href = data.docs[active];
     let target = place ? get(active + "-" + place) : null;
     if (active === "frontier") {
-      choosePaper(place);
-      if (target) {
+      choosePaper(place, condition);
+      if (Object.hasOwn(data.papers, place)) {
+        const current = data.papers[place];
+        get("crumb").textContent =
+          (mobile.matches ? "" : "前沿系统精读 · ") +
+          current.no +
+          " " +
+          current.name;
         document.title = data.papers[place].paper + " · " + document.title;
         get("source").href = data.docs[active] + "#" + place;
-        target = get("paper-jump");
+        target = /^[123]$/.test(condition)
+          ? one(
+              '[data-paper="' +
+                place +
+                '"] [data-scenario][aria-pressed="true"]',
+            )
+          : get("paper-jump");
       }
     }
     if (target && !page.contains(target)) target = null;
@@ -1984,7 +2055,7 @@
       openPreview(
         a.dataset.file,
         Number(a.dataset.line),
-        a.dataset.field,
+        a.dataset.caption || a.dataset.field,
         a.dataset,
       );
     };

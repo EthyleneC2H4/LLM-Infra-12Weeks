@@ -4,7 +4,7 @@
 
 **从小处开始。** 核心代码使用 Python 和 PyTorch。新环境的依赖清单也装入 NumPy，以便 PyTorch 初始化。程序在 CPU 上运行，不下载数据、不开云资源。第 7 周会启动两个本机进程，第 12 周短暂监听本机回环地址，完成压测后关闭。选修实验单独列在后面。[运行入口](run.py) · [通信代码](systems.py) · [本地服务](service.py)
 
-**[前沿系统精读](../Frontier.md)**　使用标准库，运行 `python3 labs/frontier.py all` 可复算 6 组机制实验。每组有基线、变式和边界条件。[六个函数](frontier.py) · [18 组输出](../examples/frontier/cases.json)
+**[前沿系统精读](../Frontier.md)**　例如 `python3 labs/frontier.py moe --case 3` 只跑第 3 讲的第三组，核对 `idle_ms` 和 `serial_ms`。去掉 `--case 3` 运行本讲三组。`python3 labs/frontier.py all` 用标准库运行全部六讲。[六个函数](frontier.py) · [18 组输出](../examples/frontier/cases.json)
 
 **[Qwen 小模型实战](../Qwen.md)**　第一条命令是 `python3 labs/qwen_lab.py check`。从[环境准备](../Qwen.md#start)开始。先看[工单与奖励](qwen_practice/task.py)，接着读[推理与采样](qwen_practice/engine.py)、[训练循环](qwen_practice/train.py)和[本机服务](qwen_practice/service.py)。使用[独立依赖](qwen-requirements.txt)，结果保存在 `results/qwen/`。
 

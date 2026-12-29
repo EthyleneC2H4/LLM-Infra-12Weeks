@@ -2,6 +2,6 @@
 <div class="paper-end">
   <label class="check"><input type="checkbox" data-frontier-check="{{ key }}"><span>能解释收益和适用条件</span></label>
   <a class="primary" href="#frontier{% if following %}-{{ following }}{% endif %}">
-    {{ "下一讲" if following else "回到总图" }} {{ icon('arrow') }}
+    {{ ("下一讲 · " ~ next_title) if following else "回到总图" }} {{ icon('arrow') }}
   </a>
 </div>

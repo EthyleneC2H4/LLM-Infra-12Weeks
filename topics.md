@@ -67,7 +67,7 @@
 | <a name="intensity"></a>**算术强度** | arithmetic intensity / Roofline / FLOPs | 同样的计算量，读写字节数减半，算术强度怎么变？ | 算术强度是运算量除以读写量，因此会翻倍。实际速度还取决于机器的带宽与算力上限。 | [W05](weeks/05.md) |
 | <a name="cuda"></a>**CUDA 线程块** | thread block / grid / 访存边界 | 1,003 个元素，每块 128 个线程，最后一块有多少个无效线程？ | 需要 8 块，共 1,024 个线程。尾部 21 个线程必须在读写前检查下标。 | [W05](weeks/05.md) |
 | <a name="tile"></a>**矩阵分块** | tiling / tile / 共享内存 | 一块数据搬到更近的存储以后，靠什么节省访存？ | 让多个计算重复用这块数据，减少反复读取。块太大也可能占满片上资源，收益要实测。 | [W06](weeks/06.md) |
-| <a name="softmax"></a>**在线 softmax** | online softmax / 数值稳定性 / 归一化 | 新块把最大分数从 2 提高到 5，旧的分子和分母要乘什么？ | 都要乘 exp(2 − 5)，把之前积累的量换到新基准上，才能和新块合并。 | [W06](weeks/06.md) |
+| <a name="softmax"></a>**在线 softmax** | online softmax / 数值稳定性 / 归一化 | 用自然指数，基准从 2 换到 5，旧的分子和分母要乘什么？ | 都乘 exp(2 − 5)。精读的分数已换到以 2 为底的坐标，那里从 2 换到 5 要乘 2 的 −3 次方。沿用旧基准时缩放倍数为 1。 | [W06](weeks/06.md) · [FlashAttention-4](Frontier.md#fa4) |
 | <a name="flash"></a>**FlashAttention** | 分块注意力 / IO-aware attention | 没有存完整注意力分数矩阵，哪些量还要跨块保留？ | 逐行保留运行最大值、归一化分母和加权输出的累积信息。主要省去中间矩阵的读写与存储。 | [W06](weeks/06.md) |
 | <a name="profile"></a>**性能剖析** | profiling / Profiler / 预热 / 计时 | 一次调用变慢，怎样区分初始化、拷贝和算子耗时？ | 把第一次执行与预热后的多次执行分开，说明是否含拷贝，并在异步设备上对齐计时边界。 | [W05](weeks/05.md) · [W06](weeks/06.md) |
 | <a name="compile"></a>**算子编译** | torch.compile / Triton / 融合 | 为什么首次编译的用时不代表稳态速度？ | 第一次可能要捕获计算并生成内核。单独记录编译成本，再比较固定输入下预热后的执行时间。 | [W06](weeks/06.md) |

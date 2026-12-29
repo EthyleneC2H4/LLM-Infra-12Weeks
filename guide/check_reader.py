@@ -263,6 +263,7 @@ def main() -> None:
             check_knowledge.check_label_search,
             check_frontier.check_frontier,
             check_frontier.check_paper_links,
+            check_frontier.check_paper_prediction,
         ):
             context = browser.new_context(locale="zh-CN", reduced_motion="reduce")
             context.route(re.compile(r"^https?://"), lambda route: route.abort())

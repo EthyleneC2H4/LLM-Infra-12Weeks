@@ -6,6 +6,8 @@
       "threshold": 0,
       "anchor": 5,
       "old_scale": 0.125,
+      "weight": 1.0,
+      "denominator": 1.1875,
       "probability": 0.8421052631578947
     },
     {
@@ -14,6 +16,8 @@
       "threshold": 8,
       "anchor": 2,
       "old_scale": 1.0,
+      "weight": 8.0,
+      "denominator": 9.5,
       "probability": 0.8421052631578947
     },
     {
@@ -22,6 +26,8 @@
       "threshold": 8,
       "anchor": 11,
       "old_scale": 0.001953125,
+      "weight": 1.0,
+      "denominator": 1.0029296875,
       "probability": 0.997078870496592
     }
   ],
@@ -31,6 +37,7 @@
       "order": "ACB",
       "block": 4,
       "edge": 10,
+      "b_start": 8,
       "b_parts": [
         2,
         10
@@ -42,6 +49,7 @@
       "order": "ABC",
       "block": 4,
       "edge": 10,
+      "b_start": 6,
       "b_parts": [
         4,
         8
@@ -53,6 +61,7 @@
       "order": "ABC",
       "block": 6,
       "edge": 10,
+      "b_start": 6,
       "b_parts": [
         4,
         8
@@ -79,6 +88,8 @@
         9,
         12
       ],
+      "idle_ms": 0,
+      "serial_ms": 15,
       "finish": 15
     },
     {
@@ -99,6 +110,8 @@
         5,
         8
       ],
+      "idle_ms": 0,
+      "serial_ms": 15,
       "finish": 11
     },
     {
@@ -119,51 +132,33 @@
         5,
         13
       ],
+      "idle_ms": 5,
+      "serial_ms": 22,
       "finish": 16
     }
   ],
   "roll": [
     {
       "call": "tail_batches(grouped=False, overhead=0)",
-      "accepted": [
-        [
-          0,
-          1,
-          2
-        ],
-        [
-          3,
-          4,
-          5
-        ],
-        [
-          6,
-          7,
-          8
-        ],
-        [
-          9,
-          10,
-          11
-        ]
-      ],
-      "restarted": [],
-      "barriers": [
-        4,
+      "durations": [
+        2,
+        3,
         12,
+        4,
         11,
+        5,
+        3,
+        4,
+        4,
+        5,
+        6,
         10
       ],
-      "overhead": 0,
-      "total": 37
-    },
-    {
-      "call": "tail_batches(grouped=True, overhead=0)",
       "accepted": [
         [
-          0,
           1,
-          2
+          2,
+          3
         ],
         [
           4,
@@ -171,14 +166,62 @@
           6
         ],
         [
+          7,
           8,
+          9
+        ],
+        [
+          10,
+          11,
+          12
+        ]
+      ],
+      "restarted": [],
+      "barriers": [
+        12,
+        11,
+        4,
+        10
+      ],
+      "overhead": 0,
+      "total": 37
+    },
+    {
+      "call": "tail_batches(grouped=True, overhead=0)",
+      "durations": [
+        2,
+        3,
+        12,
+        4,
+        11,
+        5,
+        3,
+        4,
+        4,
+        5,
+        6,
+        10
+      ],
+      "accepted": [
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          7,
+          8,
+          6
+        ],
+        [
           9,
-          10
+          10,
+          11
         ],
         [
           3,
-          7,
-          11
+          5,
+          12
         ]
       ],
       "restarted": [
@@ -197,26 +240,40 @@
     },
     {
       "call": "tail_batches(grouped=True, overhead=12)",
+      "durations": [
+        2,
+        3,
+        12,
+        4,
+        11,
+        5,
+        3,
+        4,
+        4,
+        5,
+        6,
+        10
+      ],
       "accepted": [
         [
-          0,
           1,
-          2
+          2,
+          4
         ],
         [
-          4,
-          5,
+          7,
+          8,
           6
         ],
         [
-          8,
           9,
-          10
+          10,
+          11
         ],
         [
           3,
-          7,
-          11
+          5,
+          12
         ]
       ],
       "restarted": [
@@ -240,6 +297,7 @@
       "order": "BAD",
       "priority": "BAD",
       "same_header": true,
+      "prefix": "",
       "hit": 0,
       "hint": 0,
       "uncached": 2500
@@ -249,6 +307,7 @@
       "order": "ABD",
       "priority": "BAD",
       "same_header": true,
+      "prefix": "AB",
       "hit": 2000,
       "hint": 20,
       "uncached": 520
@@ -258,6 +317,7 @@
       "order": "ABD",
       "priority": "BAD",
       "same_header": false,
+      "prefix": "",
       "hit": 0,
       "hint": 20,
       "uncached": 2520

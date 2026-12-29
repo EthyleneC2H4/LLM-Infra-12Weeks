@@ -45,19 +45,36 @@ def check_frontier(page: Page):
         current.locator("details").first.locator("summary").click()
         expect(current.locator("details[open]")).to_contain_text("工程落点")
         current.locator("details").nth(1).locator("summary").click()
-        for button in options.all():
+        for j, button in enumerate(options.all(), 1):
             button.click()
             expect(current.locator(".paper-call")).to_have_text(
                 button.get_attribute("data-call")
             )
-            expect(current.locator(".paper-example-name")).to_have_text(button.inner_text())
+            expect(current.locator(".paper-example-name")).to_have_text(
+                button.locator(".scenario-name").inner_text()
+            )
             demo = copied(page, f'[data-paper="{key}"] .paper-code .copy')
             assert demo.startswith("def " + fn + "(")
             assert demo.endswith("\n\n" + button.get_attribute("data-call"))
-        current.locator('[data-file="labs/frontier.py"]').click()
+            single = copied(page, f'[data-paper="{key}"] .cmd:visible .copy')
+            assert single.endswith(f"labs/frontier.py {key} --case {j}")
+            expect(current.locator(".paper-output img:visible")).to_have_count(1)
+            pivot = current.locator(".paper-function [data-current-line]")
+            expect(pivot).to_have_attribute("data-trace-line", str(j - 1))
+            expect(current.locator("[data-source-step] code")).to_have_text(
+                pivot.text_content().strip()
+            )
+            report = current.locator(".paper-output:visible [data-result]")
+            report.click()
+            expect(page.locator("#previewbody mark")).to_contain_text(
+                '"' + report.get_attribute("data-result") + '"'
+            )
+            expect(page.locator("#preview-context")).to_contain_text(f"第 {j} 组")
+            page.keyboard.press("Escape")
+        current.locator('.paper-implementation [data-file="labs/frontier.py"]').click()
         expect(page.locator("#previewbody mark")).to_contain_text("def " + fn)
         page.keyboard.press("Escape")
-        current.locator('[data-file="examples/frontier/cases.json"]').click()
+        current.locator(".paper-all").click()
         expect(page.locator("#previewbody mark")).to_contain_text('"' + key + '"')
         page.keyboard.press("Escape")
         if i == 0:
@@ -150,7 +167,51 @@ def check_paper_links(page: Page):
     page.goto(BOOK + "#topics-rag")
     page.locator('#k-links a[href="#frontier-rag"]').click()
     expect(page.locator("#frontier-rag")).to_be_in_viewport()
-    page.locator('[data-paper="rag"] a[href="#w11"]').click()
-    page.locator("#w11-extra > summary").click()
+    page.locator('[data-paper="rag"] a[href="#w11-extra"]').click()
+    expect(page.locator("#w11-extra > summary")).to_be_in_viewport()
     page.locator('#w11 a[href="#frontier-rag"]').click()
     expect(page.locator("#frontier-rag")).to_be_in_viewport()
+
+
+def check_paper_prediction(page: Page):
+    """Follow each prediction through its calculation, traceable line and retry."""
+    page.set_viewport_size({"width": 320, "height": 740})
+    for key, case, answer in (
+        ("fa4", 2, "不变"),
+        ("fsdp", 3, "B1"),
+        ("moe", 3, "5 ms"),
+        ("roll", 3, "固定"),
+        ("rag", 3, "2,520"),
+        ("pd", 3, "8 条"),
+    ):
+        page.goto(BOOK + "#frontier-" + key)
+        unit = page.locator(f'[data-paper="{key}"]')
+        judge = unit.locator('.paper-predict [role="status"]')
+        expect(judge).to_be_hidden()
+        unit.locator("[data-guess]:not([data-correct])").first.click()
+        expect(judge).to_be_visible()
+        expect(judge).to_contain_text("再想")
+        right = unit.locator("[data-correct]")
+        expect(right).to_contain_text(answer)
+        right.click()
+        expect(judge).to_contain_text("答对")
+        expect(unit.locator('[data-scenario][aria-pressed="true"]')).to_have_attribute(
+            "data-scenario", str(case - 1)
+        )
+        picture = unit.locator(".paper-output:visible img").get_attribute("alt")
+        unit.locator("[data-source-step]").click()
+        expect(unit.locator(".paper-function [data-current-line]")).to_be_in_viewport()
+        expect(unit.locator(".paper-function [data-current-line]")).to_be_focused()
+        assert unit.locator(".paper-function [data-current-line]").evaluate(
+            """line => {
+              const r = line.getBoundingClientRect(), pre = line.closest('pre').getBoundingClientRect();
+              return r.left >= pre.left && r.right <= pre.right;
+            }"""
+        ), key
+        unit.locator("[data-back-case]").click()
+        expect(unit.locator('[data-scenario][aria-pressed="true"]')).to_be_in_viewport()
+        page.reload()
+        expect(unit.locator(".paper-output:visible img")).to_have_attribute("alt", picture)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    expect(page.locator("#paper-progress")).to_contain_text("0 / 6")
+    expect(page.locator("#nprogress")).to_have_text("0 / 48")

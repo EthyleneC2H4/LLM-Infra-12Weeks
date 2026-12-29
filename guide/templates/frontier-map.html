@@ -2,10 +2,10 @@
 <section id="paper-map" aria-label="前沿系统架构总图">
   <p class="paper-intro">{{ intro|safe }}</p>
   <div class="paper-toolbar">
-    <span><b id="paper-progress" role="status">已读 0 / 6</b> · 选读约 2 小时</span>
+    <span><b id="paper-progress" role="status">已读 0 / 6</b> · 每讲 20 分钟</span>
     <a id="paper-resume" href="#frontier-fa4"><span>从第一讲开始</span>{{ icon('arrow') }}</a>
   </div>
-  <p class="paper-direction">点图中编号或问题进入对应一讲。选读进度单独保存。</p>
+  <p class="paper-direction">按编号学习，或点感兴趣的问题选读。箭头表示数据流向，W 表示主课周次。</p>
   <nav aria-label="按系统环节选一讲">
     {% for name,keys in lanes %}
     <section class="paper-lane">
@@ -31,7 +31,7 @@
     </section>
     {% endfor %}
   </nav>
-  <p class="tiny">{{ note }}</p>
+  <p class="tiny">六讲共约 2 小时，进度单独记录。{{ note }}</p>
 </section>
 <nav id="paper-jump" class="paper-toolbar" aria-label="切换前沿论文" tabindex="-1" hidden>
   <a href="#frontier">{{ icon('back') }}系统总图</a>

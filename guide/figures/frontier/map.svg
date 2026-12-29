@@ -20,7 +20,7 @@
     <path d="M211 110L192 110" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
     <path d="M197 106l-5 4 5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     <rect data-lesson="fsdp" x="12" y="92" width="176" height="35" rx="7" fill="#ece4f6"/>
-    <text x="100" y="114.6" font-size="15" font-weight="620" fill="#63448b" text-anchor="middle">02  优化器分片</text>
+    <text x="100" y="114.6" font-size="15" font-weight="620" fill="#63448b" text-anchor="middle">02  参数分片与更新</text>
     <path d="M44 90L44 70" stroke="#63448b" fill="none" stroke-linecap="round" stroke-width="1.5"/>
     <path d="M44 70L143 70" stroke="#63448b" fill="none" stroke-linecap="round" stroke-width="1.5"/>
     <path d="M143 70L143 54" stroke="#63448b" fill="none" stroke-linecap="round" stroke-width="1.5"/>

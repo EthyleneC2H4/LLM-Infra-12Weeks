@@ -1,18 +1,35 @@
+{% from 'icons.html' import icon %}
+<section class="paper-predict" data-try-case="{{ case }}" aria-labelledby="guess-{{ key }}">
+  <p id="guess-{{ key }}">{{ question|safe }}</p>
+  <div role="group" aria-label="预测结果，可直接跳到下方实验">
+    {% for option,feedback in guesses %}
+    <button type="button" data-guess data-feedback="{{ feedback }}" aria-pressed="false"{% if loop.index0 == correct %} data-correct{% endif %}>{{ option }}</button>
+    {% endfor %}
+  </div>
+  <p class="paper-feedback" role="status" hidden></p>
+</section>
 <section class="paper-try" aria-label="切换教学条件">
   <div class="paper-caption"><b>换个条件</b><span>教学算例 · 不代表 GPU 实测</span></div>
-  <div role="group" aria-label="选择对照条件">
-    {% for label,values,clue,call in frames %}
-    <button type="button" data-scenario="{{ loop.index0 }}" data-call="{{ call }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="case-{{ key }}-{{ loop.index }}">{{ label }}</button>
+  <div role="group" aria-label="三组对照，可用左右键切换">
+    {% for f in frames %}
+    <button type="button" data-scenario="{{ loop.index0 }}" data-call="{{ f.call }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="case-{{ key }}-{{ loop.index }}"><span aria-hidden="true">{{ loop.index }}</span><span class="scenario-name">{{ f.label }}</span></button>
     {% endfor %}
   </div>
   <div aria-live="polite" aria-atomic="true">
-    {% for label,values,clue,call in frames %}
+    {% for f in frames %}
     <div class="paper-output" id="case-{{ key }}-{{ loop.index }}" {% if not loop.first %}hidden{% endif %}>
-      <dl>
-        {% for field,value in values %}<div><dt>{{ field }}</dt><dd>{{ value }}</dd></div>{% endfor %}
-      </dl>
-      <p>{{ clue }}</p>
+      <img src="{{ f.img.src }}" alt="{{ f.img.alt }}" width="356" height="188">
+      <div class="paper-values">
+        <dl>
+          {% for field,value in f.metrics %}<div><dt>{{ field }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+        </dl>
+        <p>{{ f.clue }}</p>
+        <a class="paper-result" href="{{ report }}" data-line="{{ f.line }}" data-result="{{ f.field }}" data-caption="第 {{ loop.index }} 组 · {{ f.label }} · {{ f.field }}">{{ icon('folder') }}核对第 {{ loop.index }} 组 · <code>{{ f.field }}</code></a>
+      </div>
     </div>
     {% endfor %}
   </div>
+  <button type="button" data-source-step>
+    <code>{{ statement }}</code><span>定位关键行 {{ icon("right") }}</span>
+  </button>
 </section>

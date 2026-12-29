@@ -1,68 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 226" width="724" height="226" role="img">
-  <title>ContextPilot 检索文档的排列与连续前缀命中</title>
-  <svg x="0" y="0" width="356" height="226" viewBox="0 0 356 226" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
-    <title>历史为 ABC，本次为 BAD。文档虽重叠，却没有相同的文档前缀。</title>
-    <rect x="0" y="0" width="356" height="226" rx="14" fill="#f4f7f6"/>
-    <text x="17" y="28" font-size="17" font-weight="650" fill="#132f2c" text-anchor="start">直接拼接 · 首块就不同</text>
-    <text x="17" y="50" font-size="13" font-weight="460" fill="#506962" text-anchor="start">假设系统提示相同，只数文档部分</text>
-    <text x="16" y="91" font-size="14" font-weight="550" fill="#506962" text-anchor="start">历史</text>
-    <rect x="68" y="67" width="61" height="36" rx="7" fill="#e3ebe8"/>
-    <text x="98.5" y="90.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">A</text>
-    <rect x="135" y="67" width="61" height="36" rx="7" fill="#e3ebe8"/>
-    <text x="165.5" y="90.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">B</text>
-    <rect x="202" y="67" width="61" height="36" rx="7" fill="#e3ebe8"/>
-    <text x="232.5" y="90.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">C</text>
-    <path d="M271 85L288 85" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
-    <path d="M283 81l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="294" y="67" width="46" height="36" rx="7" fill="#e1ebf9"/>
-    <text x="317" y="90.1" font-size="15" font-weight="620" fill="#375687" text-anchor="middle">问</text>
-    <text x="16" y="144" font-size="14" font-weight="550" fill="#506962" text-anchor="start">本次</text>
-    <rect x="68" y="120" width="61" height="36" rx="7" fill="#e3ebe8"/>
-    <text x="98.5" y="143.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">B</text>
-    <rect x="135" y="120" width="61" height="36" rx="7" fill="#e3ebe8"/>
-    <text x="165.5" y="143.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">A</text>
-    <rect x="202" y="120" width="61" height="36" rx="7" fill="#e3ebe8"/>
-    <text x="232.5" y="143.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">D</text>
-    <path d="M271 138L288 138" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
-    <path d="M283 134l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="294" y="120" width="46" height="36" rx="7" fill="#e1ebf9"/>
-    <text x="317" y="143.1" font-size="15" font-weight="620" fill="#375687" text-anchor="middle">问</text>
-    <path d="M98 104L98 118" stroke="#97451c" fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 3"/>
-    <path d="M17 184L339 184" stroke="#d2dfdb" fill="none" stroke-linecap="round" stroke-width="1"/>
-    <text x="178" y="209" font-size="14" font-weight="600" fill="#97451c" text-anchor="middle">A 和 B 都出现过 · 命中 0 枚 token</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 188" width="724" height="188" role="img">
+  <title>C1 的文档依次为 A、B、C。C6 从 B、A、D 调整成 A、B、D，原始排名附在共享前缀之后。 第二组算例。本次输入顺序 ABD，命中 2000 枚文档 token，排名说明 20 枚，待算 520 枚。</title>
+  <svg xmlns="http://www.w3.org/2000/svg" x="0" width="356" height="188" viewBox="0 0 356 188" role="img" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <title>C1 的文档依次为 A、B、C。C6 从 B、A、D 调整成 A、B、D，原始排名附在共享前缀之后。</title>
+    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f4f7f6"/>
+    <text x="16" y="26" fill="#16312d" font-size="16" font-weight="650" text-anchor="start">图 5 的 C6 · 排名与输入次序分开</text>
+    <text x="17" y="59" fill="#4c665f" font-size="14" font-weight="560" text-anchor="start">历史 C1</text>
+    <rect x="100" y="40" width="73" height="27" rx="5" fill="#d5eee4"/>
+    <text x="136.5" y="58.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">1 · A</text>
+    <rect x="180" y="40" width="73" height="27" rx="5" fill="#d5eee4"/>
+    <text x="216.5" y="58.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">2 · B</text>
+    <rect x="260" y="40" width="73" height="27" rx="5" fill="#e0ebf9"/>
+    <text x="296.5" y="58.5" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">3 · C</text>
+    <text x="17" y="96" fill="#4c665f" font-size="14" font-weight="560" text-anchor="start">检索 C6</text>
+    <rect x="100" y="77" width="73" height="27" rx="5" fill="#e0ebf9"/>
+    <text x="136.5" y="95.5" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">2 · B</text>
+    <rect x="180" y="77" width="73" height="27" rx="5" fill="#e0ebf9"/>
+    <text x="216.5" y="95.5" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">1 · A</text>
+    <rect x="260" y="77" width="73" height="27" rx="5" fill="#e0ebf9"/>
+    <text x="296.5" y="95.5" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">4 · D</text>
+    <text x="17" y="133" fill="#4c665f" font-size="14" font-weight="560" text-anchor="start">重排 C6</text>
+    <rect x="100" y="114" width="73" height="27" rx="5" fill="#d5eee4"/>
+    <text x="136.5" y="132.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">1 · A</text>
+    <rect x="180" y="114" width="73" height="27" rx="5" fill="#d5eee4"/>
+    <text x="216.5" y="132.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">2 · B</text>
+    <rect x="260" y="114" width="73" height="27" rx="5" fill="#e0ebf9"/>
+    <text x="296.5" y="132.5" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">4 · D</text>
+    <path d="M16 151L340 151" stroke="#c9ddd6" stroke-width="1.6" fill="none"/>
+    <text x="178" y="174" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">仍用 B → A → D 说明原排名</text>
   </svg>
-  <svg x="368" y="0" width="356" height="226" viewBox="0 0 356 226" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
-    <title>把 BAD 调整成 ABD 以复用 AB，另附原排名 B、A、D。</title>
-    <rect x="0" y="0" width="356" height="226" rx="14" fill="#f4f7f6"/>
-    <text x="17" y="28" font-size="17" font-weight="650" fill="#132f2c" text-anchor="start">对齐前缀 · 保留检索优先级</text>
-    <text x="17" y="50" font-size="13" font-weight="460" fill="#506962" text-anchor="start">检索排名 B → A → D 作为提示附在后面</text>
-    <text x="16" y="91" font-size="14" font-weight="550" fill="#506962" text-anchor="start">历史</text>
-    <rect x="68" y="67" width="61" height="36" rx="7" fill="#d6eee5"/>
-    <text x="98.5" y="90.44" font-size="16" font-weight="620" fill="#076557" text-anchor="middle">A</text>
-    <rect x="135" y="67" width="61" height="36" rx="7" fill="#d6eee5"/>
-    <text x="165.5" y="90.44" font-size="16" font-weight="620" fill="#076557" text-anchor="middle">B</text>
-    <rect x="202" y="67" width="61" height="36" rx="7" fill="#e3ebe8"/>
-    <text x="232.5" y="90.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">C</text>
-    <path d="M271 85L288 85" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
-    <path d="M283 81l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="294" y="67" width="46" height="36" rx="7" fill="#e1ebf9"/>
-    <text x="317" y="90.1" font-size="15" font-weight="620" fill="#375687" text-anchor="middle">问</text>
-    <path d="M98 104L98 118" stroke="#076557" fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 3"/>
-    <path d="M165 104L165 118" stroke="#076557" fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 3"/>
-    <text x="16" y="144" font-size="14" font-weight="550" fill="#506962" text-anchor="start">本次</text>
-    <rect x="68" y="120" width="61" height="36" rx="7" fill="#d6eee5"/>
-    <text x="98.5" y="143.44" font-size="16" font-weight="620" fill="#076557" text-anchor="middle">A</text>
-    <rect x="135" y="120" width="61" height="36" rx="7" fill="#d6eee5"/>
-    <text x="165.5" y="143.44" font-size="16" font-weight="620" fill="#076557" text-anchor="middle">B</text>
-    <rect x="202" y="120" width="61" height="36" rx="7" fill="#e3ebe8"/>
-    <text x="232.5" y="143.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">D</text>
-    <path d="M271 138L288 138" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
-    <path d="M283 134l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="294" y="120" width="46" height="36" rx="7" fill="#e1ebf9"/>
-    <text x="317" y="143.1" font-size="15" font-weight="620" fill="#375687" text-anchor="middle">问</text>
-    <path d="M98 104L98 118" stroke="#076557" fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 3"/>
-    <path d="M165 104L165 118" stroke="#076557" fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 3"/>
-    <path d="M17 184L339 184" stroke="#d2dfdb" fill="none" stroke-linecap="round" stroke-width="1"/>
-    <text x="178" y="209" font-size="14" font-weight="600" fill="#076557" text-anchor="middle">命中 A 和 B · 共 2,000 枚 token</text>
+  <svg xmlns="http://www.w3.org/2000/svg" x="368" width="356" height="188" viewBox="0 0 356 188" role="img" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <title>本次输入顺序 ABD，命中 2000 枚文档 token，排名说明 20 枚，待算 520 枚。</title>
+    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f4f7f6"/>
+    <text x="16" y="26" fill="#16312d" font-size="16" font-weight="650" text-anchor="start">从开头连续匹配　·　提示相同</text>
+    <text x="31" y="62" fill="#4c665f" font-size="14" font-weight="560" text-anchor="middle">历史</text>
+    <rect x="55" y="42" width="83" height="32" rx="5" fill="#e0ebf9"/>
+    <text x="96.5" y="63" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">原提示</text>
+    <rect x="146" y="42" width="60" height="32" rx="5" fill="#d5eee4"/>
+    <text x="176" y="63" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">A</text>
+    <path d="M176 76L176 102" stroke="#076557" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
+    <rect x="212" y="42" width="60" height="32" rx="5" fill="#d5eee4"/>
+    <text x="242" y="63" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">B</text>
+    <path d="M242 76L242 102" stroke="#076557" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
+    <rect x="278" y="42" width="60" height="32" rx="5" fill="#e3ebe9"/>
+    <text x="308" y="63" fill="#4c665f" font-size="14" font-weight="560" text-anchor="middle">C</text>
+    <text x="31" y="124" fill="#4c665f" font-size="14" font-weight="560" text-anchor="middle">本次</text>
+    <rect x="55" y="104" width="83" height="32" rx="5" fill="#e0ebf9"/>
+    <text x="96.5" y="125" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">原提示</text>
+    <rect x="146" y="104" width="60" height="32" rx="5" fill="#d5eee4"/>
+    <text x="176" y="125" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">A</text>
+    <rect x="212" y="104" width="60" height="32" rx="5" fill="#d5eee4"/>
+    <text x="242" y="125" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">B</text>
+    <rect x="278" y="104" width="60" height="32" rx="5" fill="#e3ebe9"/>
+    <text x="308" y="125" fill="#4c665f" font-size="14" font-weight="560" text-anchor="middle">D</text>
+    <path d="M16 151L340 151" stroke="#c9ddd6" stroke-width="1.6" fill="none"/>
+    <text x="178" y="174" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">2,000 枚命中　·　排名说明另加 20 枚</text>
   </svg>
 </svg>

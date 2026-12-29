@@ -1,8 +1,8 @@
 {% from 'icons.html' import icon %}
 <div class="inline-source paper-code">
-  <div class="sourcebar"><span>教学实现 · <span class="paper-example-name">{{ label }}</span></span><button type="button" class="copy">{{ icon("copy") }}<span>复制示例</span></button></div>
-  <pre aria-label="含当前条件的 Python 示例，可横向滚动"><code class="language-python"><span class="paper-function">{{ code|safe }}</span>
+  <div class="sourcebar"><span>教学实现 · <span class="paper-example-name">{{ first.label }}</span></span><button type="button" class="copy">{{ icon("copy") }}<span>复制示例</span></button></div>
+  <pre aria-label="含当前条件的 Python 示例，底色标出关键语句"><code class="language-python"><span class="paper-function">{{ code|safe }}</span>
 
-<span class="paper-call">{{ call }}</span></code></pre>
+<span class="paper-call">{{ first.call }}</span></code></pre>
 </div>
-<p class="tiny">复制示例可单独试算当前条件。用下方命令可在终端一次运行三组对照。</p>
+<p class="tiny">复制示例可在空白 Python 文件中运行。用终端复算当前组，去掉 <code>--case</code> 和编号可运行全部三组。</p>

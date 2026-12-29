@@ -1,6 +1,6 @@
 """六个论文机制的纸笔实验。只用标准库，不加载引擎。输入和时间均为教学设定。
 
-在学习包根目录运行 python3 labs/frontier.py all，也可只选 fa4、fsdp、moe、roll、rag、pd。
+在学习包根目录运行 python3 labs/frontier.py all，或用 python3 labs/frontier.py moe --case 3 只看一组。
 论文图号、固定版本的上游代码以及省略的环节见 Frontier.md。
 """
 
@@ -17,12 +17,15 @@ def rescale(score, threshold):
     anchor = score if score - old > threshold else old
     old_scale = 2.0 ** (old - anchor)
     weight = 2.0 ** (score - anchor)
-    probability = weight / (old_sum * old_scale + weight)
+    denominator = old_sum * old_scale + weight
+    probability = weight / denominator
     return {
         "score": score,
         "threshold": threshold,
         "anchor": anchor,
         "old_scale": old_scale,
+        "weight": weight,
+        "denominator": denominator,
         "probability": probability,
     }
 
@@ -33,19 +36,25 @@ def shard(order, block):
     if sorted(order) != sorted(sizes) or block <= 0 or sizes["B"] % block:
         raise ValueError("A、B、C 各出现一次，块长须整除 12")
     edge = sum(sizes.values()) // 2
-    start = sum(sizes[t] for t in order[: order.index("B")])
-    left = max(0, min(sizes["B"], edge - start))
+    before_b = order[: order.index("B")]
+    b_start = sum(sizes[t] for t in before_b)
+    # 切线前扣掉 A、C 已占的格数，剩下的才是左卡存下的 B。
+    left = max(0, min(sizes["B"], edge - b_start))
+    aligned = left % block == 0
     return {
         "order": order,
         "block": block,
         "edge": edge,
+        "b_start": b_start,
         "b_parts": [left, sizes["B"] - left],
-        "aligned": left % block == 0,
+        "aligned": aligned,
     }
 
 
 def overlap(transfers, stream):
     """一条传输线和一条计算线，按顺序处理。每块计算 3 ms。"""
+    if not transfers or any(ms < 0 for ms in transfers):
+        raise ValueError("至少传输一块，每块耗时不能为负")
     arrivals = []
     time = 0
     for duration in transfers:
@@ -54,8 +63,11 @@ def overlap(transfers, stream):
     # 串行版等到全部传完，流水版只等当前块和上一次计算。
     free = 0 if stream else time
     starts = []
+    idle_ms = 0
     for ready in arrivals:
         start = max(ready, free)
+        if starts:  # 从第一块开算起，只统计块间等待。
+            idle_ms += start - free
         starts.append(start)
         free = start + 3
     return {
@@ -63,32 +75,37 @@ def overlap(transfers, stream):
         "transfer_ms": transfers,
         "arrivals": arrivals,
         "starts": starts,
+        "idle_ms": idle_ms,
+        "serial_ms": time + 3 * len(transfers),
         "finish": free,
     }
 
 
 def tail_batches(grouped, overhead=0):
-    """只模拟提示级调度。时长是同一提示抽样组完成所需的虚构时间单位。"""
-    durations = [2, 3, 4, 12, 3, 4, 5, 11, 4, 5, 6, 10]
-    prompts = list(range(len(durations)))
+    """沿用论文图 3 的题号 1–12，每题生成一组回答的时长由练习设定。"""
+    durations = [2, 3, 12, 4, 11, 5, 3, 4, 4, 5, 6, 10]
+    times = dict(enumerate(durations, start=1))
+    prompts = list(times)
     rounds, deferred = [], []
     if not grouped:
-        rounds = [prompts[i : i + 3] for i in range(0, 12, 3)]
+        rounds = [prompts[i : i + 3] for i in range(0, len(prompts), 3)]
     else:
-        for i in range(0, 12, 4):
-            # 回放完成顺序。先收齐三组，剩下的只保留提示 ID。
-            finished = sorted(prompts[i : i + 4], key=lambda idx: durations[idx])
+        for i in range(0, len(prompts), 4):
+            # 用耗时回放完成顺序，真实调度器会在第三题完成时停止等待。
+            finished = sorted(prompts[i : i + 4], key=times.get)
             rounds.append(finished[:3])
             deferred.append(finished[3])
         # 长轮重采样。为隔离调度效应，假设新策略下重跑所需时长不变。
         rounds.append(deferred)
-    barriers = [max(durations[i] for i in batch) for batch in rounds]
+    barriers = [max(times[i] for i in batch) for batch in rounds]
+    total = sum(barriers) + overhead
     return {
+        "durations": durations,
         "accepted": rounds,
-        "restarted": [durations[i] for i in deferred],
+        "restarted": [times[i] for i in deferred],
         "barriers": barriers,
         "overhead": overhead,
-        "total": sum(barriers) + overhead,
+        "total": total,
     }
 
 
@@ -96,22 +113,25 @@ def reuse(reorder, same_header):
     """缓存为 ABC，检索排名为 BAD。只允许同一作用域内精确相同的连续前缀。"""
     size = {"A": 1200, "B": 800, "D": 500}
     cached, priority = "ABC", "BAD"
-    # 已知 AB 是可复用候选。现实中还需要上下文索引和顺序敏感性检查。
-    order = "ABD" if reorder else priority
-    hit = 0
+    # 假设索引已给出候选 AB。先排出文档次序，再单独验证实际能否复用。
+    candidate = "AB" if reorder else ""
+    order = candidate + "".join(doc for doc in priority if doc not in candidate)
+    prefix = ""
     if same_header:
-        for old, new in zip(cached, order, strict=True):
+        for old, new in zip(cached, order):
             if old != new:
                 break
-            hit += size[new]
+            prefix += new
+    hit = sum(size[doc] for doc in prefix)
     hint = 20 if reorder else 0
     return {
         "order": order,
         "priority": priority,
         "same_header": same_header,
+        "prefix": prefix,
         "hit": hit,
         "hint": hint,
-        "uncached": sum(size.values()) - hit + hint,
+        "uncached": sum(size[doc] for doc in order) - hit + hint,
     }
 
 
@@ -121,13 +141,14 @@ def capacity(prefill_cards, link_rps):
         raise ValueError("两池都要有卡，链路容量必须为正")
     prefill = 2 * prefill_cards
     decode = 6 * (8 - prefill_cards)
+    rate = min(prefill, decode, link_rps)
     return {
         "prefill_cards": prefill_cards,
         "decode_cards": 8 - prefill_cards,
         "prefill": prefill,
         "decode": decode,
         "link": link_rps,
-        "rate": min(prefill, decode, link_rps),
+        "rate": rate,
     }
 
 
@@ -142,21 +163,33 @@ CASES = {
 }
 
 
-def run(name):
+def run(name, case=None):
     """把这次实际使用的参数名随结果列出，方便在编辑器里直接改一个值。"""
     function, inputs = CASES[name]
+    if case is not None:
+        if not 1 <= case <= len(inputs):
+            raise ValueError("条件编号从 1 到 3")
+        inputs = [inputs[case - 1]]
     rows = []
     for values in inputs:
         params = signature(function).bind(*values).arguments
         arguments = ", ".join(f"{key}={value!r}" for key, value in params.items())
         call = f"{function.__name__}({arguments})"
         rows.append({"call": call, **function(**params)})
-    return rows
+    return rows if case is None else rows[0]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("lesson", choices=["all", *CASES])
-    lesson = parser.parse_args().lesson
-    data = {name: run(name) for name in CASES} if lesson == "all" else run(lesson)
+    parser.add_argument(
+        "--case", type=int, choices=(1, 2, 3), help="与页面的三个条件从左到右对应"
+    )
+    args = parser.parse_args()
+    if args.lesson == "all":
+        if args.case is not None:
+            parser.error("请用具体讲次搭配 --case，例如 moe --case 3")
+        data = {name: run(name) for name in CASES}
+    else:
+        data = run(args.lesson, args.case)
     print(json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False))

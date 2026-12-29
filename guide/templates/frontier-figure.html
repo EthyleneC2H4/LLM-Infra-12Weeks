@@ -1,3 +1,7 @@
-<figure class="paper-figure" aria-label="{{ alt }}">
-  {% for panel in img %}<img src="{{ panel.src }}" alt="{{ panel.alt }}" width="356" height="226">{% endfor %}
+<figure class="paper-figure" aria-label="论文原图与原理对照">
+  <figcaption>
+    <p>{{ intro|safe }}</p>
+    <p class="paper-cue">{{ cue|safe }}</p>
+  </figcaption>
+  <img src="{{ pic.src }}" alt="{{ pic.alt }}" width="356" height="188">
 </figure>

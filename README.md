@@ -10,7 +10,7 @@
 
 **[DeepInfer 专题 · 从第一条请求开始](DeepInfer.md)**　跟着 9 个中文视频片段读源码，每段都有暂停画面、源码行号、一道预测和对应练习。用 [20 组命令输出](examples/deepinfer/walkthrough.json)核对专家搬运、缓存、低精度、调度和性能指标。五节课用 Python 标准库就能练，按第 8–12 周的第 8 小时安排。核心 48 课不变。[专题页面预览](guide/deepinfer-preview.png)
 
-**[前沿系统精读 · 6 讲](Frontier.md)**　从 2026 年会议论文中各选一个工程问题。跟着架构图读论文和源码，切换三组条件，找出优化何时失效。每讲 20 分钟，可替换本周进阶练习。先看[训练分片](Frontier.md#fsdp)或[检索复用](Frontier.md#rag)。[交互算例预览](guide/frontier-preview.png)
+**[前沿系统精读 · 6 讲](Frontier.md)**　每讲 20 分钟，读一张论文原图，先猜结果，再切换三组条件，沿关键代码复算。可替换本周进阶练习。先从[专家通信](Frontier.md#moe)找出计算单元空等的 5 毫秒，或从[检索复用](Frontier.md#rag)看看为什么重排后依然没命中。[交互算例预览](guide/frontier-preview.png)
 
 **[知识标签](topics.md)**　按 10 个领域复习 84 个知识点。试试 [KV Cache](topics.md#kv)，先回答“为什么输入 6 枚、生成 5 枚，缓存长度是 10”，再回到[第 9 周](weeks/09.md)、[Qwen](Qwen.md#1) 或 [DeepInfer](DeepInfer.md#09) 动手核对。交互版可把没想起来的词加入待复习。[查看课程标签示例](guide/knowledge-preview.png)
 

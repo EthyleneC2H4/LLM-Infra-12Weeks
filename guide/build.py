@@ -15,7 +15,7 @@ from urllib.parse import unquote
 from activities import QUESTIONS
 from bs4 import BeautifulSoup, NavigableString
 from deepinfer_page import TOPICS, render_deepinfer
-from frontier_page import render_frontier
+from frontier_page import render_frontier, sync_paper_images
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from knowledge import Knowledge
 from lesson_links import (
@@ -643,6 +643,7 @@ def main():
     output = ROOT / "index.html"
     args = parser.parse_args()
     text = build()
+    sync_paper_images(args.check)
     if args.check:
         if not output.exists() or output.read_text(encoding="utf-8") != text:
             raise SystemExit("指南需要同步，请运行 python3 guide/build.py")
