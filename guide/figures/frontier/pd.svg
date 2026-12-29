@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 226" width="724" height="226" role="img">
+  <title>预填充与解码分离部署的瓶颈和配比</title>
+  <svg x="0" y="0" width="356" height="226" viewBox="0 0 356 226" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+    <title>预填充池处理提示，传输 KV，解码池逐步生成。</title>
+    <rect x="0" y="0" width="356" height="226" rx="14" fill="#f4f7f6"/>
+    <text x="17" y="28" font-size="17" font-weight="650" fill="#132f2c" text-anchor="start">请求在两组设备间交接</text>
+    <text x="17" y="50" font-size="13" font-weight="460" fill="#506962" text-anchor="start">P 读入提示，D 逐个生成 token</text>
+    <rect x="16" y="83" width="108" height="37" rx="7" fill="#e1ebf9"/>
+    <text x="70" y="106.6" font-size="15" font-weight="620" fill="#375687" text-anchor="middle">预填充池</text>
+    <rect x="139" y="83" width="78" height="37" rx="7" fill="#ece4f6"/>
+    <text x="178" y="106.6" font-size="15" font-weight="620" fill="#63448b" text-anchor="middle">传 KV</text>
+    <rect x="232" y="83" width="108" height="37" rx="7" fill="#d6eee5"/>
+    <text x="286" y="106.6" font-size="15" font-weight="620" fill="#076557" text-anchor="middle">解码池</text>
+    <path d="M125 101L136 101" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M131 97l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M218 101L229 101" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M224 97l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 123L70 138" stroke="#375687" fill="none" stroke-linecap="round" stroke-width="1.4"/>
+    <text x="70" y="158" font-size="14" font-weight="550" fill="#375687" text-anchor="middle">读入提示</text>
+    <path d="M178 123L178 138" stroke="#63448b" fill="none" stroke-linecap="round" stroke-width="1.4"/>
+    <text x="178" y="158" font-size="14" font-weight="550" fill="#63448b" text-anchor="middle">跨设备</text>
+    <path d="M286 123L286 138" stroke="#076557" fill="none" stroke-linecap="round" stroke-width="1.4"/>
+    <text x="286" y="158" font-size="14" font-weight="550" fill="#076557" text-anchor="middle">逐词生成</text>
+    <path d="M17 184L339 184" stroke="#d2dfdb" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <text x="178" y="209" font-size="14" font-weight="600" fill="#076557" text-anchor="middle">链路容量也要纳入预算</text>
+  </svg>
+  <svg x="368" y="0" width="356" height="226" viewBox="0 0 356 226" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+    <title>4 张卡预填充、4 张卡解码，计算上界为每秒 8 条。改为 6 加 2 后两池均为每秒 12 条。</title>
+    <rect x="0" y="0" width="356" height="226" rx="14" fill="#f4f7f6"/>
+    <text x="17" y="28" font-size="17" font-weight="650" fill="#132f2c" text-anchor="start">8 张卡 · 看最慢的一段</text>
+    <text x="17" y="50" font-size="13" font-weight="460" fill="#506962" text-anchor="start">P、D 单卡每秒分别能处理 2、6 条请求</text>
+    <rect x="16" y="65" width="26" height="27" rx="7" fill="#e1ebf9"/>
+    <text x="29" y="82.92" font-size="13" font-weight="620" fill="#375687" text-anchor="middle">P</text>
+    <rect x="46" y="65" width="26" height="27" rx="7" fill="#e1ebf9"/>
+    <text x="59" y="82.92" font-size="13" font-weight="620" fill="#375687" text-anchor="middle">P</text>
+    <rect x="76" y="65" width="26" height="27" rx="7" fill="#e1ebf9"/>
+    <text x="89" y="82.92" font-size="13" font-weight="620" fill="#375687" text-anchor="middle">P</text>
+    <rect x="106" y="65" width="26" height="27" rx="7" fill="#e1ebf9"/>
+    <text x="119" y="82.92" font-size="13" font-weight="620" fill="#375687" text-anchor="middle">P</text>
+    <rect x="136" y="65" width="26" height="27" rx="7" fill="#d6eee5"/>
+    <text x="149" y="82.92" font-size="13" font-weight="620" fill="#076557" text-anchor="middle">D</text>
+    <rect x="166" y="65" width="26" height="27" rx="7" fill="#d6eee5"/>
+    <text x="179" y="82.92" font-size="13" font-weight="620" fill="#076557" text-anchor="middle">D</text>
+    <rect x="196" y="65" width="26" height="27" rx="7" fill="#d6eee5"/>
+    <text x="209" y="82.92" font-size="13" font-weight="620" fill="#076557" text-anchor="middle">D</text>
+    <rect x="226" y="65" width="26" height="27" rx="7" fill="#d6eee5"/>
+    <text x="239" y="82.92" font-size="13" font-weight="620" fill="#076557" text-anchor="middle">D</text>
+    <text x="299" y="84" font-size="14" font-weight="630" fill="#132f2c" text-anchor="middle">8 条/秒</text>
+    <text x="16" y="110" font-size="13" font-weight="550" fill="#506962" text-anchor="start">P = 8  ·  D = 24</text>
+    <rect x="16" y="123" width="26" height="27" rx="7" fill="#e1ebf9"/>
+    <text x="29" y="140.92" font-size="13" font-weight="620" fill="#375687" text-anchor="middle">P</text>
+    <rect x="46" y="123" width="26" height="27" rx="7" fill="#e1ebf9"/>
+    <text x="59" y="140.92" font-size="13" font-weight="620" fill="#375687" text-anchor="middle">P</text>
+    <rect x="76" y="123" width="26" height="27" rx="7" fill="#e1ebf9"/>
+    <text x="89" y="140.92" font-size="13" font-weight="620" fill="#375687" text-anchor="middle">P</text>
+    <rect x="106" y="123" width="26" height="27" rx="7" fill="#e1ebf9"/>
+    <text x="119" y="140.92" font-size="13" font-weight="620" fill="#375687" text-anchor="middle">P</text>
+    <rect x="136" y="123" width="26" height="27" rx="7" fill="#e1ebf9"/>
+    <text x="149" y="140.92" font-size="13" font-weight="620" fill="#375687" text-anchor="middle">P</text>
+    <rect x="166" y="123" width="26" height="27" rx="7" fill="#e1ebf9"/>
+    <text x="179" y="140.92" font-size="13" font-weight="620" fill="#375687" text-anchor="middle">P</text>
+    <rect x="196" y="123" width="26" height="27" rx="7" fill="#d6eee5"/>
+    <text x="209" y="140.92" font-size="13" font-weight="620" fill="#076557" text-anchor="middle">D</text>
+    <rect x="226" y="123" width="26" height="27" rx="7" fill="#d6eee5"/>
+    <text x="239" y="140.92" font-size="13" font-weight="620" fill="#076557" text-anchor="middle">D</text>
+    <text x="299" y="142" font-size="14" font-weight="630" fill="#132f2c" text-anchor="middle">12 条/秒</text>
+    <text x="16" y="168" font-size="13" font-weight="550" fill="#506962" text-anchor="start">P = 12  ·  D = 12</text>
+    <path d="M17 184L339 184" stroke="#d2dfdb" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <text x="178" y="209" font-size="14" font-weight="600" fill="#076557" text-anchor="middle">这里先假设链路足够快</text>
+  </svg>
+</svg>

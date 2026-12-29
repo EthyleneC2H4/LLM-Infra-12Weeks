@@ -13,7 +13,7 @@ LESSON = {
     "transfer": "变式",
     "extra": "进阶",
 }
-SPECIAL = {"qwen": "Qwen", "deepinfer": "DeepInfer"}
+SPECIAL = {"qwen": "Qwen", "deepinfer": "DeepInfer", "frontier": "前沿精读"}
 
 
 def catalog(document):

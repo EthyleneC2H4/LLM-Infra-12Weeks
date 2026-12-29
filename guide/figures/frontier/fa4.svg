@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 226" width="724" height="226" role="img">
+  <title>FlashAttention-4 的计算分工与缩放阈值</title>
+  <svg x="0" y="0" width="356" height="226" viewBox="0 0 356 226" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+    <title>分数经 softmax 变成概率，再乘 V。另一个线程组按需调整旧输出。</title>
+    <rect x="0" y="0" width="356" height="226" rx="14" fill="#f4f7f6"/>
+    <text x="17" y="28" font-size="17" font-weight="650" fill="#132f2c" text-anchor="start">矩阵乘和缩放可以分工</text>
+    <text x="17" y="50" font-size="13" font-weight="460" fill="#506962" text-anchor="start">同一行的键和值分块到达</text>
+    <rect x="16" y="74" width="80" height="37" rx="7" fill="#e1ebf9"/>
+    <text x="56" y="97.6" font-size="15" font-weight="620" fill="#375687" text-anchor="middle">Q × Kᵀ</text>
+    <rect x="121" y="74" width="109" height="37" rx="7" fill="#d6eee5"/>
+    <text x="175.5" y="97.6" font-size="15" font-weight="620" fill="#076557" text-anchor="middle">softmax</text>
+    <rect x="255" y="74" width="85" height="37" rx="7" fill="#e1ebf9"/>
+    <text x="297.5" y="97.6" font-size="15" font-weight="620" fill="#375687" text-anchor="middle">P × V</text>
+    <path d="M100 92L116 92" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M111 88l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M234 92L249 92" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M244 88l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M176 113L176 133" stroke="#076557" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M172 128l4 5 4 -5" stroke="#076557" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="109" y="137" width="133" height="32" rx="7" fill="#ffead4"/>
+    <text x="175.5" y="157.76" font-size="14" font-weight="620" fill="#97451c" text-anchor="middle">按需缩放旧输出</text>
+    <text x="61" y="157" font-size="13" font-weight="530" fill="#506962" text-anchor="middle">旧累加值</text>
+    <path d="M91 153L104 153" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M99 149l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M298 112L298 153" stroke="#375687" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M246 153L286 153" stroke="#97451c" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M281 149l5 4 -5 4" stroke="#97451c" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="298" cy="153" r="9" fill="#375687"/>
+    <text x="298" y="158" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">+</text>
+    <path d="M17 184L339 184" stroke="#d2dfdb" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <text x="178" y="209" font-size="14" font-weight="600" fill="#076557" text-anchor="middle">新块要计算，旧结果不必每次都改写</text>
+  </svg>
+  <svg x="368" y="0" width="356" height="226" viewBox="0 0 356 226" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+    <title>基准为 2，阈值为 8。新分数 5 不换基准，11 则会触发纠正。</title>
+    <rect x="0" y="0" width="356" height="226" rx="14" fill="#f4f7f6"/>
+    <text x="17" y="28" font-size="17" font-weight="650" fill="#132f2c" text-anchor="start">何时需要换基准？</text>
+    <text x="17" y="50" font-size="13" font-weight="460" fill="#506962" text-anchor="start">分数已换到以 2 为底的坐标，阈值为 8</text>
+    <rect x="27" y="105" width="243" height="28" rx="5" fill="#d6eee5"/>
+    <rect x="270" y="105" width="58" height="28" rx="5" fill="#ffead4"/>
+    <text x="145" y="124" font-size="14" font-weight="600" fill="#076557" text-anchor="middle">沿用旧基准</text>
+    <text x="299" y="124" font-size="13" font-weight="650" fill="#97451c" text-anchor="middle">换算</text>
+    <path d="M27 95L27 143" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="27" cy="96" r="4" fill="#506962"/>
+    <text x="27" y="83" font-size="15" font-weight="620" fill="#506962" text-anchor="middle">2</text>
+    <text x="29" y="164" font-size="13" font-weight="520" fill="#506962" text-anchor="middle">旧值</text>
+    <path d="M118 95L118 143" stroke="#076557" fill="none" stroke-linecap="round" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="118" cy="96" r="4" fill="#076557"/>
+    <text x="118" y="83" font-size="15" font-weight="620" fill="#076557" text-anchor="middle">5</text>
+    <text x="120" y="164" font-size="13" font-weight="520" fill="#076557" text-anchor="middle">新块</text>
+    <path d="M270 95L270 143" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="270" cy="96" r="4" fill="#506962"/>
+    <text x="270" y="83" font-size="15" font-weight="620" fill="#506962" text-anchor="middle">10</text>
+    <text x="272" y="164" font-size="13" font-weight="520" fill="#506962" text-anchor="middle">临界</text>
+    <path d="M301 95L301 143" stroke="#97451c" fill="none" stroke-linecap="round" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="301" cy="96" r="4" fill="#97451c"/>
+    <text x="301" y="83" font-size="15" font-weight="620" fill="#97451c" text-anchor="middle">11</text>
+    <path d="M17 184L339 184" stroke="#d2dfdb" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <text x="178" y="209" font-size="14" font-weight="600" fill="#076557" text-anchor="middle">差值 3 可跳过，差值 9 要纠正</text>
+  </svg>
+</svg>

@@ -1,0 +1,18 @@
+<section class="paper-try" aria-label="切换教学条件">
+  <div class="paper-caption"><b>换个条件</b><span>教学算例 · 不代表 GPU 实测</span></div>
+  <div role="group" aria-label="选择对照条件">
+    {% for label,values,clue,call in frames %}
+    <button type="button" data-scenario="{{ loop.index0 }}" data-call="{{ call }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="case-{{ key }}-{{ loop.index }}">{{ label }}</button>
+    {% endfor %}
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    {% for label,values,clue,call in frames %}
+    <div class="paper-output" id="case-{{ key }}-{{ loop.index }}" {% if not loop.first %}hidden{% endif %}>
+      <dl>
+        {% for field,value in values %}<div><dt>{{ field }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+      </dl>
+      <p>{{ clue }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>

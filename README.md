@@ -10,7 +10,9 @@
 
 **[DeepInfer 专题 · 从第一条请求开始](DeepInfer.md)**　跟着 9 个中文视频片段读源码，每段都有暂停画面、源码行号、一道预测和对应练习。用 [20 组命令输出](examples/deepinfer/walkthrough.json)核对专家搬运、缓存、低精度、调度和性能指标。五节课用 Python 标准库就能练，按第 8–12 周的第 8 小时安排。核心 48 课不变。[专题页面预览](guide/deepinfer-preview.png)
 
-**[知识标签](topics.md)**　按 10 个领域复习 81 个知识点。试试 [KV Cache](topics.md#kv)，先回答“为什么输入 6 枚、生成 5 枚，缓存长度是 10”，再回到[第 9 周](weeks/09.md)、[Qwen](Qwen.md#1) 或 [DeepInfer](DeepInfer.md#09) 动手核对。交互版可把没想起来的词加入待复习。[查看课程标签示例](guide/knowledge-preview.png)
+**[前沿系统精读 · 6 讲](Frontier.md)**　从 2026 年会议论文中各选一个工程问题。跟着架构图读论文和源码，切换三组条件，找出优化何时失效。每讲 20 分钟，可替换本周进阶练习。先看[训练分片](Frontier.md#fsdp)或[检索复用](Frontier.md#rag)。[交互算例预览](guide/frontier-preview.png)
+
+**[知识标签](topics.md)**　按 10 个领域复习 84 个知识点。试试 [KV Cache](topics.md#kv)，先回答“为什么输入 6 枚、生成 5 枚，缓存长度是 10”，再回到[第 9 周](weeks/09.md)、[Qwen](Qwen.md#1) 或 [DeepInfer](DeepInfer.md#09) 动手核对。交互版可把没想起来的词加入待复习。[查看课程标签示例](guide/knowledge-preview.png)
 
 ## 选择入口
 
@@ -103,6 +105,7 @@ python3 labs/run.py 01
 | 位置 | 用途 |
 |---|---|
 | [weeks](weeks/01.md) · [videos.md](videos.md) | 周计划、具体视频、观看区间、课后问题 |
+| [Qwen](Qwen.md) · [DeepInfer](DeepInfer.md) · [前沿系统精读](Frontier.md) | 小模型实作、推理框架源码、论文与架构图。各专题独立记录进度 |
 | [labs](labs/README.md) | 可运行的实验、个人作业模板、共用检查命令与选修脚本 |
 | [solutions](solutions/README.md) | 每周一个文件夹，与周号对应。每份都有 `README.md` 讲解和能单独执行的 `solution.py` |
 | [examples](examples/README.md) | 按周保存的原始 JSON、CSV 与复算条件。可以不重新训练直接读结果 |
@@ -114,7 +117,7 @@ python3 labs/run.py 01
 从本页点当周标题即可。想在一个页面内看视频列表、记录进度或带走笔记，双击 [index.html](index.html)，不需要启动服务。代码在 [labs](labs/README.md)，测量记录会写进 `results/`。本包附带的 [examples](examples/README.md) 是出题时的实跑参考，留到第一次独立尝试后再看。
 
 - 想先补 PyTorch 基础，选 [李沐自动求导](https://www.bilibili.com/video/BV1KA411N7Px) 和 [损失函数](https://www.bilibili.com/video/BV1K64y1Q7wu?p=2)。想先从中文讲解入手，可把 [李宏毅解剖大型语言模型](https://www.youtube.com/watch?v=8iFvM7WUUs8) 调到第 1 周第一节。
-- 如需补充硬件或论文方向，查[拓展资料](resources.md)。
+- 想读论文，从[系统总图](Frontier.md)选一讲。找课程、教材和其他项目可查[拓展资料](resources.md)。
 
 ## 适用范围与核验
 
@@ -124,4 +127,4 @@ python3 labs/run.py 01
 
 制作时已在 Mac 上跑通 12 项基准实验，包括双进程 CPU DDP 和本地流式压测。分块、路由、低比特存储及调度里有明确标注的模拟部分。未实测 CUDA、Ascend、生产 vLLM 或多机集群。[Qwen 实战](Qwen.md)已用完整 0.5B 权重在 CPU 上实测，样例仅代表这组教学任务。权重由学习者在本地单独准备。[实测记录与局限](examples/README.md)
 
-本指南由 AI 根据你的每周时间、学习目标、现有工作区和公开一手资料辅助检索、设计、编写与测试。课程由各自作者发布，周安排和合成练习为本指南设计。链接与版本核对日期为 2026-12-24。[核验方法与资料来源](resources.md)
+本指南由 AI 根据你的每周时间、学习目标、现有工作区和公开一手资料辅助检索、设计、编写与测试。课程由各自作者发布，周安排和合成练习为本指南设计。主课资料核对于 2026-12-24，前沿系统精读核对于 2026-12-29。[核验方法与资料来源](resources.md)

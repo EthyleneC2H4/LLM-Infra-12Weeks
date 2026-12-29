@@ -100,6 +100,8 @@
           week +
           '"], #qwen [data-write="' +
           week +
+          '"], #frontier [data-write="' +
+          week +
           '"]',
       ),
     );
@@ -129,6 +131,7 @@
     "diAnswers",
     "qwen",
     "reviewTags",
+    "papers",
   ];
   const validKeys = {
     done: new Set(weekIds.flatMap((id) => letters.map((k) => id + k))),
@@ -140,6 +143,7 @@
     diAnswers: new Set(data.diClips.map((clip) => clip.id)),
     qwen: new Set(["1", "2", "3", "4"]),
     reviewTags: new Set(Object.keys(data.concepts)),
+    papers: new Set(Object.keys(data.papers)),
     warmup: new Set([
       "labels",
       "shape",
@@ -164,6 +168,7 @@
     diAnswers: {},
     qwen: {},
     reviewTags: {},
+    papers: {},
   });
   function validWarmup(key, value) {
     if (key === "checked" || key === "preferred")
@@ -751,7 +756,80 @@
       change("qwen", box.dataset.qDone, box.checked);
       paintQwen();
     };
+  // Keep each reading independent of core lesson and video progress.
+  const paperKeys = Object.keys(data.papers);
+  function paintPapers() {
+    const open = paperKeys.filter((id) => !state.papers[id]);
+    for (const box of all("[data-frontier-check]")) {
+      box.checked = !!state.papers[box.dataset.frontierCheck];
+    }
+    for (const a of all("[data-frontier-link]")) {
+      const done = !!state.papers[a.dataset.frontierLink];
+      a.classList.toggle("finished", done);
+      a.setAttribute(
+        "aria-label",
+        a.textContent.trim() + (done ? " · 已读" : " · 未读"),
+      );
+    }
+    const count = paperKeys.length - open.length;
+    get("paper-progress").textContent =
+      "已读 " + count + " / " + paperKeys.length;
+    const resume = get("paper-resume");
+    resume.href = "#frontier-" + (open[0] || paperKeys[0]);
+    one("span", resume).textContent = !count
+      ? "从第一讲开始"
+      : open.length
+      ? "继续 · " + data.papers[open[0]].name
+      : "从第一讲复习";
+  }
+  for (const box of all("[data-frontier-check]")) {
+    box.onchange = () => {
+      change("papers", box.dataset.frontierCheck, box.checked);
+      paintPapers();
+    };
+  }
+  function choosePaper(key) {
+    const selected = Object.hasOwn(data.papers, key);
+    get("paper-map").hidden = selected;
+    get("paper-jump").hidden = !selected;
+    get("frontier").classList.toggle("reading-paper", selected);
+    for (const section of all("[data-paper]"))
+      section.hidden = section.dataset.paper !== key;
+    if (selected) get("paper-select").value = key;
+  }
+  get("paper-select").onchange = (e) => follow("#frontier-" + e.target.value);
+  for (const exercise of all(".paper-try")) {
+    const options = all("[data-scenario]", exercise);
+    const outputs = all(".paper-output", exercise);
+    const unit = exercise.closest("[data-paper]");
+    for (const [index, button] of options.entries()) {
+      button.onclick = () => {
+        options.forEach((b, i) =>
+          b.setAttribute("aria-pressed", String(i === index)),
+        );
+        outputs.forEach((row, i) => {
+          row.hidden = i !== index;
+        });
+        one(".paper-example-name", unit).textContent = button.textContent;
+        one(".paper-call", unit).textContent = button.dataset.call;
+      };
+      button.onkeydown = (e) => {
+        if (!["ArrowRight", "ArrowLeft", "End", "Home"].includes(e.key)) return;
+        e.preventDefault();
+        const n = options.length;
+        const next =
+          e.key === "Home"
+            ? 0
+            : e.key === "End"
+            ? n - 1
+            : (index + (e.key === "ArrowRight" ? 1 : n - 1)) % n;
+        options[next].focus();
+        options[next].click();
+      };
+    }
+  }
   function progress() {
+    paintPapers();
     paintQwen();
     paintDeepInfer();
     const last = resumeClip();
@@ -1355,6 +1433,19 @@
         );
       }
     }
+    lines.push("", "## 前沿系统精读", "");
+    for (const [key, entry] of Object.entries(data.papers)) {
+      lines.push(
+        "- [" +
+          (state.papers[key] ? "x" : " ") +
+          "] [" +
+          entry.paper +
+          "](" +
+          entry.href +
+          ") · W" +
+          entry.week,
+      );
+    }
     download(
       "LLM-Infra-周记.md",
       lines.join("\n"),
@@ -1534,6 +1625,14 @@
     document.title = data.titles[active] + " · 大模型系统学习手册";
     get("source").href = data.docs[active];
     let target = place ? get(active + "-" + place) : null;
+    if (active === "frontier") {
+      choosePaper(place);
+      if (target) {
+        document.title = data.papers[place].paper + " · " + document.title;
+        get("source").href = data.docs[active] + "#" + place;
+        target = get("paper-jump");
+      }
+    }
     if (target && !page.contains(target)) target = null;
     if (active === "topics" && !history.state?.guide) {
       if (place === "saved") {
@@ -2123,6 +2222,16 @@
       more: title.closest(".q-unit")?.textContent || "",
     });
   }
+  for (const [key, info] of Object.entries(data.papers)) {
+    const section = one('[data-paper="' + key + '"]');
+    entries.push({
+      name: info.paper,
+      paperTitle: info.paper.split(" · ")[0].toLowerCase(),
+      kind: "前沿精读 · " + info.name,
+      to: "frontier-" + key,
+      more: info.question + " " + section.textContent,
+    });
+  }
   for (const [slug, title] of Object.entries(data.titles)) {
     if (slug === "deepinfer" || slug === "topics") continue;
     if (!/^[ws]\d{2}$/.test(slug))
@@ -2155,7 +2264,9 @@
         return {
           entry,
           rank:
-            entry.concept && knowledge.exact(entry.concept, text)
+            entry.paperTitle === text
+              ? 6
+              : entry.concept && knowledge.exact(entry.concept, text)
               ? 5
               : entry.file && entry.more.toLowerCase().split(" ").includes(text)
               ? 4

@@ -15,6 +15,7 @@ from urllib.parse import unquote
 from activities import QUESTIONS
 from bs4 import BeautifulSoup, NavigableString
 from deepinfer_page import TOPICS, render_deepinfer
+from frontier_page import render_frontier
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from knowledge import Knowledge
 from lesson_links import (
@@ -44,10 +45,11 @@ DOCUMENTS = {
     "solutions": ("solutions/README.md", "练习与题解"),
     "videos": ("videos.md", "视频课表"),
     "topics": ("topics.md", "知识标签"),
+    "frontier": ("Frontier.md", "前沿系统精读"),
     "resources": ("resources.md", "课程与资源"),
     "labs": ("labs/README.md", "实验手册"),
     "deepinfer": ("DeepInfer.md", "DeepInfer 专题"),
-    "qwen": ("Qwen.md","Qwen 小模型实战"),
+    "qwen": ("Qwen.md", "Qwen 小模型实战"),
     "review": ("review.md", "复盘与验收"),
     "evidence": ("examples/README.md", "实测样例"),
     "capstone": ("solutions/capstone.md", "结业报告示范"),
@@ -519,7 +521,8 @@ def build():
     knowledge = Knowledge(source, template)
     clips = parse_clips(source["videos"])
     di_clips = []
-    qwen_clips=[]
+    qwen_clips = []
+    papers = {}
     for slug, page in source.items():
         format_tables(page, slug)
         anchor_sections(page, slug)
@@ -538,7 +541,9 @@ def build():
     start = next(h for h in home.select("h2") if h.get_text().startswith("先写自己的答案"))
     more = str(start) + "".join(str(sibling) for sibling in start.next_siblings)
     pages = {"home": template("home", weeks=weeks, more=more)}
-    pages["topics"] = template("knowledge-index", fields=knowledge.fields, concepts=knowledge.concepts)
+    pages["topics"] = template(
+        "knowledge-index", fields=knowledge.fields, concepts=knowledge.concepts
+    )
     pages["notebook"] = template("notebook", weeks=weeks)
     docs["notebook"] = "review.md"
     titles["notebook"] = "学习笔记"
@@ -558,7 +563,9 @@ def build():
             if slug == "deepinfer":
                 di_clips = render_deepinfer(part, template, files)
             if slug == "qwen":
-                qwen_clips=render_qwen(part,template,files)
+                qwen_clips = render_qwen(part, template, files)
+            if slug == "frontier":
+                papers = render_frontier(part, template, files, highlight_python)
             if slug == "videos":
                 part.select_one(".tbl").insert_before(html(template("clip-tools", weeks=weeks)))
             if slug == "review":
@@ -571,7 +578,7 @@ def build():
     clip_map = {clip["id"]: clip for clip in [*clips, *di_clips, *qwen_clips]}
     for slug, markup in pages.items():
         page = html(markup)
-        knowledge.attach(page,slug,weeks,clip_map)
+        knowledge.attach(page, slug, weeks, clip_map)
         locate_files(page, slug, files, ROOT)
         pages[slug] = str(page)
     data = {
@@ -581,9 +588,10 @@ def build():
         "files": files,
         "clips": clips,
         "diClips": di_clips,
-        "qwenClips":qwen_clips,
+        "qwenClips": qwen_clips,
         "concepts": knowledge.concepts,
         "domains": knowledge.fields,
+        "papers": papers,
     }
     for key, suffix in [("trace", "base"), ("sortedTrace", "sorted")]:
         path = ROOT / f"examples/w11/w11-{suffix}.json"
@@ -610,11 +618,19 @@ def build():
                     "deepinfer.css",
                     "qwen.css",
                     "knowledge.css",
+                    "frontier.css",
                 )
             ),
             javascript="\n".join(
                 (HERE / name).read_text(encoding="utf-8")
-                for name in ("knowledge.js", "reader.js", "widgets.js", "readout.js", "deepinfer.js","qwen.js")
+                for name in (
+                    "knowledge.js",
+                    "reader.js",
+                    "widgets.js",
+                    "readout.js",
+                    "deepinfer.js",
+                    "qwen.js",
+                )
             ),
         )
         + "\n"

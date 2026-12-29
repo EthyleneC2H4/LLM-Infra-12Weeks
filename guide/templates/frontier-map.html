@@ -1,0 +1,41 @@
+{% from "icons.html" import icon %}
+<section id="paper-map" aria-label="前沿系统架构总图">
+  <p class="paper-intro">{{ intro|safe }}</p>
+  <div class="paper-toolbar">
+    <span><b id="paper-progress" role="status">已读 0 / 6</b> · 选读约 2 小时</span>
+    <a id="paper-resume" href="#frontier-fa4"><span>从第一讲开始</span>{{ icon('arrow') }}</a>
+  </div>
+  <p class="paper-direction">点图中编号或问题进入对应一讲。选读进度单独保存。</p>
+  <nav aria-label="按系统环节选一讲">
+    {% for name,keys in lanes %}
+    <section class="paper-lane">
+      <div class="paper-lane-diagram">
+        <b>{{ name }}</b>
+        {% set image = images[loop.index0] %}
+        <div class="paper-drawing">
+          <img src="{{ image.src }}" alt="{{ image.alt }}" width="356" height="144">
+          {% for key in keys %}
+          <a class="paper-spot" style="{{ image.spots[key] }}" href="#frontier-{{ key }}" tabindex="-1" aria-label="打开 {{ info[key].no }} · {{ info[key].name }}" title="{{ info[key].question }}"></a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="paper-lane-links">
+        {% for key in keys %}
+        <a href="#frontier-{{ key }}" data-frontier-link="{{ key }}">
+          <small>{{ info[key].no }}</small>
+          <span><b>{{ info[key].question }}</b><span>{{ info[key].paper }} · W{{ info[key].week }}</span></span>
+          {{ icon('check') }}{{ icon('right') }}
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </nav>
+  <p class="tiny">{{ note }}</p>
+</section>
+<nav id="paper-jump" class="paper-toolbar" aria-label="切换前沿论文" tabindex="-1" hidden>
+  <a href="#frontier">{{ icon('back') }}系统总图</a>
+  <label><span class="sr-only">选择一讲</span><select id="paper-select">
+    {% for key,item in info.items() %}<option value="{{ key }}">{{ item.no }}　{{ item.name }}</option>{% endfor %}
+  </select></label>
+</nav>

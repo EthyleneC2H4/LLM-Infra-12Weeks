@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 226" width="724" height="226" role="img">
+  <title>veScale-FSDP 两张卡分同一组张量，切分线位置固定</title>
+  <svg x="0" y="0" width="356" height="226" viewBox="0 0 356 226" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+    <title>顺序 ACB 时 B 左 2 右 10，有一块跨卡。</title>
+    <rect x="0" y="0" width="356" height="226" rx="14" fill="#f4f7f6"/>
+    <text x="17" y="28" font-size="17" font-weight="650" fill="#132f2c" text-anchor="start">直接等分 · B 的首块被切开</text>
+    <text x="17" y="50" font-size="13" font-weight="460" fill="#506962" text-anchor="start">A 占 6 格，B 占 12 格，C 占 2 格</text>
+    <text x="98" y="79" font-size="14" font-weight="530" fill="#506962" text-anchor="middle">卡 0  ·  10 格</text>
+    <text x="258" y="79" font-size="14" font-weight="530" fill="#506962" text-anchor="middle">卡 1  ·  10 格</text>
+    <rect x="19" y="95" width="94" height="43" rx="4" fill="#e1ebf9"/>
+    <text x="66" y="122" font-size="14" font-weight="650" fill="#375687" text-anchor="middle">A</text>
+    <rect x="115" y="95" width="30" height="43" rx="4" fill="#ece4f6"/>
+    <text x="130" y="122" font-size="14" font-weight="650" fill="#63448b" text-anchor="middle">C</text>
+    <rect x="147" y="95" width="62" height="43" rx="4" fill="#ffead4"/>
+    <text x="189" y="122" font-size="14" font-weight="650" fill="#97451c" text-anchor="middle">B1</text>
+    <rect x="211" y="95" width="62" height="43" rx="4" fill="#d6eee5"/>
+    <text x="242" y="122" font-size="14" font-weight="650" fill="#076557" text-anchor="middle">B2</text>
+    <rect x="275" y="95" width="62" height="43" rx="4" fill="#d6eee5"/>
+    <text x="306" y="122" font-size="14" font-weight="650" fill="#076557" text-anchor="middle">B3</text>
+    <path d="M18 142L18 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M34 142L34 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M50 142L50 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M66 142L66 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M82 142L82 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M98 142L98 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M114 142L114 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M130 142L130 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M146 142L146 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M162 142L162 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M178 142L178 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M194 142L194 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M210 142L210 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M226 142L226 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M242 142L242 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M258 142L258 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M274 142L274 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M290 142L290 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M306 142L306 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M322 142L322 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M338 142L338 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M178 74L178 157" stroke="#97451c" fill="none" stroke-linecap="round" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="178" y="173" font-size="14" font-weight="580" fill="#97451c" text-anchor="middle">B 分到 2 格和 10 格</text>
+    <path d="M17 184L339 184" stroke="#d2dfdb" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <text x="178" y="209" font-size="14" font-weight="600" fill="#97451c" text-anchor="middle">B 块长 4 · 两卡仍要拼回首块</text>
+  </svg>
+  <svg x="368" y="0" width="356" height="226" viewBox="0 0 356 226" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+    <title>顺序 ABC 时 B 左 4 右 8，保留三个完整块。</title>
+    <rect x="0" y="0" width="356" height="226" rx="14" fill="#f4f7f6"/>
+    <text x="17" y="28" font-size="17" font-weight="650" fill="#132f2c" text-anchor="start">重排后 · 整块落在同一张卡</text>
+    <text x="17" y="50" font-size="13" font-weight="460" fill="#506962" text-anchor="start">A 占 6 格，B 占 12 格，C 占 2 格</text>
+    <text x="98" y="79" font-size="14" font-weight="530" fill="#506962" text-anchor="middle">卡 0  ·  10 格</text>
+    <text x="258" y="79" font-size="14" font-weight="530" fill="#506962" text-anchor="middle">卡 1  ·  10 格</text>
+    <rect x="19" y="95" width="94" height="43" rx="4" fill="#e1ebf9"/>
+    <text x="66" y="122" font-size="14" font-weight="650" fill="#375687" text-anchor="middle">A</text>
+    <rect x="115" y="95" width="62" height="43" rx="4" fill="#d6eee5"/>
+    <text x="146" y="122" font-size="14" font-weight="650" fill="#076557" text-anchor="middle">B1</text>
+    <rect x="179" y="95" width="62" height="43" rx="4" fill="#d6eee5"/>
+    <text x="210" y="122" font-size="14" font-weight="650" fill="#076557" text-anchor="middle">B2</text>
+    <rect x="243" y="95" width="62" height="43" rx="4" fill="#d6eee5"/>
+    <text x="274" y="122" font-size="14" font-weight="650" fill="#076557" text-anchor="middle">B3</text>
+    <rect x="307" y="95" width="30" height="43" rx="4" fill="#ece4f6"/>
+    <text x="322" y="122" font-size="14" font-weight="650" fill="#63448b" text-anchor="middle">C</text>
+    <path d="M18 142L18 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M34 142L34 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M50 142L50 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M66 142L66 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M82 142L82 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M98 142L98 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M114 142L114 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M130 142L130 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M146 142L146 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M162 142L162 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M178 142L178 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M194 142L194 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M210 142L210 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M226 142L226 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M242 142L242 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M258 142L258 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M274 142L274 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M290 142L290 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M306 142L306 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M322 142L322 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M338 142L338 146" stroke="#8da19b" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <path d="M178 74L178 157" stroke="#076557" fill="none" stroke-linecap="round" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="178" y="173" font-size="14" font-weight="580" fill="#076557" text-anchor="middle">B 分到 4 格和 8 格</text>
+    <path d="M17 184L339 184" stroke="#d2dfdb" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <text x="178" y="209" font-size="14" font-weight="600" fill="#076557" text-anchor="middle">B 块长 4 · 三块都完整</text>
+  </svg>
+</svg>

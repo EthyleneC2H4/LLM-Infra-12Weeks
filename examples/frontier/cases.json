@@ -1,0 +1,295 @@
+{
+  "fa4": [
+    {
+      "call": "rescale(score=5, threshold=0)",
+      "score": 5,
+      "threshold": 0,
+      "anchor": 5,
+      "old_scale": 0.125,
+      "probability": 0.8421052631578947
+    },
+    {
+      "call": "rescale(score=5, threshold=8)",
+      "score": 5,
+      "threshold": 8,
+      "anchor": 2,
+      "old_scale": 1.0,
+      "probability": 0.8421052631578947
+    },
+    {
+      "call": "rescale(score=11, threshold=8)",
+      "score": 11,
+      "threshold": 8,
+      "anchor": 11,
+      "old_scale": 0.001953125,
+      "probability": 0.997078870496592
+    }
+  ],
+  "fsdp": [
+    {
+      "call": "shard(order='ACB', block=4)",
+      "order": "ACB",
+      "block": 4,
+      "edge": 10,
+      "b_parts": [
+        2,
+        10
+      ],
+      "aligned": false
+    },
+    {
+      "call": "shard(order='ABC', block=4)",
+      "order": "ABC",
+      "block": 4,
+      "edge": 10,
+      "b_parts": [
+        4,
+        8
+      ],
+      "aligned": true
+    },
+    {
+      "call": "shard(order='ABC', block=6)",
+      "order": "ABC",
+      "block": 6,
+      "edge": 10,
+      "b_parts": [
+        4,
+        8
+      ],
+      "aligned": false
+    }
+  ],
+  "moe": [
+    {
+      "call": "overlap(transfers=[2, 2, 2], stream=False)",
+      "stream": false,
+      "transfer_ms": [
+        2,
+        2,
+        2
+      ],
+      "arrivals": [
+        2,
+        4,
+        6
+      ],
+      "starts": [
+        6,
+        9,
+        12
+      ],
+      "finish": 15
+    },
+    {
+      "call": "overlap(transfers=[2, 2, 2], stream=True)",
+      "stream": true,
+      "transfer_ms": [
+        2,
+        2,
+        2
+      ],
+      "arrivals": [
+        2,
+        4,
+        6
+      ],
+      "starts": [
+        2,
+        5,
+        8
+      ],
+      "finish": 11
+    },
+    {
+      "call": "overlap(transfers=[2, 2, 9], stream=True)",
+      "stream": true,
+      "transfer_ms": [
+        2,
+        2,
+        9
+      ],
+      "arrivals": [
+        2,
+        4,
+        13
+      ],
+      "starts": [
+        2,
+        5,
+        13
+      ],
+      "finish": 16
+    }
+  ],
+  "roll": [
+    {
+      "call": "tail_batches(grouped=False, overhead=0)",
+      "accepted": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          6,
+          7,
+          8
+        ],
+        [
+          9,
+          10,
+          11
+        ]
+      ],
+      "restarted": [],
+      "barriers": [
+        4,
+        12,
+        11,
+        10
+      ],
+      "overhead": 0,
+      "total": 37
+    },
+    {
+      "call": "tail_batches(grouped=True, overhead=0)",
+      "accepted": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          8,
+          9,
+          10
+        ],
+        [
+          3,
+          7,
+          11
+        ]
+      ],
+      "restarted": [
+        12,
+        11,
+        10
+      ],
+      "barriers": [
+        4,
+        5,
+        6,
+        12
+      ],
+      "overhead": 0,
+      "total": 27
+    },
+    {
+      "call": "tail_batches(grouped=True, overhead=12)",
+      "accepted": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          8,
+          9,
+          10
+        ],
+        [
+          3,
+          7,
+          11
+        ]
+      ],
+      "restarted": [
+        12,
+        11,
+        10
+      ],
+      "barriers": [
+        4,
+        5,
+        6,
+        12
+      ],
+      "overhead": 12,
+      "total": 39
+    }
+  ],
+  "rag": [
+    {
+      "call": "reuse(reorder=False, same_header=True)",
+      "order": "BAD",
+      "priority": "BAD",
+      "same_header": true,
+      "hit": 0,
+      "hint": 0,
+      "uncached": 2500
+    },
+    {
+      "call": "reuse(reorder=True, same_header=True)",
+      "order": "ABD",
+      "priority": "BAD",
+      "same_header": true,
+      "hit": 2000,
+      "hint": 20,
+      "uncached": 520
+    },
+    {
+      "call": "reuse(reorder=True, same_header=False)",
+      "order": "ABD",
+      "priority": "BAD",
+      "same_header": false,
+      "hit": 0,
+      "hint": 20,
+      "uncached": 2520
+    }
+  ],
+  "pd": [
+    {
+      "call": "capacity(prefill_cards=4, link_rps=24)",
+      "prefill_cards": 4,
+      "decode_cards": 4,
+      "prefill": 8,
+      "decode": 24,
+      "link": 24,
+      "rate": 8
+    },
+    {
+      "call": "capacity(prefill_cards=6, link_rps=24)",
+      "prefill_cards": 6,
+      "decode_cards": 2,
+      "prefill": 12,
+      "decode": 12,
+      "link": 24,
+      "rate": 12
+    },
+    {
+      "call": "capacity(prefill_cards=6, link_rps=8)",
+      "prefill_cards": 6,
+      "decode_cards": 2,
+      "prefill": 12,
+      "decode": 12,
+      "link": 8,
+      "rate": 8
+    }
+  ]
+}

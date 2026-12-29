@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1092 144" width="1092" height="144" role="img">
+  <title>训练、后训练和在线服务的六个观察点</title>
+  <svg x="0" y="0" width="356" height="144" viewBox="0 0 356 144" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+    <title>训练。序列经过注意力与专家层，反向传播后用分片优化器更新参数。</title>
+    <rect x="0" y="0" width="356" height="144" rx="12" fill="#f4f7f6"/>
+    <rect x="12" y="16" width="60" height="34" rx="7" fill="#e3ebe8"/>
+    <text x="42" y="37.76" font-size="14" font-weight="620" fill="#506962" text-anchor="middle">序列</text>
+    <rect data-lesson="fa4" x="89" y="16" width="109" height="34" rx="7" fill="#e1ebf9"/>
+    <text x="143.5" y="37.76" font-size="14" font-weight="620" fill="#375687" text-anchor="middle">01  注意力</text>
+    <rect data-lesson="moe" x="216" y="16" width="126" height="34" rx="7" fill="#d6eee5"/>
+    <text x="279" y="37.76" font-size="14" font-weight="620" fill="#076557" text-anchor="middle">03  专家层</text>
+    <path d="M74 33L86 33" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M81 29l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M201 33L213 33" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M208 29l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M279 52L279 88" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M275 83l4 5 4 -5" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="215" y="92" width="128" height="35" rx="7" fill="#e3ebe8"/>
+    <text x="279" y="114.26" font-size="14" font-weight="620" fill="#506962" text-anchor="middle">反向传播</text>
+    <path d="M211 110L192 110" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M197 106l-5 4 5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect data-lesson="fsdp" x="12" y="92" width="176" height="35" rx="7" fill="#ece4f6"/>
+    <text x="100" y="114.6" font-size="15" font-weight="620" fill="#63448b" text-anchor="middle">02  优化器分片</text>
+    <path d="M44 90L44 70" stroke="#63448b" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M44 70L143 70" stroke="#63448b" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M143 70L143 54" stroke="#63448b" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M139 59l4 -5 4 5" stroke="#63448b" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="58" y="58" width="72" height="23" rx="5" fill="#f4f7f6"/>
+    <text x="94" y="75" font-size="14" font-weight="600" fill="#63448b" text-anchor="middle">更新权重</text>
+  </svg>
+  <svg x="368" y="0" width="356" height="144" viewBox="0 0 356 144" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+    <title>后训练。策略模型采样后，验证器打分，训练器更新策略并同步新权重。</title>
+    <rect x="0" y="0" width="356" height="144" rx="12" fill="#f4f7f6"/>
+    <rect data-lesson="roll" x="12" y="18" width="110" height="36" rx="7" fill="#d6eee5"/>
+    <text x="67" y="41.1" font-size="15" font-weight="620" fill="#076557" text-anchor="middle">04  采样</text>
+    <path d="M125 36L149 36" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M144 32l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="153" y="18" width="76" height="36" rx="7" fill="#e1ebf9"/>
+    <text x="191" y="41.1" font-size="15" font-weight="620" fill="#375687" text-anchor="middle">评分</text>
+    <path d="M233 36L255 36" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M250 32l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="259" y="18" width="85" height="36" rx="7" fill="#ece4f6"/>
+    <text x="301.5" y="41.1" font-size="15" font-weight="620" fill="#63448b" text-anchor="middle">训练</text>
+    <path d="M300 57L300 90" stroke="#63448b" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M300 90L68 90" stroke="#63448b" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M68 90L68 57" stroke="#63448b" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M64 62l4 -5 4 5" stroke="#63448b" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="140" y="75" width="90" height="30" rx="5" fill="#f4f7f6"/>
+    <text x="185" y="95" font-size="14" font-weight="600" fill="#63448b" text-anchor="middle">同步权重</text>
+    <text x="178" y="126" font-size="14" font-weight="530" fill="#506962" text-anchor="middle">下一轮采样使用更新后的策略</text>
+  </svg>
+  <svg x="736" y="0" width="356" height="144" viewBox="0 0 356 144" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+    <title>服务。先检索并准备提示，预填充将 KV 交给解码池，逐步返回结果。</title>
+    <rect x="0" y="0" width="356" height="144" rx="12" fill="#f4f7f6"/>
+    <rect data-lesson="rag" x="12" y="15" width="118" height="34" rx="7" fill="#e1ebf9"/>
+    <text x="71" y="36.76" font-size="14" font-weight="620" fill="#375687" text-anchor="middle">05  检索文档</text>
+    <path d="M133 32L152 32" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M147 28l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="155" y="15" width="188" height="34" rx="7" fill="#d6eee5"/>
+    <text x="249" y="36.76" font-size="14" font-weight="620" fill="#076557" text-anchor="middle">对齐前缀与拼接提示</text>
+    <path d="M247 52L247 69" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M247 69L67 69" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M67 69L67 88" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M63 83l4 5 4 -5" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect data-lesson="pd" x="12" y="92" width="112" height="36" rx="7" fill="#e1ebf9"/>
+    <text x="68" y="114.76" font-size="14" font-weight="620" fill="#375687" text-anchor="middle">06  预填充</text>
+    <path d="M128 110L186 110" stroke="#63448b" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M181 106l5 4 -5 4" stroke="#63448b" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="157" y="103" font-size="13" font-weight="600" fill="#63448b" text-anchor="middle">KV</text>
+    <rect x="191" y="92" width="73" height="36" rx="7" fill="#d6eee5"/>
+    <text x="227.5" y="114.76" font-size="14" font-weight="620" fill="#076557" text-anchor="middle">解码</text>
+    <path d="M267 110L284 110" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M279 106l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="288" y="92" width="55" height="36" rx="7" fill="#e3ebe8"/>
+    <text x="315.5" y="114.76" font-size="14" font-weight="620" fill="#506962" text-anchor="middle">响应</text>
+  </svg>
+</svg>

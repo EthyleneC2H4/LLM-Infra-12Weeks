@@ -6,6 +6,8 @@
 
 课程和资料下方的[知识标签](topics.md)标出在本计划里最值得关注的内容。点开具体的词，可以从资料回到相关课次。
 
+**[前沿系统精读](Frontier.md)**　用 20 分钟追一张架构图、一个关键函数和一组对照。可从[训练中的专家通信](Frontier.md#moe)、[强化学习的慢题](Frontier.md#roll)或[分离部署](Frontier.md#pd)开始。
+
 ## 小模型训练与本机部署
 
 [Qwen 小模型实战](Qwen.md)有四周练习和逐题实测。先按 [Qwen 模型卡](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)读聊天模板，再用 [Hugging Face Smol Course](https://huggingface.co/learn/smol-course/en/unit1/3)看监督数据如何拼接。框架部分选读 [PEFT 的 LoRA](https://huggingface.co/docs/peft/v0.20.0/en/package_reference/lora)、[TRL 的 RLOO](https://huggingface.co/docs/trl/en/rloo_trainer) 和 [DPO](https://huggingface.co/docs/trl/en/dpo_trainer)。本课用 PyTorch 明写目标函数，方便跟踪采样分布、奖励和更新。
@@ -74,23 +76,24 @@
 | 搭配 | 会议与主题 | 带着一个问题看 |
 |---|---|---|
 | W04<br>[在线采样](topics.md#rollout) · [异步调度](topics.md#async) | [OSDI · Weave](https://www.usenix.org/conference/osdi26/presentation/wu-tianyuan) | 采样与更新的空闲时间能被谁利用？ |
-| W06<br>[FlashAttention](topics.md#flash) · [矩阵分块](topics.md#tile) | [MLSys · FlashAttention-4](https://proceedings.mlsys.org/paper_files/paper/2026/hash/ae8b0b5838ba510daff1198474e7b984-Abstract-Conference.html) | 哪种计算能力增长得更快，为什么需要改流水？ |
-| W07<br>[FSDP](topics.md#fsdp) · [集合通信](topics.md#collective) | [MLSys · veScale-FSDP](https://proceedings.mlsys.org/paper_files/paper/2026/hash/d5cd70b708f726737e2ebace18c3f71b-Abstract-Conference.html) | 分片粒度和通信重叠各自影响什么？ |
-| W09<br>[前缀缓存](topics.md#prefix) · [长上下文](topics.md#context) | [MLSys · ContextPilot](https://proceedings.mlsys.org/paper_files/paper/2026/hash/b0131b6ee02a00b03fc3320176fec8f5-Abstract-Conference.html) | 页面里哪些输入可复用，前缀不完全相同怎么办？ |
+| W06<br>[FlashAttention](topics.md#flash) · [矩阵分块](topics.md#tile) | [MLSys · FlashAttention-4](https://proceedings.mlsys.org/paper_files/paper/2026/hash/ae8b0b5838ba510daff1198474e7b984-Abstract-Conference.html) · [图解与实验](Frontier.md#fa4) | 哪种计算能力增长得更快，为什么需要改流水？ |
+| W07<br>[FSDP](topics.md#fsdp) · [集合通信](topics.md#collective) | [MLSys · veScale-FSDP](https://proceedings.mlsys.org/paper_files/paper/2026/hash/d5cd70b708f726737e2ebace18c3f71b-Abstract-Conference.html) · [图解与实验](Frontier.md#fsdp) | 分片粒度和通信重叠各自影响什么？ |
+| W09<br>[前缀缓存](topics.md#prefix) · [长上下文](topics.md#context) | [MLSys · ContextPilot](https://proceedings.mlsys.org/paper_files/paper/2026/hash/b0131b6ee02a00b03fc3320176fec8f5-Abstract-Conference.html) · [图解与实验](Frontier.md#rag) | 页面里哪些输入可复用，前缀不完全相同怎么办？ |
 | W11<br>[连续批处理](topics.md#batch) · [推理引擎](topics.md#engine) | [NSDI · FastServe](https://www.usenix.org/conference/nsdi26/presentation/wu-bingyang) · [会议视频](https://www.youtube.com/watch?v=DLDwwYnojKw) | 从整请求等待改为逐轮抢占，需要付出什么代价？ |
 | W12<br>[TTFT](topics.md#ttft) · [可观测性](topics.md#monitor) | [NSDI · JITServe](https://www.usenix.org/conference/nsdi26/presentation/zhang-wei) · [会议视频](https://www.youtube.com/watch?v=2wSboHoW2H4) | 输入信息不精确时，怎样定义和判断请求达标？ |
 
 ## 资料筛选和限制
 
-核验日期是 2026-12-24。优先找授课方课程表、发布者播放列表、作者代码仓库、框架官方说明和会议页。按课堂能否直接观看、能否定位到具体函数或章节、是否能在当前设备练习、是否补足训练与推理之间的知识来选，没有用 GitHub 星数排名。
+主课资料核验于 2026-12-24。优先找授课方课程表、发布者播放列表、作者代码仓库、框架官方说明和会议页。按课堂能否直接观看、能否定位到具体函数或章节、是否能在当前设备练习、是否补足训练与推理之间的知识来选，没有用 GitHub 星数排名。
 
 - 主视频按 Stanford Online、CMU CS Learn、MIT HAN Lab、李宏毅、Karpathy、CNCF 和 Neural Magic 的公开播放列表或发布页逐一匹配标题、视频 ID 与时长。长视频的分段以作者章节或本计划选段为准，时间码跳到起点，结尾请自行暂停。没有逐段完整试听。字幕、地区和登录要求可能变化。
 - [Qwen 专题](Qwen.md)于 2026-12-28 核对官方模型与课程章节。基线和训练样例在 CPU 上实跑，未购买云端实例。
 
 - [DeepInfer 专题](DeepInfer.md)于 2026-12-27 按作者的章节目录复查了九段时间范围，每段核对一处暂停画面。示例输出由教学脚本复算，硬件分支未实测。
 - 中文 B 站备用视频通过[李沐官网课表](https://courses.d2l.ai/zh-v2/)的链接核对。自动访问 B 站返回 412，未独立确认播放状态。必看片段均不依赖 B 站。
-- 源码以核验时的公开分支为准。教程解释概念，具体参数和行为请对照当前安装版本的帮助。GitHub 链接指向活动分支，若某文件移动，可回到该仓库搜索上表的类或方法名。这个计划没有对不同项目做速度排名。
-- 论文仅用于拓展，6 篇均核对过会议页题名与本地笔记。Semantic Scholar 请求受限，改用 USENIX 和 MLSys 会议页复核。阅读问题由 AI 辅助设计，不代表论文的实测结论。
+- 源码以核验时的公开分支为准。教程解释概念，具体参数和行为请对照当前安装版本的帮助。源码导读中的 GitHub 项目链接通常指向活动分支，若某文件移动，可回到该仓库搜索上表的类或方法名。这个计划没有对不同项目做速度排名。
+- 上表 6 篇用于快速选读，均核对过会议页题名与本地笔记。Semantic Scholar 请求受限，改用 USENIX 和 MLSys 会议页复核。阅读问题由 AI 辅助设计，不代表论文的实测结论。
+- [前沿系统精读](Frontier.md)于 2026-12-29 对照会议论文与公开源码核对。六讲中有三篇也在上表，无需重复阅读。精读的上游链接固定到具体提交和行号。生产部署、研究原型和同类实现分别说明。
 - 选课、周安排和练习由 AI 辅助整理，本包不含论文、模型权重和课程视频。自拟小模型结果见[运行样例](examples/README.md)。
 
 [开始学习](weeks/01.md) · [返回总指南](README.md)

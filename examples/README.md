@@ -4,6 +4,8 @@
 
 这些是 AI 助手在测试用 Apple M2、16 GB Mac 上执行得到的参考记录。模型主要计算使用单个 CPU 线程，Python 3.12.0，PyTorch 2.11.0。第 7 周实际启动两个 Gloo 进程，第 12 周包含 HTTP 和客户端线程。计时随机器状态改变。请先写下自己的猜测再展开结果。
 
+**[前沿系统精读](../Frontier.md)**　[18 组教学输出](frontier/cases.json)由[机制实验](../labs/frontier.py)生成。数值是用于理解算法的设定，不是论文原始跑分。论文的模型、设备、对照和指标见各节的原文链接。
+
 **[Qwen 小模型实战](../Qwen.md)**　用完整官方权重和合成工单跑出的五组开发集报告。[原模型](qwen/base.json) · [无标签继续训练](qwen/lm.json) · [LoRA 监督微调](qwen/sft.json) · [DPO](qwen/dpo.json) · [在线奖励更新](qwen/rl.json)。`train.seconds` 只含训练，`metrics` 使用相同的 16 条工单。最终验收记录保留在本机。
 
 **[DeepInfer 专题](../DeepInfer.md)**　[20 条命令与输出](deepinfer/walkthrough.json)覆盖九段的主练习。另有[八格滑窗](deepinfer/yoco.json)供第 9 周逐个核对可见位置。最后一条复用[小模型逐请求记录](w12/w12-cached-raw.csv)，前面的[两条教学 JSONL](deepinfer/teaching.jsonl)为绘图和复算构造。均不能当作 DeepInfer 真机性能。另附[静态调用点](deepinfer/trace.json)及五个无参数例子，分别是[并行](deepinfer/w08.json)、[前缀](deepinfer/w09.json)、[字节数](deepinfer/w10.json)、[接受率](deepinfer/w11.json)、[吞吐量](deepinfer/w12.json)。

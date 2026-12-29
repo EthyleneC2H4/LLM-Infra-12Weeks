@@ -54,6 +54,7 @@
 | <a name="dpo"></a>**DPO** | 直接偏好优化 / 偏好对 | 只有两条预先写好的偏好回答，能怎样训练？ | 分别给偏好与非偏好回答算对数概率，再和冻结参考策略的差值比较。经典 DPO 使用这对固定回答。 | [W04](weeks/04.md) · [Qwen 4](Qwen.md#4) |
 | <a name="rlhf"></a>**RLHF** | 人类反馈强化学习 / human feedback | 人的偏好怎样变成经典 RLHF 的训练信号？ | 先用人类偏好数据学习奖励模型，再用它评价策略生成的回答。第 4 周的倒序题则可以直接用规则核验。 | [W04](weeks/04.md) · [CS336 L15](https://www.youtube.com/watch?v=2oH6PWPrYFo) |
 | <a name="rlvr"></a>**可验证奖励** | RLVR / 强化学习 / 验证器 | 倒序答案少了结束符，验证器会给分吗？ | 第 4 周要求逐字符完全匹配并含结束符。Qwen 工单先检查两位格式，再分别给类别和紧急度打分。 | [W04](weeks/04.md) · [Qwen 4](Qwen.md#4) |
+| <a name="tailbatch"></a>**长尾采样** | tail batching / RollPacker | 慢题在短轮被取消，还需要做什么？ | 把落下的提示移入长题队列，用新一轮策略重新生成。核对题目覆盖与额外采样工作。 | [RollPacker](Frontier.md#roll) |
 | <a name="rollout"></a>**在线采样** | rollout / on-policy / 策略更新 | 一轮在线学习的候选回答从哪里来？ | 让当前策略先生成，再按实际生成的内容判分。记录产生这些动作的概率，才知道要鼓励或抑制哪条路径。 | [W04](weeks/04.md) · [Qwen 4](Qwen.md#4) |
 | <a name="grpo"></a>**GRPO** | 组相对策略优化 / Group Relative Policy Optimization | 同一道题采样多次有什么用？ | 可以比较组内相对奖励。若所有回答同分，单靠这组奖励无法区分好坏。Qwen 实验用的是留一法基线。 | [W04](weeks/04.md) · [Qwen 4](Qwen.md#4) |
 | <a name="rloo"></a>**RLOO** | REINFORCE / 留一法 / 优势 / advantage | 一组奖励为 1、0.5、0，最高分回答的优势是多少？ | 排除自己，另外两项的均值为 0.25。优势是 1 − 0.25 = 0.75。整组同分时，本课跳过更新。 | [Qwen 4](Qwen.md#4) |
@@ -83,6 +84,7 @@
 | <a name="pp"></a>**流水线并行** | pipeline parallelism / PP / 气泡 | 为什么把层分到多张卡后还要划分微批次？ | 不同微批次可以同时处在不同阶段，减少前后阶段空等。启动和排空仍会留下空闲时间。 | [W08](weeks/08.md) |
 | <a name="moe"></a>**MoE 路由** | 混合专家 / mixture of experts / Top-k | 总专家数翻倍，每个 token 的专家计算量也会翻倍吗？ | 先看每个 token 实际选择的专家数和每位专家的规模。再检查分发、合并和热点带来的代价。 | [W08](weeks/08.md) |
 | <a name="ep"></a>**专家并行** | expert parallelism / EP / DeepEP | 专家分布在多张卡上，一批 token 如何找到各自的专家？ | 先按路由结果分发 token，在持有专家的设备上计算，再合并输出。调整权重位置是另一项操作。 | [W08](weeks/08.md) · [DeepInfer 08](DeepInfer.md#08) |
+| <a name="overlap"></a>**通信重叠** | communication overlap / GroupedGEMM | 第一个计算块最早何时能开工？ | 所需输入都已到达，计算资源也已空闲，两个条件必须同时满足。 | [MegaScale-MoE](Frontier.md#moe) |
 | <a name="balance"></a>**专家负载均衡** | EPLB / 热点专家 / expert load balancing | 卡 0 原有 E0、E1、E2，新目标是 E2、E1、E4，谁要跨卡取回？ | 单副本练习里 E1 原位保留，E2 在本卡复制，只有 E4 需要跨卡。代价取决于专家原本在哪里。 | [DeepInfer 08](DeepInfer.md#08) · [W08](weeks/08.md) |
 | <a name="cp"></a>**上下文并行** | context parallelism / CP | 8 张卡每两张合算一个上下文，能组成几组？ | 按本课的离线入口是 4 组，设备总数为 DP × CP。专家并行可复用这些设备，不能再乘一次 EP。 | [DeepInfer 08](DeepInfer.md#08) |
 
@@ -94,6 +96,7 @@
 | <a name="prefill"></a>**Prefill** | 预填充 / 提示处理 | 处理完提示，生成第一枚新 token 还需要从头再算提示吗？ | 预填充已经给出最后一个提示位置的分数，可以直接从中选第一枚新 token。后续生成再消费它。 | [W09](weeks/09.md) · [DeepInfer 09](DeepInfer.md#09) |
 | <a name="decode"></a>**Decode** | 逐词解码 / 自回归生成 | 已经选出最后一枚 token，它的 KV 一定写入了吗？ | 选出和送入模型是两个时刻。如果选完即停，最后一枚还没有经历下一次前向。 | [W09](weeks/09.md) |
 | <a name="kv"></a>**KV Cache** | 键值缓存 / KV 缓存 | 输入 6 枚，再生成 5 枚，为什么最后一次前向后缓存长 10？ | 预填充写入 6 枚。生成第 2 至第 5 枚时又送入 4 枚。最后选出的那一枚还没有送回去。 | [W09](weeks/09.md) · [Qwen 1](Qwen.md#1) · [DeepInfer 09](DeepInfer.md#09) |
+| <a name="rag"></a>**检索增强生成** | RAG / retrieval-augmented generation | 有两份相同文档，一定能直接复用缓存吗？ | 检索结果会组成模型输入。文档相同仍要检查顺序、开头的提示和缓存是否有效。 | [ContextPilot](Frontier.md#rag) |
 | <a name="gqa"></a>**GQA** | 分组查询注意力 / KV 头 / grouped-query attention | 有 14 个查询头、2 个 KV 头，估算 KV 容量用哪个？ | 用 2 个 KV 头。未压缩、无共享的理想缓存每个位置占 2 × 层数 × KV 头数 × 头维度 × 元素字节数。 | [W09](weeks/09.md) |
 | <a name="spec"></a>**推测解码** | speculative decoding / DSpark / 草稿验证 | 草稿模型一次提议 5 枚，就一定能多输出 5 枚吗？ | 目标模型仍要验证候选。要同时看接受了多少和验证每一步花了多长时间。 | [W09](weeks/09.md) · [DeepInfer 11](DeepInfer.md#11) |
 | <a name="accept"></a>**草稿接受率** | acceptance rate / MTP | 计数 6∶4、0∶0、6∶3 中，草稿接受率是多少？ | 在这版 DeepInfer 中，每个非空对两侧各扣一枚主模型 token。得到 5 ÷ 10 = 50%。没有草稿时该比率无定义。 | [DeepInfer 11](DeepInfer.md#11) |

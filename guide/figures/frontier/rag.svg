@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 226" width="724" height="226" role="img">
+  <title>ContextPilot 检索文档的排列与连续前缀命中</title>
+  <svg x="0" y="0" width="356" height="226" viewBox="0 0 356 226" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+    <title>历史为 ABC，本次为 BAD。文档虽重叠，却没有相同的文档前缀。</title>
+    <rect x="0" y="0" width="356" height="226" rx="14" fill="#f4f7f6"/>
+    <text x="17" y="28" font-size="17" font-weight="650" fill="#132f2c" text-anchor="start">直接拼接 · 首块就不同</text>
+    <text x="17" y="50" font-size="13" font-weight="460" fill="#506962" text-anchor="start">假设系统提示相同，只数文档部分</text>
+    <text x="16" y="91" font-size="14" font-weight="550" fill="#506962" text-anchor="start">历史</text>
+    <rect x="68" y="67" width="61" height="36" rx="7" fill="#e3ebe8"/>
+    <text x="98.5" y="90.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">A</text>
+    <rect x="135" y="67" width="61" height="36" rx="7" fill="#e3ebe8"/>
+    <text x="165.5" y="90.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">B</text>
+    <rect x="202" y="67" width="61" height="36" rx="7" fill="#e3ebe8"/>
+    <text x="232.5" y="90.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">C</text>
+    <path d="M271 85L288 85" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M283 81l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="294" y="67" width="46" height="36" rx="7" fill="#e1ebf9"/>
+    <text x="317" y="90.1" font-size="15" font-weight="620" fill="#375687" text-anchor="middle">问</text>
+    <text x="16" y="144" font-size="14" font-weight="550" fill="#506962" text-anchor="start">本次</text>
+    <rect x="68" y="120" width="61" height="36" rx="7" fill="#e3ebe8"/>
+    <text x="98.5" y="143.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">B</text>
+    <rect x="135" y="120" width="61" height="36" rx="7" fill="#e3ebe8"/>
+    <text x="165.5" y="143.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">A</text>
+    <rect x="202" y="120" width="61" height="36" rx="7" fill="#e3ebe8"/>
+    <text x="232.5" y="143.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">D</text>
+    <path d="M271 138L288 138" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M283 134l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="294" y="120" width="46" height="36" rx="7" fill="#e1ebf9"/>
+    <text x="317" y="143.1" font-size="15" font-weight="620" fill="#375687" text-anchor="middle">问</text>
+    <path d="M98 104L98 118" stroke="#97451c" fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 3"/>
+    <path d="M17 184L339 184" stroke="#d2dfdb" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <text x="178" y="209" font-size="14" font-weight="600" fill="#97451c" text-anchor="middle">A 和 B 都出现过 · 命中 0 枚 token</text>
+  </svg>
+  <svg x="368" y="0" width="356" height="226" viewBox="0 0 356 226" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+    <title>把 BAD 调整成 ABD 以复用 AB，另附原排名 B、A、D。</title>
+    <rect x="0" y="0" width="356" height="226" rx="14" fill="#f4f7f6"/>
+    <text x="17" y="28" font-size="17" font-weight="650" fill="#132f2c" text-anchor="start">对齐前缀 · 保留检索优先级</text>
+    <text x="17" y="50" font-size="13" font-weight="460" fill="#506962" text-anchor="start">检索排名 B → A → D 作为提示附在后面</text>
+    <text x="16" y="91" font-size="14" font-weight="550" fill="#506962" text-anchor="start">历史</text>
+    <rect x="68" y="67" width="61" height="36" rx="7" fill="#d6eee5"/>
+    <text x="98.5" y="90.44" font-size="16" font-weight="620" fill="#076557" text-anchor="middle">A</text>
+    <rect x="135" y="67" width="61" height="36" rx="7" fill="#d6eee5"/>
+    <text x="165.5" y="90.44" font-size="16" font-weight="620" fill="#076557" text-anchor="middle">B</text>
+    <rect x="202" y="67" width="61" height="36" rx="7" fill="#e3ebe8"/>
+    <text x="232.5" y="90.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">C</text>
+    <path d="M271 85L288 85" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M283 81l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="294" y="67" width="46" height="36" rx="7" fill="#e1ebf9"/>
+    <text x="317" y="90.1" font-size="15" font-weight="620" fill="#375687" text-anchor="middle">问</text>
+    <path d="M98 104L98 118" stroke="#076557" fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 3"/>
+    <path d="M165 104L165 118" stroke="#076557" fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 3"/>
+    <text x="16" y="144" font-size="14" font-weight="550" fill="#506962" text-anchor="start">本次</text>
+    <rect x="68" y="120" width="61" height="36" rx="7" fill="#d6eee5"/>
+    <text x="98.5" y="143.44" font-size="16" font-weight="620" fill="#076557" text-anchor="middle">A</text>
+    <rect x="135" y="120" width="61" height="36" rx="7" fill="#d6eee5"/>
+    <text x="165.5" y="143.44" font-size="16" font-weight="620" fill="#076557" text-anchor="middle">B</text>
+    <rect x="202" y="120" width="61" height="36" rx="7" fill="#e3ebe8"/>
+    <text x="232.5" y="143.44" font-size="16" font-weight="620" fill="#506962" text-anchor="middle">D</text>
+    <path d="M271 138L288 138" stroke="#506962" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+    <path d="M283 134l5 4 -5 4" stroke="#506962" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="294" y="120" width="46" height="36" rx="7" fill="#e1ebf9"/>
+    <text x="317" y="143.1" font-size="15" font-weight="620" fill="#375687" text-anchor="middle">问</text>
+    <path d="M98 104L98 118" stroke="#076557" fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 3"/>
+    <path d="M165 104L165 118" stroke="#076557" fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 3"/>
+    <path d="M17 184L339 184" stroke="#d2dfdb" fill="none" stroke-linecap="round" stroke-width="1"/>
+    <text x="178" y="209" font-size="14" font-weight="600" fill="#076557" text-anchor="middle">命中 A 和 B · 共 2,000 枚 token</text>
+  </svg>
+</svg>
