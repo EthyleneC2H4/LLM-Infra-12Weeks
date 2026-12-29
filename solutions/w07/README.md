@@ -2,6 +2,8 @@
 
 [回到本周](../../weeks/07.md) · [全部题解](../README.md) · [独立题](../../labs/my_lab.py) · [完整 Python 文件](solution.py)
 
+**[并行与通信](../../topics.md#parallel)**　[有效词元加权](../../topics.md#weighting) · [DDP](../../topics.md#ddp)
+
 ## 先猜一次
 
 两个 rank 的局部平均损失是 1 和 3，有效 token 数分别是 2 和 6。全局按 token 平均是多少？

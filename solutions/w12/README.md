@@ -2,6 +2,8 @@
 
 [回到本周](../../weeks/12.md) · [全部题解](../README.md) · [独立题](../../labs/my_lab.py) · [完整 Python 文件](solution.py)
 
+**[部署与服务](../../topics.md#serving)**　[HTTP 服务](../../topics.md#http) · [P95](../../topics.md#p95) · [请求排队](../../topics.md#queue)
+
 ## 先猜一次
 
 请求在 0 ms 发出，8 ms 收到角色，40 ms 收到 ID 0，60 与 100 ms 收到另两枚，105 ms 收到结束事件。TTFT 与 TPOT 各是多少？

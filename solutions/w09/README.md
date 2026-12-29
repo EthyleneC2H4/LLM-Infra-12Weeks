@@ -2,6 +2,8 @@
 
 [回到本周](../../weeks/09.md) · [全部题解](../README.md) · [独立题](../../labs/my_lab.py) · [完整 Python 文件](solution.py)
 
+**[推理与缓存](../../topics.md#inference)**　[KV Cache](../../topics.md#kv) · [GQA](../../topics.md#gqa) · [Decode](../../topics.md#decode)
+
 ## 先猜一次
 
 提示长度为 6，生成了 5 枚新 token，恰好停在这里。最后一次前向保留了多少个位置的 KV？

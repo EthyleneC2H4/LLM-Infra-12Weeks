@@ -2,6 +2,8 @@
 
 [回到本周](../../weeks/01.md) · [全部题解](../README.md) · [独立题](../../labs/my_lab.py) · [完整 Python 文件](solution.py)
 
+**[模型基础](../../topics.md#model)**　[下一词预测](../../topics.md#next) · [因果掩码](../../topics.md#causal)
+
 ## 先猜一次
 
 输入 `^0017=`，希望模型复制四位数字。完整样本中，等号这个输入位置对应哪个标签？

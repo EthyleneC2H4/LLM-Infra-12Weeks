@@ -2,6 +2,8 @@
 
 [回到本周](../../weeks/08.md) · [全部题解](../README.md) · [独立题](../../labs/my_lab.py) · [完整 Python 文件](solution.py)
 
+**[并行与通信](../../topics.md#parallel)**　[张量并行](../../topics.md#tp) · [FSDP](../../topics.md#fsdp) · [专家负载均衡](../../topics.md#balance)
+
 ## 先猜一次
 
 W₁ 按列切、W₂ 按行切，各分片都输出形状 [16,8]。怎样还原目标输出 [16,8]？

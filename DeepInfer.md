@@ -14,6 +14,8 @@
 
 ## 从这里开始
 
+**[并行与通信](topics.md#parallel)**　[上下文并行](topics.md#cp) · [专家并行](topics.md#ep)
+
 **第一次运行**　8 张卡，每 2 张合算一个上下文，能分几组？打开终端，进入解压或克隆得到的学习包根目录，能看到 `index.html` 和 `labs/` 即可。只需要 Python 标准库，以下命令已用 Python 3.12 验证。在本地交互指南里可以直接复制含路径的命令。
 
 ```bash
@@ -67,6 +69,8 @@ cd ../..
 
 ## 跟着一个请求读源码
 
+**[推理调度](topics.md#scheduling)**　[推理引擎](topics.md#engine) · [异步调度](topics.md#async)
+
 假设输入是“天空是”，目标是生成下一个 token（模型一次处理的文字单位）。先把提示算一遍叫预填充（prefill），接着逐步生成叫解码（decode）。下文用 worker 指负责把计算交给设备的工作进程。按顺序读六个步骤，只追同一个 `request_id`。先猜它把什么交给下一步，再点文件名。运行时几步可以重叠。[本地定位脚本](labs/deepinfer_trace.py) · [12 个调用点](examples/deepinfer/trace.json)
 
 1. [入口](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/offline_inference.py#L32-L60)　从 `create_llm` 找并行参数、批次上限和提示准备，再找 [llm.generate](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/offline_inference.py#L92-L106)。观察最后交回给打印函数的对象。
@@ -91,11 +95,13 @@ cd ../..
 
 ## W08 · 一条请求用哪几张卡
 
+**[并行与通信](topics.md#parallel)**　[专家并行](topics.md#ep) · [上下文并行](topics.md#cp) · [专家负载均衡](topics.md#balance)
+
 **先想**　这里的专家是一组能独立处理部分 token 的网络参数。把同一段提示拆给两张卡，和把一个专家搬到另一张卡，各改变了什么？先用[请求图](#trace)分清“调度”负责选谁，“执行”负责怎么算。
 
 <a name="watch2603"></a>
 
-- [43:23–54:51 · 请求经过哪些组件](https://www.bilibili.com/video/BV1214q6nE1m/?t=2603)　[暂停 49:59](https://www.bilibili.com/video/BV1214q6nE1m/?t=2999)　开头还在总结模型，等画面切到请求流程。看到 GPU 两段工作之间的空隙，去读 [use_cuda_graph 的两个条件](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/model_runner.py#L74-L85)。
+- [43:23–54:51 · 请求经过哪些组件](https://www.bilibili.com/video/BV1214q6nE1m/?t=2603)　[暂停 49:59](https://www.bilibili.com/video/BV1214q6nE1m/?t=2999)　开头还在总结模型，等画面切到请求流程。看到 GPU 两段工作之间的空隙，去读 [use_cuda_graph 的两个条件](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/model_runner.py#L74-L85)。<br>[推理引擎](topics.md#engine) · [CUDA Graph](topics.md#graphs)
 
 CUDA Graph 可以把一组设备操作录下来重复提交，省去一部分逐个发起操作的开销。把它标在执行这一步。[PROMPT](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/engine/engine_type.py#L10-L12) 是专做提示预填充的引擎类型。`DEEPINFER_ENFORCE_EAGER` 表示强制逐步执行。
 
@@ -119,7 +125,7 @@ python3 labs/deepinfer_lab.py 08 --ep 8 --cp 2
 
 <a name="watch4426"></a>
 
-- [1:13:46–1:26:30 · 专家为什么要搬家](https://www.bilibili.com/video/BV1214q6nE1m/?t=4426)　[暂停 1:23:21](https://www.bilibili.com/video/BV1214q6nE1m/?t=5001)　找卡 0 从 `[E0,E1,E2]` 到 `[E5,E1,E4]` 的箭头。读 [先在本卡匹配](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/eplb/shuffle.py#L19-L28)，圈出原位不动的专家。
+- [1:13:46–1:26:30 · 专家为什么要搬家](https://www.bilibili.com/video/BV1214q6nE1m/?t=4426)　[暂停 1:23:21](https://www.bilibili.com/video/BV1214q6nE1m/?t=5001)　找卡 0 从 `[E0,E1,E2]` 到 `[E5,E1,E4]` 的箭头。读 [先在本卡匹配](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/eplb/shuffle.py#L19-L28)，圈出原位不动的专家。<br>[专家负载均衡](topics.md#balance) · [专家并行](topics.md#ep)
 
 这次换成两张卡的小例子。卡 1 原有 `[E3,E4,E5]`，每个专家只有一份。专家负载均衡（EPLB）根据[历史负载调整专家放置](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/eplb/policy.py#L55-L96)。先找原位，再找本卡其他槽，剩下的才[从别的卡接收](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/eplb/shuffle.py#L93-L112)。这里只看卡 0 要拿到的权重。
 
@@ -145,11 +151,13 @@ python3 labs/deepinfer_lab.py 08 --placement 2,1,4
 
 ## W09 · 缓存命中、推理窗口和预填充后缀
 
+**[推理与缓存](topics.md#inference)**　[KV Cache](topics.md#kv) · [滑动窗口](topics.md#swa) · [YoCo](topics.md#yoco)
+
 **先想**　见过的提示可以复用多少？生成新词时要留几个槽位？先处理后一个问题。滑动窗口注意力（SWA）只看近期位置，循环覆盖旧槽位。为了加快生成，可以先猜几枚 token 交给主模型验证。这些猜测叫草稿。草稿可能被拒绝，回退时还需要更早的状态。
 
 <a name="watch3900"></a>
 
-- [1:05:00–1:13:46 · 显存里的滑动窗口](https://www.bilibili.com/video/BV1214q6nE1m/?t=3900)　[暂停 1:11:28](https://www.bilibili.com/video/BV1214q6nE1m/?t=4288)　抄下 `128 + 6`。先把循环使用的槽位叫做推理环。从[推理环大小](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/cache_engine.py#L90-L93)点进[回退余量](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/environ.py#L232-L235)，看乘以 3 的变量来自哪里。
+- [1:05:00–1:13:46 · 显存里的滑动窗口](https://www.bilibili.com/video/BV1214q6nE1m/?t=3900)　[暂停 1:11:28](https://www.bilibili.com/video/BV1214q6nE1m/?t=4288)　抄下 `128 + 6`。先把循环使用的槽位叫做推理环。从[推理环大小](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/cache_engine.py#L90-L93)点进[回退余量](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/environ.py#L232-L235)，看乘以 3 的变量来自哪里。<br>[滑动窗口](topics.md#swa) · [KV Cache](topics.md#kv)
 
 用官方模型配置里的[窗口 128](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/1bae0e1088993b9b82de08f59de5be5a34e42170/config.json#L59) 和[最大草稿宽度 5](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/1bae0e1088993b9b82de08f59de5be5a34e42170/config.json#L146)。引擎会[读出这个上限](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_config_loader.py#L8-L16)，[压测脚本把业务回退上限设为 1](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L165-L170)。`nextn` 代表本次最多提议几枚草稿，0 表示关闭。画一条标着 128 的线段，在右侧补出回退的长度。
 
@@ -174,7 +182,7 @@ python3 labs/deepinfer_lab.py 09 --nextn 0
 
 <a name="watch6224"></a>
 
-- [1:43:44–1:51:47 · 哪些层能少算一段](https://www.bilibili.com/video/BV1214q6nE1m/?t=6224)　[暂停 1:48:31](https://www.bilibili.com/video/BV1214q6nE1m/?t=6511)　看到 YoCo 图中后面几层只画了末尾一段，先遮住数字。读 [KEEP_TOKENS 的下限](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/model_runner.py#L111-L120)，检查这里加的是哪种回退量。
+- [1:43:44–1:51:47 · 哪些层能少算一段](https://www.bilibili.com/video/BV1214q6nE1m/?t=6224)　[暂停 1:48:31](https://www.bilibili.com/video/BV1214q6nE1m/?t=6511)　看到 YoCo 图中后面几层只画了末尾一段，先遮住数字。读 [KEEP_TOKENS 的下限](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/model_runner.py#L111-L120)，检查这里加的是哪种回退量。<br>[YoCo](topics.md#yoco) · [前缀缓存](topics.md#prefix)
 
 预填充（prefill）先处理提示。YoCo 的后续层复用前面算出的键和值（KV）。这里只讨论启用截断时这些层保留的末尾查询。`compact` 会移除前面的查询，`mask` 仍计算全部查询，只限制可见范围。[两种模式](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/environ.py#L207-L213)
 
@@ -226,11 +234,13 @@ python3 -S -m labs.deepinfer_yoco --official
 
 ## W10 · 一条 FP4 索引向量占多少字节
 
+**[量化与存储](topics.md#precision)**　[FP4](topics.md#fp4) · [缩放因子](topics.md#scale) · [位打包](topics.md#packing)
+
 **先想**　上一节数位置，这一节数一个位置占多少字节。索引器给缓存块打分，挑出值得注意力继续读取的候选块。决定“选哪块”和决定“存多大”分别要看哪里？
 
 <a name="watch5190"></a>
 
-- [1:26:30–1:35:44 · 算子与低精度](https://www.bilibili.com/video/BV1214q6nE1m/?t=5190)　[暂停 1:31:35](https://www.bilibili.com/video/BV1214q6nE1m/?t=5495)　在算子分工图上找到 DeepSelect。按 [topk 的导入](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/models/v4_modules/index_attn.py#L8-L18)找到[候选块选择](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/models/v4_modules/index_attn.py#L208-L223)，看它往 `output_idx` 写什么。
+- [1:26:30–1:35:44 · 算子与低精度](https://www.bilibili.com/video/BV1214q6nE1m/?t=5190)　[暂停 1:31:35](https://www.bilibili.com/video/BV1214q6nE1m/?t=5495)　在算子分工图上找到 DeepSelect。按 [topk 的导入](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/models/v4_modules/index_attn.py#L8-L18)找到[候选块选择](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/models/v4_modules/index_attn.py#L208-L223)，看它往 `output_idx` 写什么。<br>[FP4](topics.md#fp4) · [缩放因子](topics.md#scale)
 
 刚才找到的是候选块的编号。用[模型里的 128 维索引](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/1bae0e1088993b9b82de08f59de5be5a34e42170/config.json#L123)做起点，打开[索引缓存的字节公式](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/cache_engine.py#L75-L82)，只读 `per_token_bytes`。1 字节有 8 位，FP4 的每个值用 4 位，每两个值装在 1 字节里。此外每 32 个值还共享一个 1 字节的缩放因子，读回时用它恢复数值的尺度。
 
@@ -261,11 +271,13 @@ python3 labs/deepinfer_lab.py 10 --index-dim 256
 
 ## W11 · 异步调度与 DSpark
 
+**[推理调度](topics.md#scheduling)**　[异步调度](topics.md#async) · [推测解码](topics.md#spec) · [草稿接受率](topics.md#accept)
+
 **先想**　主机（CPU）负责选请求和处理结果，设备（这里以 GPU 为例）负责计算。主机提交一轮工作后，结果要到什么时候才能交回来？
 
 <a name="watch3291"></a>
 
-- [54:51–1:05:00 · GPU 在等哪段 CPU 工作](https://www.bilibili.com/video/BV1214q6nE1m/?t=3291)　[暂停 1:01:54](https://www.bilibili.com/video/BV1214q6nE1m/?t=3714)　在串行时间线上圈出后处理和下一轮调度。对照[修订后的异步顺序](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L326-L336)，把上一轮后处理移到本轮前向计算下方。
+- [54:51–1:05:00 · GPU 在等哪段 CPU 工作](https://www.bilibili.com/video/BV1214q6nE1m/?t=3291)　[暂停 1:01:54](https://www.bilibili.com/video/BV1214q6nE1m/?t=3714)　在串行时间线上圈出后处理和下一轮调度。对照[修订后的异步顺序](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L326-L336)，把上一轮后处理移到本轮前向计算下方。<br>[异步调度](topics.md#async)
 
 沿着 worker 依次找[发起前向、处理上一轮、发起采样](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/worker.py#L122-L157)，再看[保存本轮状态](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/worker/worker.py#L188-L197)。开启异步调度（ZOS）时，CPU 发出调用和设备完成计算可能相隔一段时间。视频发布后官方[修订过顺序说明](https://github.com/deepseek-ai/DeepInfer/commit/fb8c0ad63f1abbe96f2a1da5a09170839694d119)，本题沿用修订版。
 
@@ -286,7 +298,7 @@ python3 labs/deepinfer_lab.py 11 --rounds 2
 
 <a name="watch5744"></a>
 
-- [1:35:44–1:43:44 · 草稿怎样算被接受](https://www.bilibili.com/video/BV1214q6nE1m/?t=5744)　[暂停 1:40:35](https://www.bilibili.com/video/BV1214q6nE1m/?t=6035)　画面里的 α 略小于 1。找到[旧版的修正项](https://github.com/deepseek-ai/DeepInfer/blob/9bd9cf243fc53ef9afbf8f04d391d989117d6ab9/deepinfer/model_executor/layers/tilelang_ops/cuda/fused_sample.py#L438-L443)，再看[课程版在哪里传入两组概率](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/cuda/fused_sample.py#L465-L474)。先分清采样规则和事后统计。
+- [1:35:44–1:43:44 · 草稿怎样算被接受](https://www.bilibili.com/video/BV1214q6nE1m/?t=5744)　[暂停 1:40:35](https://www.bilibili.com/video/BV1214q6nE1m/?t=6035)　画面里的 α 略小于 1。找到[旧版的修正项](https://github.com/deepseek-ai/DeepInfer/blob/9bd9cf243fc53ef9afbf8f04d391d989117d6ab9/deepinfer/model_executor/layers/tilelang_ops/cuda/fused_sample.py#L438-L443)，再看[课程版在哪里传入两组概率](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/deepinfer/model_executor/layers/tilelang_ops/cuda/fused_sample.py#L465-L474)。先分清采样规则和事后统计。<br>[推测解码](topics.md#spec) · [草稿接受率](topics.md#accept)
 
 DSpark 先提议草稿，再由主模型验证。变长验证会根据置信度分配工作，CPU 先定总预算，设备再决定各请求的长度。[置信度与调度](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L299-L324)
 
@@ -318,11 +330,13 @@ python3 labs/deepinfer_lab.py 11 --counts 1:1,0:0
 
 ## W12 · 三份记录能回答什么
 
+**[部署与服务](topics.md#serving)**　[吞吐量](topics.md#throughput) · [TTFT](topics.md#ttft) · [P95](topics.md#p95)
+
 **先想**　一个用户觉得第一个字出来得慢。应该去看正确率、每秒生成多少 token，还是这次请求的时间记录？这节课要为每个问题找到合适的证据。
 
 <a name="watch7207"></a>
 
-- [2:00:07–2:09:45 · 线上服务如何安排预填充](https://www.bilibili.com/video/BV1214q6nE1m/?t=7207)　[暂停 2:05:27](https://www.bilibili.com/video/BV1214q6nE1m/?t=7527)　找到每步时间预算。对照[线上负载均衡说明](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L133-L143)的 `cost(q, c)`，圈出本次要处理的长度 q 和已经算好的前缀长度 c。
+- [2:00:07–2:09:45 · 线上服务如何安排预填充](https://www.bilibili.com/video/BV1214q6nE1m/?t=7207)　[暂停 2:05:27](https://www.bilibili.com/video/BV1214q6nE1m/?t=7527)　找到每步时间预算。对照[线上负载均衡说明](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/doc/inference_deployment_qa.md?plain=1#L133-L143)的 `cost(q, c)`，圈出本次要处理的长度 q 和已经算好的前缀长度 c。<br>[Prefill](topics.md#prefill) · [请求排队](topics.md#queue)
 
 沿用第 9 周的提示。已有前缀 c = 28,672，这一步能否一次算完余下 4,096 枚？还要知道剩余时间预算和代价模型。换到公开[离线压测的 decode 窗口](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/benchmark.py#L407-L419)，它测的是稳定解码阶段的步速。打开[两行教学 JSONL](examples/deepinfer/teaching.jsonl)，每一行是一组虚构数据。先找 `decode_avg_sps`（步/秒），再找每个数据并行进程的请求数 `decode_num_requests`。
 
@@ -354,7 +368,7 @@ python3 upstream/DeepInfer/examples/sweep/plot_pareto.py --mode decode --result_
 
 <a name="watch7785"></a>
 
-- [2:09:45–2:16:52 · 正确率评测和性能压测](https://www.bilibili.com/video/BV1214q6nE1m/?t=7785)　[暂停 2:13:16](https://www.bilibili.com/video/BV1214q6nE1m/?t=7996)　在 AIME 那行找到 30 和 32，对照 [Pass@1 的统计方式](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/eval/README.md?plain=1#L10-L17)。两数相乘得到什么单位？
+- [2:09:45–2:16:52 · 正确率评测和性能压测](https://www.bilibili.com/video/BV1214q6nE1m/?t=7785)　[暂停 2:13:16](https://www.bilibili.com/video/BV1214q6nE1m/?t=7996)　在 AIME 那行找到 30 和 32，对照 [Pass@1 的统计方式](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/eval/README.md?plain=1#L10-L17)。两数相乘得到什么单位？<br>[模型评测](topics.md#eval) · [吞吐量](topics.md#throughput)
 
 **预测**　要判断慢请求的首字时间（TTFT）里，排队占了多少，应该补哪份记录？
 
@@ -379,6 +393,8 @@ python3 solutions/w12/diagnose.py --run 1 --length 64 --concurrency 4
 <a name="hardware"></a>
 
 ## 有合适设备再跑完整引擎
+
+**[部署与服务](topics.md#serving)**　[模型部署](topics.md#deploy) · [吞吐量](topics.md#throughput)
 
 **先看环境。** 这个版本列出的设备是 NVIDIA SM100 或搭配 aarch64 主机的昇腾 950。构建要求 Linux、Python 3.12、GCC 13 或更高，按设备使用 CUDA 13.2 及以上或 CANN 9.3。普通 Mac、本地 CPU 和其他型号的卡都不在这份官方支持清单中。[环境与硬件](https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/README.md?plain=1#L33-L85)
 
@@ -433,6 +449,8 @@ fi
 <a name="finish"></a>
 
 ## 专题验收
+
+**[部署与服务](topics.md#serving)**　[推理引擎](topics.md#engine) · [吞吐量](topics.md#throughput) · [请求排队](topics.md#queue)
 
 用三道题检查能否独立读代码、复算指标并说明结论的适用范围。第 12 周最后 5 分钟先写要点，完整推导可放进结业报告。
 

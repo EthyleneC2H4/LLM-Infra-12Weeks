@@ -2,6 +2,8 @@
 
 [回到本周](../../weeks/10.md) · [全部题解](../README.md) · [独立题](../../labs/my_lab.py) · [完整 Python 文件](solution.py)
 
+**[量化与存储](../../topics.md#precision)**　[位打包](../../topics.md#packing) · [缩放因子](../../topics.md#scale)
+
 ## 先猜一次
 
 矩阵有 3 行 5 列，4 位连续打包，每行附加一个 FP32 scale。至少要多少字节？

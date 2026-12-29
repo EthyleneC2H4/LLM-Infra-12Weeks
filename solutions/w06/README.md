@@ -2,6 +2,8 @@
 
 [回到本周](../../weeks/06.md) · [全部题解](../README.md) · [独立题](../../labs/my_lab.py) · [完整 Python 文件](solution.py)
 
+**[GPU 与算子](../../topics.md#gpu)**　[在线 softmax](../../topics.md#softmax) · [矩阵分块](../../topics.md#tile)
+
 ## 先猜一次
 
 第一块分数为 [1, 2]，第二块为 [5]。读到第二块时，旧分母要乘什么？

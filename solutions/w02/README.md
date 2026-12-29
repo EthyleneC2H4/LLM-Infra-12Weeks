@@ -2,6 +2,8 @@
 
 [回到本周](../../weeks/02.md) · [全部题解](../README.md) · [独立题](../../labs/my_lab.py) · [完整 Python 文件](solution.py)
 
+**[训练优化](../../topics.md#training)**　[反向传播](../../topics.md#autograd) · [优化器](../../topics.md#optim) · [学习率](../../topics.md#lr)
+
 ## 先猜一次
 
 把学习率设为 0，仍然运行 backward 和 step。哪种结果合理？

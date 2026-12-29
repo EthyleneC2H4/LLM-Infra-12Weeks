@@ -16,6 +16,7 @@ from activities import QUESTIONS
 from bs4 import BeautifulSoup, NavigableString
 from deepinfer_page import TOPICS, render_deepinfer
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from knowledge import Knowledge
 from lesson_links import (
     anchor_sections,
     connect_lessons,
@@ -42,6 +43,7 @@ DOCUMENTS = {
     "home": ("README.md", "学习概览"),
     "solutions": ("solutions/README.md", "练习与题解"),
     "videos": ("videos.md", "视频课表"),
+    "topics": ("topics.md", "知识标签"),
     "resources": ("resources.md", "课程与资源"),
     "labs": ("labs/README.md", "实验手册"),
     "deepinfer": ("DeepInfer.md", "DeepInfer 专题"),
@@ -514,6 +516,7 @@ def build():
     docs = {slug: path for slug, (path, _) in DOCUMENTS.items()}
     titles = {slug: title for slug, (_, title) in DOCUMENTS.items()}
     source = {slug: read_page(file, files) for slug, file in docs.items()}
+    knowledge = Knowledge(source, template)
     clips = parse_clips(source["videos"])
     di_clips = []
     qwen_clips=[]
@@ -535,6 +538,7 @@ def build():
     start = next(h for h in home.select("h2") if h.get_text().startswith("先写自己的答案"))
     more = str(start) + "".join(str(sibling) for sibling in start.next_siblings)
     pages = {"home": template("home", weeks=weeks, more=more)}
+    pages["topics"] = template("knowledge-index", fields=knowledge.fields, concepts=knowledge.concepts)
     pages["notebook"] = template("notebook", weeks=weeks)
     docs["notebook"] = "review.md"
     titles["notebook"] = "学习笔记"
@@ -564,8 +568,10 @@ def build():
             if slug == "resources":
                 part.select_one('a[href="#home"]')["data-current"] = ""
             pages[slug] = str(part)
+    clip_map = {clip["id"]: clip for clip in [*clips, *di_clips, *qwen_clips]}
     for slug, markup in pages.items():
         page = html(markup)
+        knowledge.attach(page,slug,weeks,clip_map)
         locate_files(page, slug, files, ROOT)
         pages[slug] = str(page)
     data = {
@@ -576,6 +582,8 @@ def build():
         "clips": clips,
         "diClips": di_clips,
         "qwenClips":qwen_clips,
+        "concepts": knowledge.concepts,
+        "domains": knowledge.fields,
     }
     for key, suffix in [("trace", "base"), ("sortedTrace", "sorted")]:
         path = ROOT / f"examples/w11/w11-{suffix}.json"
@@ -601,11 +609,12 @@ def build():
                     "plan.css",
                     "deepinfer.css",
                     "qwen.css",
+                    "knowledge.css",
                 )
             ),
             javascript="\n".join(
                 (HERE / name).read_text(encoding="utf-8")
-                for name in ("reader.js", "widgets.js", "readout.js", "deepinfer.js","qwen.js")
+                for name in ("knowledge.js", "reader.js", "widgets.js", "readout.js", "deepinfer.js","qwen.js")
             ),
         )
         + "\n"

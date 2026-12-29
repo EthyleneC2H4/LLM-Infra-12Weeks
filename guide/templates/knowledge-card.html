@@ -1,0 +1,24 @@
+<dialog id="recall-card" aria-labelledby="k-title">
+  <div class="dialoghead">
+    <b id="k-area"></b>
+    <button class="icon-btn" type="button" data-close aria-label="关闭知识卡片">{{ icon('close') }}</button>
+  </div>
+  <div class="k-body">
+    <div class="k-card-top">
+      <h2 id="k-title"></h2>
+      <button type="button" id="k-pin" aria-pressed="false">{{ icon('bookmark') }}<span>加入待复习</span></button>
+    </div>
+    <p id="k-alias"></p>
+    <section class="k-recall">
+      <b>先回想</b>
+      <p id="k-question"></p>
+      <details id="k-reveal"><summary>核对要点</summary><p id="k-answer"></p></details>
+    </section>
+    <div class="k-related"><h3>在哪些课用到</h3><a href="#topics">全部标签 {{ icon('arrow') }}</a></div>
+    <div id="k-links"></div>
+    <details id="k-resources" hidden>
+      <summary>再看相关资料</summary>
+      <div id="k-resource-items"></div>
+    </details>
+  </div>
+</dialog>

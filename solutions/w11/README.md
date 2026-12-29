@@ -2,6 +2,8 @@
 
 [回到本周](../../weeks/11.md) · [全部题解](../README.md) · [独立题](../../labs/my_lab.py) · [完整 Python 文件](solution.py)
 
+**[推理调度](../../topics.md#scheduling)**　[分页缓存](../../topics.md#paged) · [前缀缓存](../../topics.md#prefix) · [连续批处理](../../topics.md#batch)
+
 ## 先猜一次
 
 两条请求都长 9 个 token，块长 4。相同前缀从 3 个增加到 4 个，物理块数怎样变化？

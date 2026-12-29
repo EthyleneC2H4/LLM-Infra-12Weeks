@@ -128,6 +128,7 @@
     "deepinfer",
     "diAnswers",
     "qwen",
+    "reviewTags",
   ];
   const validKeys = {
     done: new Set(weekIds.flatMap((id) => letters.map((k) => id + k))),
@@ -138,6 +139,7 @@
     deepinfer: new Set(diWeeks),
     diAnswers: new Set(data.diClips.map((clip) => clip.id)),
     qwen: new Set(["1", "2", "3", "4"]),
+    reviewTags: new Set(Object.keys(data.concepts)),
     warmup: new Set([
       "labels",
       "shape",
@@ -161,6 +163,7 @@
     deepinfer: {},
     diAnswers: {},
     qwen: {},
+    reviewTags: {},
   });
   function validWarmup(key, value) {
     if (key === "checked" || key === "preferred")
@@ -840,7 +843,13 @@
     });
   }
 
+  const knowledge = setupKnowledge(
+    data,
+    () => state.reviewTags,
+    (key, value) => change("reviewTags", key, value),
+  );
   function filterVideos() {
+    const concept = get("video-concept").value;
     const selectedWeek = get("video-week").value,
       filter = get("video-status").value;
     let n = 0,
@@ -851,6 +860,7 @@
       const marked = !!state.seen[clip.id];
       row.hidden =
         !(selectedWeek === "all" || selectedWeek === clip.week) ||
+        (concept !== "all" && !clip.concepts.includes(concept)) ||
         (filter === "seen" && !marked) ||
         (filter === "remaining" && marked);
       if (!row.hidden) {
@@ -925,9 +935,11 @@
     };
   }
   get("video-week").onchange = filterVideos;
+  get("video-concept").onchange = filterVideos;
   get("video-status").onchange = filterVideos;
   get("clear-videos").onclick = () => {
     get("video-week").value = "all";
+    get("video-concept").value = "all";
     get("video-status").value = "all";
     filterVideos();
     get("video-week").focus();
@@ -1182,9 +1194,32 @@
       "当前进度 " + get("nprogress").textContent,
       "",
     ];
+    const pinned = Object.entries(data.concepts).filter(
+      ([key]) => state.reviewTags[key],
+    );
+    if (pinned.length) {
+      lines.push("## 待复习的知识点", "");
+      for (const [, entry] of pinned)
+        lines.push(
+          "- **" +
+            entry.label +
+            "**（" +
+            data.domains[entry.field] +
+            "） " +
+            entry.ask,
+        );
+      lines.push("");
+    }
     for (const week of weeks) {
       const id = "w" + week.no;
       lines.push("## " + id.toUpperCase() + " · " + week.title, "");
+      lines.push(
+        "本周知识点　" +
+          all("h1 + .knowledge [data-concept]", get(id))
+            .map((a) => a.textContent)
+            .join(" · "),
+        "",
+      );
       const hours = state.hours[id] || 6;
       lines.push("本周计划 " + hours + " 小时 · 核心 6 小时", "");
       letters.forEach((k, i) =>
@@ -1374,6 +1409,7 @@
     }
   };
   function renderState() {
+    knowledge.paint();
     restoreWarmup(state.warmup);
     syncResponses();
     paintQuizzes();
@@ -1499,6 +1535,15 @@
     get("source").href = data.docs[active];
     let target = place ? get(active + "-" + place) : null;
     if (target && !page.contains(target)) target = null;
+    if (active === "topics" && !history.state?.guide) {
+      if (place === "saved") {
+        knowledge.showArea("", true);
+        target = null;
+      } else if (Object.hasOwn(data.domains, place)) {
+        knowledge.showArea(place);
+        target = null;
+      } else if (!place || target?.hidden) knowledge.showArea();
+    }
     if (target?.matches(".di-window")) target.closest("details").open = true;
     if (
       target?.matches(
@@ -1567,7 +1612,8 @@
   }
   function openActivity(link) {
     const d = link.dataset;
-    if (d.task) {
+    if (d.concept) knowledge.show(d.concept);
+    else if (d.task) {
       const clip = clipsById.get(d.task);
       openNote(clip.week, clip.id);
     } else if (d.write) openNote(d.write, d.entry);
@@ -1964,6 +2010,21 @@
     query = get("query"),
     results = get("matches");
   const entries = [];
+  entries.push({
+    name: "知识标签",
+    kind: "复习",
+    to: "topics",
+    more: "按领域查看知识点 待复习",
+  });
+  for (const [key, item] of Object.entries(data.concepts)) {
+    entries.push({
+      name: item.label,
+      kind: "知识点 · " + data.domains[item.field],
+      to: "topics-" + key,
+      concept: key,
+      more: item.alias + " " + item.ask,
+    });
+  }
   for (const [path, code] of Object.entries(data.files)) {
     if (!path.endsWith(".py")) continue;
     const functions = Array.from(
@@ -2063,7 +2124,7 @@
     });
   }
   for (const [slug, title] of Object.entries(data.titles)) {
-    if (slug === "deepinfer") continue;
+    if (slug === "deepinfer" || slug === "topics") continue;
     if (!/^[ws]\d{2}$/.test(slug))
       entries.push({
         name: title,
@@ -2094,7 +2155,9 @@
         return {
           entry,
           rank:
-            entry.file && entry.more.toLowerCase().split(" ").includes(text)
+            entry.concept && knowledge.exact(entry.concept, text)
+              ? 5
+              : entry.file && entry.more.toLowerCase().split(" ").includes(text)
               ? 4
               : terms.every((t) => full.includes(t))
               ? terms.every((t) => name.includes(t))
@@ -2109,8 +2172,8 @@
       .sort((a, b) => b.rank - a.rank);
     const suggestions = text
       ? hit.slice(0, 25).map((item) => item.entry)
-      : ["videos", "labs", "solutions", "notebook", "review"].map((to) =>
-          entries.find((e) => e.to === to),
+      : ["topics", "videos", "labs", "solutions", "notebook", "review"].map(
+          (to) => entries.find((e) => e.to === to),
         );
     get("find-status").textContent = !text
       ? "常用入口"
@@ -2123,6 +2186,10 @@
         label = document.createElement("span"),
         kind = document.createElement("small");
       a.href = entry.file ? entry.to : "#" + entry.to;
+      if (entry.concept) {
+        a.dataset.concept = entry.concept;
+        a.setAttribute("aria-haspopup", "dialog");
+      }
       label.textContent = entry.name;
       kind.textContent = entry.kind;
       if (entry.file) {

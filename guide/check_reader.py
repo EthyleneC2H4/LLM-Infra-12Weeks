@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 import check_deepinfer
+import check_knowledge
 import check_location
 import check_path
 import check_plan
@@ -257,6 +258,8 @@ def main() -> None:
             check_deepinfer.check_di_editor,
             check_qwen.check_qwen_route,
             check_qwen.check_qwen_results,
+            check_knowledge.check_knowledge,
+            check_knowledge.check_label_search,
         ):
             context = browser.new_context(locale="zh-CN", reduced_motion="reduce")
             context.route(re.compile(r"^https?://"), lambda route: route.abort())

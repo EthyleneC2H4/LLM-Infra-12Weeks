@@ -1,0 +1,4 @@
+<div class="knowledge{% if not field %} k-inline{% endif %}" role="group" aria-label="{{ '课程知识标签' if field else '相关知识点' }}">
+  {% if field %}<a class="k-domain" href="#topics-{{ field }}" data-area="{{ field }}" title="查看{{ fields[field] }}领域的全部知识点">{{ fields[field] }}</a>{% endif %}
+  {% for key in terms %}<a class="k-tag" href="#topics-{{ key }}" data-concept="{{ key }}" aria-haspopup="dialog">{{ concepts[key].label }}</a>{% endfor %}
+</div>

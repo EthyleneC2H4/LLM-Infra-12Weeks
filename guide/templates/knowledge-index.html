@@ -1,0 +1,27 @@
+{% from "icons.html" import icon %}
+<h1>知识标签</h1>
+<p class="k-lead">从一个知识点找回相关视频、实验和作业。先试着回答，再展开核对要点。想多练一次，就把它放进待复习。</p>
+<div class="k-tools" id="topics-saved">
+  <label class="k-input">{{ icon('search') }}<input type="search" id="k-find" placeholder="搜知识点，试试 KV、微调、首字延迟" aria-label="搜索知识点和别名" autocomplete="off"></label>
+  <button type="button" id="k-only" aria-pressed="false">{{ icon('bookmark') }}待复习 <span id="k-pinned-count">0</span></button>
+</div>
+<div class="k-filters" role="group" aria-label="按领域筛选知识点">
+  <button type="button" data-domain-filter="" aria-pressed="true">全部</button>
+  {% for key, label in fields.items() %}<button type="button" data-domain-filter="{{ key }}" aria-pressed="false">{{ label }}</button>{% endfor %}
+</div>
+<div class="k-result"><span id="k-count" role="status"></span><button type="button" id="k-clear" hidden>清除筛选</button></div>
+<p id="k-empty" hidden></p>
+{% for area, caption in fields.items() %}
+<section class="k-section" data-area="{{ area }}">
+  <h2 id="topics-{{ area }}" tabindex="-1" data-section>{{ caption }}</h2>
+  <div class="k-grid">
+    {% for key,c in concepts.items() if c.field==area %}
+    <a class="k-item" id="topics-{{ key }}" href="#topics-{{ key }}" data-concept="{{ key }}" aria-haspopup="dialog">
+      <span><b>{{ c.label }}</b>{{ icon("bookmark") }}</span>
+      <small>{{ c.alias }}</small>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+<p class="tiny">按本课的教学设置整理，核对时可回到对应课次查看题目和出处。复习标记只保存在当前浏览器，可随学习进度一起备份。</p>

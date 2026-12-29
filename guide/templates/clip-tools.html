@@ -6,6 +6,7 @@
       {% for w in weeks %}<option value="w{{w.no}}">第 {{ w.no|int }} 周　{{ w.short }}</option>{% endfor %}
     </select>
   </label>
+  <label><span class="sr-only">按知识点筛选</span><select id="video-concept"><option value="all">全部知识点</option></select></label>
   <label><span class="sr-only">观看状态</span>
     <select id="video-status"><option value="all">全部状态</option><option value="remaining">未看完</option><option value="seen">已看完</option></select>
   </label>

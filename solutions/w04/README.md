@@ -2,6 +2,8 @@
 
 [回到本周](../../weeks/04.md) · [全部题解](../README.md) · [独立题](../../labs/my_lab.py) · [完整 Python 文件](solution.py)
 
+**[后训练](../../topics.md#post)**　[损失掩码](../../topics.md#mask) · [可验证奖励](../../topics.md#rlvr) · [DPO](../../topics.md#dpo)
+
 ## 先猜一次
 
 输入序列以 6 个提示 token 开头，标签已经左移一位。应该屏蔽多少个目标？

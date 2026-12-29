@@ -2,6 +2,8 @@
 
 [回到本周](../../weeks/05.md) · [全部题解](../README.md) · [独立题](../../labs/my_lab.py) · [完整 Python 文件](solution.py)
 
+**[GPU 与算子](../../topics.md#gpu)**　[算术强度](../../topics.md#intensity) · [显存估算](../../topics.md#memory)
+
 ## 先猜一次
 
 长度 1,003 的向量，块长从 128 改为 64。最后共有多少个无效位置？

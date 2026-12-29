@@ -10,6 +10,7 @@
   <input id="backup-file" hidden type="file" accept="application/json,.json">
 </div>
 <p class="library-status storage" aria-live="polite">仅保存在当前浏览器。换设备前请导出备份。</p>
+<a class="k-study" id="k-study" href="#topics-saved" hidden>{{ icon('bookmark') }}<span></span>{{ icon('arrow') }}</a>
 <div class="notebook-list">
   {% for w in weeks %}
   <section class="journal" data-journal="w{{ w.no }}">
@@ -20,4 +21,4 @@
   </section>
   {% endfor %}
 </div>
-<p class="tiny">Markdown 适合阅读。JSON 备份包含每周时长、课次勾选、视频标记和停点、DeepInfer 专题进度、热身进度、练习与加练回答、预测题选择和周记，可在新设备恢复。导入前会核对内容并请你确认。</p>
+<p class="tiny">Markdown 包含每周知识点和待复习问题。JSON 备份包含每周时长、课次勾选、视频标记和停点、两个专题的进度、待复习标签、热身进度、练习与加练回答、预测题选择和周记，可在新设备恢复。导入前会核对内容并请你确认。</p>

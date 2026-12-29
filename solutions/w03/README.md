@@ -2,6 +2,8 @@
 
 [回到本周](../../weeks/03.md) · [全部题解](../README.md) · [独立题](../../labs/my_lab.py) · [完整 Python 文件](solution.py)
 
+**[数据与评测](../../topics.md#data)**　[数据去重](../../topics.md#dedup) · [断点恢复](../../topics.md#resume)
+
 ## 先猜一次
 
 两次训练开始时权重相同，训练结束时整串正确率也相同。能证明断点恢复正确吗？

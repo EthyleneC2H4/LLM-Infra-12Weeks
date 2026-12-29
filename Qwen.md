@@ -12,6 +12,8 @@
 
 ## 第一次上手
 
+**[部署与服务](topics.md#serving)**　[模型部署](topics.md#deploy) · [解码策略](topics.md#sampling)
+
 **先试一道题**　用 A 表示账号、B 表示物流、C 表示退款、D 表示发票。普通填 0，紧急填 1。答案只允许两个字符。给开头的工单写一个编码，再揭开答案。
 
 <details>
@@ -71,10 +73,12 @@ python3.12 -m venv .qwen-venv
 
 ## 第 1 周 · 部署与推理
 
+**[部署与服务](topics.md#serving)**　[模型部署](topics.md#deploy) · [解码策略](topics.md#sampling) · [KV Cache](topics.md#kv)
+
 **本周交付**　让原模型接收一条本机 HTTP 请求，保存一份开发集基线。环境与数据 45 分钟，视频与暂停 60 分钟，两种解码 75 分钟，缓存 60 分钟，服务 60 分钟，记录错例 60 分钟。
 
-- [31:00–45:50 · Karpathy 从 logits 到生成循环](https://www.youtube.com/watch?v=l8pRSuU81PU&t=1860s)　[回看 37:02](https://www.youtube.com/watch?v=l8pRSuU81PU&t=2222s)　找出选下一枚 token 的位置。在本地 [predict](labs/qwen_practice/engine.py) 里，哪条路径可以输出解释？
-- [00:00–38:34 · 李宏毅讲 KV Cache](https://www.youtube.com/watch?v=fDQaadKysSA&t=0s)　看到新 token 复用前缀时暂停。打开 [cache_probe](labs/qwen_practice/engine.py)，先猜一遍增量前向会增加多少个位置。
+- [31:00–45:50 · Karpathy 从 logits 到生成循环](https://www.youtube.com/watch?v=l8pRSuU81PU&t=1860s)　[回看 37:02](https://www.youtube.com/watch?v=l8pRSuU81PU&t=2222s)　找出选下一枚 token 的位置。在本地 [predict](labs/qwen_practice/engine.py) 里，哪条路径可以输出解释？<br>[logits](topics.md#logits) · [解码策略](topics.md#sampling)
+- [00:00–38:34 · 李宏毅讲 KV Cache](https://www.youtube.com/watch?v=fDQaadKysSA&t=0s)　看到新 token 复用前缀时暂停。打开 [cache_probe](labs/qwen_practice/engine.py)，先猜一遍增量前向会增加多少个位置。<br>[KV Cache](topics.md#kv) · [Decode](topics.md#decode)
 
 **动手**　先给一条消息改优先级，再比较自由生成与受限贪心。`free` 使用整个词表，最多新生成 6 枚 token。`route` 第一步只允许 A–D，第二步只允许 0 和 1，按前一步的实际选择继续。两条路径都用同一份[聊天模板](https://huggingface.co/docs/transformers/v4.57.0/en/chat_templating)，输入见 [prompt_ids](labs/qwen_practice/engine.py)。
 
@@ -131,6 +135,8 @@ python3.12 -m venv .qwen-venv
 <details>
 <summary>手写 1 · 手写两步贪心</summary>
 
+**[推理与缓存](topics.md#inference)**　[解码策略](topics.md#sampling) · [logits](topics.md#logits)
+
 输入四个类别分数和四行紧急度分数。先选类别，再只读该行的两项分数。同分取前者，返回 B1 这样的字符串。试试类别最高分为负的情况。 填写 `results/qwen/my_tasks.py` 中的 `greedy`。下面第一行只在首次使用时创建练习副本，重复执行会保留答案。
 
 ```bash
@@ -151,11 +157,13 @@ python3 labs/qwen_work.py 1
 
 ## 第 2 周 · 在未标注文本上继续训练
 
+**[训练优化](topics.md#training)**　[继续训练](topics.md#cpt) · [交叉熵](topics.md#ce) · [有效词元加权](topics.md#weighting)
+
 **本周交付**　训练一个可重载的 LoRA 适配器，回答“更会预测工单文字，是否就能更会分流”。视频与停顿 70 分钟，检查数据 60 分钟，追踪梯度与训练 110 分钟，重载与对照 80 分钟，记录结论 40 分钟。
 
-- [45:50–1:06:14 · Karpathy 训练批次与损失](https://www.youtube.com/watch?v=l8pRSuU81PU&t=2750s)　[回看 52:53](https://www.youtube.com/watch?v=l8pRSuU81PU&t=3173s)　哪一行分数预测下一个 token？读 [encode](labs/qwen_practice/engine.py) 的 lm 分支，找出有没有拼接正确编码。
-- [2:14:55–2:46:52 · Karpathy 优化器与梯度累积](https://www.youtube.com/watch?v=l8pRSuU81PU&t=8095s)　[回看 2:34:09](https://www.youtube.com/watch?v=l8pRSuU81PU&t=9249s)　读 [update](labs/qwen_practice/train.py) 的清梯度、反向和更新顺序。这个例子每次更新看几条工单？
-- [3:23:10–3:28:23 · Karpathy 验证集与采样](https://www.youtube.com/watch?v=l8pRSuU81PU&t=12190s)　对照 [language_loss](labs/qwen_practice/train.py)，说明为什么不同长度的文本要按有效 token 数加权。
+- [45:50–1:06:14 · Karpathy 训练批次与损失](https://www.youtube.com/watch?v=l8pRSuU81PU&t=2750s)　[回看 52:53](https://www.youtube.com/watch?v=l8pRSuU81PU&t=3173s)　哪一行分数预测下一个 token？读 [encode](labs/qwen_practice/engine.py) 的 lm 分支，找出有没有拼接正确编码。<br>[下一词预测](topics.md#next) · [交叉熵](topics.md#ce)
+- [2:14:55–2:46:52 · Karpathy 优化器与梯度累积](https://www.youtube.com/watch?v=l8pRSuU81PU&t=8095s)　[回看 2:34:09](https://www.youtube.com/watch?v=l8pRSuU81PU&t=9249s)　读 [update](labs/qwen_practice/train.py) 的清梯度、反向和更新顺序。这个例子每次更新看几条工单？<br>[优化器](topics.md#optim) · [梯度累积](topics.md#accum)
+- [3:23:10–3:28:23 · Karpathy 验证集与采样](https://www.youtube.com/watch?v=l8pRSuU81PU&t=12190s)　对照 [language_loss](labs/qwen_practice/train.py)，说明为什么不同长度的文本要按有效 token 数加权。<br>[有效词元加权](topics.md#weighting) · [模型评测](topics.md#eval)
 
 **动手**　沿用预训练完成的 0.5B 指令模型，只读去掉答案的工单正文。让每个有效位置预测下一个 token，反向传播时只更新注意力里的低秩增量。这是一次小规模继续训练。从随机参数训练的完整循环可回到[主线第 2 周](weeks/02.md)和[第 3 周](weeks/03.md)。[因果语言建模](https://huggingface.co/docs/transformers/en/tasks/language_modeling) · [LoRA 配置 tune](labs/qwen_practice/train.py)
 
@@ -185,6 +193,8 @@ python3 labs/qwen_work.py 1
 <details>
 <summary>手写 2 · 合并两个批次的损失</summary>
 
+**[训练优化](topics.md#training)**　[有效词元加权](topics.md#weighting) · [交叉熵](topics.md#ce)
+
 每项是平均损失和有效 token 数。两批分别为 `(2, 1)`、`(4, 3)`，四个 token 合在一起是多少？先写函数，再解释为什么不能直接平均两个损失。 填写 `results/qwen/my_tasks.py` 中的 `token_mean`。下面第一行只在首次使用时创建练习副本，重复执行会保留答案。
 
 ```bash
@@ -206,10 +216,12 @@ python3 labs/qwen_work.py 2
 
 ## 第 3 周 · 用正确答案微调
 
+**[后训练](topics.md#post)**　[监督微调](topics.md#sft) · [损失掩码](topics.md#mask) · [LoRA](topics.md#lora)
+
 **本周交付**　产出可在新进程独立加载的 SFT 适配器，并分开报告格式、分类和紧急度。视频与停顿 100 分钟，手工检查标签 60 分钟，训练与读日志 90 分钟，重载测试 70 分钟，整理错例 40 分钟。
 
-- [00:00–1:19:55 · Stanford CS336 L15 中期训练与后训练](https://www.youtube.com/watch?v=2oH6PWPrYFo&t=0s)　听到监督样本时暂停。对照 [tune](labs/qwen_practice/train.py)，区分改变监督内容和改变哪些参数可训练。主线第 4 周听过可直接用笔记复述。
-- [41:10–51:39 · Hugging Face 从代码看 SFT](https://www.youtube.com/watch?v=rNgUoH7Wbv8&t=2470s)　[回看 44:34](https://www.youtube.com/watch?v=rNgUoH7Wbv8&t=2674s)　视频用多轮轨迹，本课缩成一轮工单。打开 [pack](labs/qwen_practice/engine.py)，找出两个写入 `-100` 的位置。
+- [00:00–1:19:55 · Stanford CS336 L15 中期训练与后训练](https://www.youtube.com/watch?v=2oH6PWPrYFo&t=0s)　听到监督样本时暂停。对照 [tune](labs/qwen_practice/train.py)，区分改变监督内容和改变哪些参数可训练。主线第 4 周听过可直接用笔记复述。<br>[监督微调](topics.md#sft) · [LoRA](topics.md#lora)
+- [41:10–51:39 · Hugging Face 从代码看 SFT](https://www.youtube.com/watch?v=rNgUoH7Wbv8&t=2470s)　[回看 44:34](https://www.youtube.com/watch?v=rNgUoH7Wbv8&t=2674s)　视频用多轮轨迹，本课缩成一轮工单。打开 [pack](labs/qwen_practice/engine.py)，找出两个写入 `-100` 的位置。<br>[损失掩码](topics.md#mask) · [监督微调](topics.md#sft)
 
 **先手算**　输入由系统规则、用户工单、助手起始标记和正确回答组成。目标为 `B1` 时，假设回答拆成 B、1、结束符三枚 token，模型到底在哪些位置收到监督？
 
@@ -256,6 +268,8 @@ python3 labs/qwen_work.py 2
 <details>
 <summary>手写 3 · 亲手构造 SFT 标签</summary>
 
+**[后训练](topics.md#post)**　[监督微调](topics.md#sft) · [损失掩码](topics.md#mask)
+
 输入提示 ID 列表、已含结束符的回答 ID 列表、补齐个数。输出等长标签列表。只让模型监督回答和结束符，测试没有补齐的边界。 填写 `results/qwen/my_tasks.py` 中的 `labels`。下面第一行只在首次使用时创建练习副本，重复执行会保留答案。
 
 ```bash
@@ -276,11 +290,13 @@ python3 labs/qwen_work.py 3
 
 ## 第 4 周 · 用可验证奖励更新策略
 
+**[后训练](topics.md#post)**　[可验证奖励](topics.md#rlvr) · [RLOO](topics.md#rloo) · [DPO](topics.md#dpo)
+
 **本周交付**　从上周的 SFT 适配器出发，采样、打分、计算优势、更新权重。重启服务后决定保留哪个版本。视频与停顿 115 分钟，手算奖励 50 分钟，在线学习 80 分钟，逐条对照 65 分钟，验收与部署 50 分钟。
 
-- [00:00–1:15:51 · Stanford CS336 L16 可验证奖励强化学习](https://www.youtube.com/watch?v=dIFAi87Ws4E&t=0s)　把验证器的输入与输出记下来。读 [reward](labs/qwen_practice/task.py)，给格式投机、部分答对和完全答对各写一条测试。
-- [06:36–20:51 · Hugging Face 同题多次采样](https://www.youtube.com/watch?v=ztdTed5egrM&t=396s)　[回看 15:05](https://www.youtube.com/watch?v=ztdTed5egrM&t=905s)　找出一轮训练用哪些回答。读 [sample_group](labs/qwen_practice/engine.py)，第二个符号必须依赖哪个已经采出的符号？
-- [20:51–38:36 · Hugging Face 奖励、组内差异和偏好对](https://www.youtube.com/watch?v=ztdTed5egrM&t=1251s)　[回看 28:22](https://www.youtube.com/watch?v=ztdTed5egrM&t=1702s)　如果一组全对或全错，检查 [update](labs/qwen_practice/train.py) 在哪一行跳过了优化器。
+- [00:00–1:15:51 · Stanford CS336 L16 可验证奖励强化学习](https://www.youtube.com/watch?v=dIFAi87Ws4E&t=0s)　把验证器的输入与输出记下来。读 [reward](labs/qwen_practice/task.py)，给格式投机、部分答对和完全答对各写一条测试。<br>[可验证奖励](topics.md#rlvr)
+- [06:36–20:51 · Hugging Face 同题多次采样](https://www.youtube.com/watch?v=ztdTed5egrM&t=396s)　[回看 15:05](https://www.youtube.com/watch?v=ztdTed5egrM&t=905s)　找出一轮训练用哪些回答。读 [sample_group](labs/qwen_practice/engine.py)，第二个符号必须依赖哪个已经采出的符号？<br>[在线采样](topics.md#rollout) · [GRPO](topics.md#grpo)
+- [20:51–38:36 · Hugging Face 奖励、组内差异和偏好对](https://www.youtube.com/watch?v=ztdTed5egrM&t=1251s)　[回看 28:22](https://www.youtube.com/watch?v=ztdTed5egrM&t=1702s)　如果一组全对或全错，检查 [update](labs/qwen_practice/train.py) 在哪一行跳过了优化器。<br>[DPO](topics.md#dpo) · [GRPO](topics.md#grpo)
 
 **先认清方法**　视频里讲的是 GRPO。这里保留“同题多次采样、验证答案、比较奖励”，实际实现使用留一法基线的 REINFORCE（RLOO）。每条回答是一段两步动作，先抽类别，再抽紧急度。每轮只用当前策略新采的回答更新一次，没有价值网络、KL 惩罚或多轮裁剪。这个小任务可验证策略梯度，不代表开放式长文本推理能力。[RLOO 原论文](https://arxiv.org/abs/2402.14740) · [TRL 的 RLOO 推导](https://huggingface.co/docs/trl/en/rloo_trainer) · [GRPO 对照](https://huggingface.co/docs/trl/en/grpo_trainer)
 
@@ -318,6 +334,8 @@ python3 labs/qwen_work.py 3
 <details>
 <summary>手写 4 · 亲手计算优势</summary>
 
+**[后训练](topics.md#post)**　[RLOO](topics.md#rloo) · [可验证奖励](topics.md#rlvr)
+
 输入至少两个候选的奖励列表，返回每项与其余候选均值之差。再试两项同分的输入，检查是否都为零。 填写 `results/qwen/my_tasks.py` 中的 `leave_one_out`。下面第一行只在首次使用时创建练习副本，重复执行会保留答案。
 
 ```bash
@@ -338,6 +356,8 @@ python3 labs/qwen_work.py 4
 <a name="board"></a>
 
 ## 对照结果与最后验收
+
+**[数据与评测](topics.md#data)**　[模型评测](topics.md#eval) · [对照实验](topics.md#control) · [模型部署](topics.md#deploy)
 
 **先选版本，再开验收集**　这组参考数字来自同一台 Mac 上的 CPU FP32 运行。模型、模板和 16 条开发工单固定。训练和验收各用单独的问题与措辞。数据只服务于本课的小任务，不能推断线上效果。
 
@@ -400,6 +420,8 @@ python3 labs/qwen_work.py 4
 <a name="cloud"></a>
 
 ## 什么时候值得租一张卡
+
+**[GPU 与算子](topics.md#gpu)**　[显存估算](topics.md#memory) · [性能剖析](topics.md#profile)
 
 **先用本机**　这套 LoRA、DPO 和 RLOO 练习能在 CPU 上做。先完成 `check`、`infer`、`serve --smoke` 和一次短训练。查看 `train.seconds`，它只统计训练环节，不包括下载、加载与之后的开发集推理。只有当等待影响迭代，或你要学习全参数更新时，才建议换云端。
 
