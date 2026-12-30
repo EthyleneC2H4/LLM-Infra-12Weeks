@@ -48,7 +48,7 @@
   color: var(--brand);
   font-weight: 640;
   box-shadow:
-    0 1px 5px #021d1715,
+    0 1px 5px #0b234215,
     0 0 0 1px var(--line);
 }
 #plan-days {

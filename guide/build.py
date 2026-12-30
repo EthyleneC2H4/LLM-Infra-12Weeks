@@ -30,6 +30,7 @@ from lesson_links import (
 from markdown_it import MarkdownIt
 from observations import HAND_CHECKS, lab_info
 from qwen_page import render_qwen
+from workbook import CLIPS, READINGS, lesson_figure, sync_notebooks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -54,6 +55,7 @@ DOCUMENTS = {
     "home": ("README.md", "学习概览"),
     "solutions": ("solutions/README.md", "练习与题解"),
     "videos": ("videos.md", "视频课表"),
+    "figures": ("notebooks/README.md", "随堂图解与代码"),
     "topics": ("topics.md", "知识标签"),
     "frontier": ("Frontier.md", "前沿系统精读"),
     "resources": ("resources.md", "课程与资源"),
@@ -398,7 +400,8 @@ def playlist(heading, clips):
         if (link["href"], span) != (clip["href"], clip["span"]):
             raise ValueError(f"核对周计划与视频表的时间区间 {clip['name']}")
         cue = row.get_text(strip=True)
-        row.replace_with(html(template("clip", clip=clip, cue=cue)))
+        illustrated = clip["id"] == CLIPS[clip["week"][1:]]
+        row.replace_with(html(template("clip", clip=clip, cue=cue, illustrated=illustrated)))
 
 
 def first_lesson(page):
@@ -417,7 +420,7 @@ def first_lesson(page):
     prompt = definition.find_next_sibling("p")
     matrix = prompt.find_next_sibling("pre")
     explanation = html(
-        '<details class="first-diagram"><summary>用一张图看懂今天的任务</summary></details>'
+        '<details class="first-diagram"><summary>认识输入、标签和词表</summary></details>'
     ).details
     explanation.append(definition.extract())
     explanation.append(prompt.extract())
@@ -509,6 +512,7 @@ def weekly_page(page, week, next_short, quiz, clips):
             html(template("kv" if no == "09" else "batch"))
         )
     connect_lessons(page, no, lessons, week["lab"]["prediction"])
+    lessons[0].insert_before(html(lesson_figure(no, clips, template, highlight_python)))
     lessons[3].insert_after(html(quiz))
     page.select_one(".starter-links").insert_before(
         html(template("hand-check", example=HAND_CHECKS[no]))
@@ -536,9 +540,14 @@ def build(*, check=False):
     # Generate the SVG targets before read_page verifies the relative Markdown links.
     terms = html(MARKDOWN.render((ROOT / docs["topics"]).read_text(encoding="utf-8")))
     pictures = render_cards(*catalog(terms), check=check)
-    source = {slug: read_page(file, files) for slug, file in docs.items()}
+    videos = read_page(docs["videos"], files)
+    clips = parse_clips(videos)
+    notebooks = sync_notebooks(check, clips)
+    source = {
+        slug: videos if slug == "videos" else read_page(file, files)
+        for slug, file in docs.items()
+    }
     knowledge = Knowledge(source, template)
-    clips = parse_clips(source["videos"])
     di_clips = []
     qwen_clips = []
     papers = {}
@@ -560,6 +569,7 @@ def build(*, check=False):
     start = next(h for h in home.select("h2") if h.get_text().startswith("先写自己的答案"))
     more = str(start) + "".join(str(sibling) for sibling in start.next_siblings)
     pages = {"home": template("home", weeks=weeks, more=more, project=PROJECT)}
+    pages["figures"] = template("workbook", weeks=weeks, readings=READINGS)
     pages["topics"] = template(
         "knowledge-index", fields=knowledge.fields, concepts=knowledge.concepts
     )
@@ -597,7 +607,23 @@ def build(*, check=False):
     clip_map = {clip["id"]: clip for clip in [*clips, *di_clips, *qwen_clips]}
     for slug, markup in pages.items():
         page = html(markup)
+        if slug in {"resources", "maintain", "review", "evidence", "figures"}:
+            headings = (
+                page.select(".exercise-volume h2")
+                if slug == "figures"
+                else page.find_all("h2", recursive=False)
+            )
+            for number, header in enumerate(headings, 1):
+                if not header.has_attr("id"):
+                    header["id"] = f"{slug}-section{number}"
+                    header["tabindex"] = "-1"
         knowledge.attach(page, slug, weeks, clip_map)
+        if re.fullmatch(r"w\d{2}", slug):
+            no = slug[1:]
+            tags = READINGS[no].tags
+            page.select_one(".mini-files").append(knowledge.strip(tags))
+            group = f"W{no} · {weeks[int(no) - 1]['short']}"
+            knowledge.register(tags, f"{slug}-figure", group, "随堂图解")
         locate_files(page, slug, files, ROOT)
         pages[slug] = str(page)
     data = {
@@ -607,6 +633,7 @@ def build(*, check=False):
         "docs": docs,
         "weeks": weeks,
         "files": files,
+        "notebooks": notebooks,
         "clips": clips,
         "diClips": di_clips,
         "qwenClips": qwen_clips,
@@ -648,12 +675,16 @@ def build(*, check=False):
                     "qwen.css",
                     "knowledge.css",
                     "frontier.css",
+                    "workbook.css",
+                    "contents.css",
                 )
             ),
             javascript="\n".join(
                 (HERE / name).read_text(encoding="utf-8")
                 for name in (
                     "knowledge.js",
+                    "workbook.js",
+                    "contents.js",
                     "reader.js",
                     "widgets.js",
                     "readout.js",

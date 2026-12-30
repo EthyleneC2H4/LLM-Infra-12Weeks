@@ -1,0 +1,563 @@
+/* Weekly reading: one question, one adjustable variable, one runnable Python cell. */
+.plan-bottom,
+.mini-files,
+.exercise-volume h2,
+.mini-out > div,
+.change-case,
+.reading-demo > summary,
+.mini-key,
+.mini-pair {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+}
+.plan-bottom {
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-top: 0.2rem;
+}
+.plan-bottom .plan-hint {
+  margin: 0;
+}
+#plan-figure,
+.mini-files a,
+.exercise-save,
+.exercise-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.9rem;
+  font-weight: 570;
+  line-height: 1.55;
+  min-height: 2.46rem;
+  text-decoration: none;
+}
+#plan-figure .ic,
+.reading-body .ic,
+#figures .ic {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+#plan-figure .ic:last-child,
+.exercise-title .ic {
+  width: 0.92rem;
+}
+.exercise-volume h2 {
+  gap: 0.25rem 1rem;
+  margin: 2.3rem 0 0;
+  font-size: 1.18rem;
+  border-bottom: 2px solid var(--pale);
+  padding-bottom: 0.65rem;
+}
+.exercise-volume small,
+.exercise-book,
+.exercise-save,
+.exercise-row p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+.exercise-volume small {
+  color: var(--muted);
+  font-weight: 480;
+}
+.exercise-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem;
+  border-bottom: 1px solid var(--separator);
+  padding-block: 1rem;
+}
+.exercise-row > span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.94rem;
+  line-height: 2.46rem;
+}
+.exercise-row p {
+  margin: 0.12rem 0 0.3rem;
+  color: var(--muted);
+}
+.exercise-title {
+  font-size: 1.06rem;
+  font-weight: 630;
+  color: var(--ink);
+}
+.exercise-title .ic {
+  color: var(--brand);
+}
+.exercise-save {
+  padding: 0 0.68rem;
+  background: var(--soft);
+  border-radius: 0.45rem;
+}
+.reading-demo > summary {
+  gap: 0.35rem 0.62rem;
+  background: var(--soft);
+}
+.reading-demo > summary > b {
+  color: var(--ink);
+  font-weight: 570;
+}
+.reading-demo > summary > span {
+  font-size: 0.88rem;
+}
+.reading-demo > summary .ic {
+  width: 1.12rem;
+  height: 1.12rem;
+}
+.reading-body {
+  font-size: 0.96rem;
+}
+.reading-body p {
+  margin: 0;
+  line-height: 1.75;
+}
+.reading-body > p:first-child {
+  color: var(--ink);
+}
+.change-case {
+  gap: 0.4rem;
+  margin: 1.1rem 0 0.82rem;
+}
+.change-case span {
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin-right: 0.45rem;
+}
+.change-case button {
+  min-height: 2.35rem;
+  padding: 0.28rem 0.86rem;
+  border-radius: 0.42rem;
+  border: 1px solid var(--strong-line);
+  font-size: 0.88rem;
+  color: var(--brand);
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
+}
+.change-case button[aria-pressed="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on);
+}
+.mini-plot {
+  margin: 0;
+  padding: 1.23rem 1.4rem 0.85rem;
+  background: var(--surface);
+  border-radius: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+.mini-plot figcaption {
+  text-align: center;
+  color: var(--text);
+  font-size: 0.91rem;
+  margin-top: 1.05rem;
+  line-height: 1.62;
+}
+.mini-plot b {
+  color: var(--brand);
+  font-weight: 630;
+}
+.mini-line,
+.mini-bar {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.mini-line + .mini-line {
+  margin-top: 0.32rem;
+}
+.mini-cells,
+.mini-memory {
+  display: grid;
+  grid-template-columns: repeat(var(--count, 4), minmax(0, 1fr));
+  gap: 0.26rem;
+}
+.mini-cells b,
+.mini-memory b,
+.mini-key span::before {
+  color: var(--text);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  text-align: center;
+}
+.mini-cells b {
+  padding: 0.25rem 0;
+  font: 550 0.95rem/1.6 var(--mono);
+}
+.mini-plot .filled,
+.mini-key span:first-child::before {
+  background: var(--pale);
+  border-color: color-mix(in srgb, var(--brand) 34%, var(--paper));
+  color: var(--brand);
+}
+.mini-plot .marked,
+.mini-key span:last-child::before {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on);
+}
+.mini-plot .muted-cell {
+  color: var(--muted);
+  background: transparent;
+  border: 1px dashed var(--strong-line);
+}
+.mini-bar {
+  grid-template-columns: 4.5rem minmax(0, 1fr) 4.2rem;
+  gap: 0.55rem;
+  margin-bottom: 0.3rem;
+}
+.mini-bar b {
+  text-align: right;
+}
+.mini-track {
+  height: 0.88rem;
+  background: var(--line);
+  border-radius: 0.18rem;
+}
+.mini-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.mini-memory b {
+  padding: 0.8rem 0;
+}
+.mini-memory small {
+  display: block;
+  font-size: 0.84rem;
+}
+.mini-key,
+.mini-pair {
+  justify-content: center;
+  gap: 0.3rem 1.8rem;
+  font-size: 0.88rem;
+  margin-top: 0.95rem;
+}
+.mini-key span::before {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.4em;
+  border-radius: 0.16em;
+}
+.mini-scale {
+  height: 2px;
+  background: var(--strong-line);
+  position: relative;
+  margin: 1.7rem 0.8rem;
+}
+.mini-scale i,
+.mini-scale span,
+.mini-scale strong {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--muted);
+  height: 0.52rem;
+  width: 1px;
+}
+.mini-scale span,
+.mini-scale strong {
+  width: 0.83rem;
+  height: 0.83rem;
+  border-radius: 50%;
+  background: var(--brand);
+  top: -0.81rem;
+}
+.mini-scale strong {
+  top: 0.9rem;
+  border-radius: 0;
+  background: var(--warm);
+}
+.mini-scale + .mini-pair span:last-child b {
+  color: var(--warm);
+}
+.mini-arrival {
+  margin: 0.45rem 0.7rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.mini-arrival > div {
+  position: relative;
+  display: flex;
+  height: 0.54rem;
+  background: var(--line);
+  margin-bottom: 0.4rem;
+}
+.mini-arrival span {
+  position: absolute;
+  height: 1.4rem;
+  width: 0.21rem;
+  top: -0.43rem;
+  transform: translateX(-50%);
+  background: var(--brand);
+}
+.mini-arrival i {
+  background: var(--warm);
+}
+.mini-arrival b {
+  background: var(--accent);
+}
+.mini-arrival small:last-child {
+  float: right;
+}
+.reading-body .mini-caption {
+  margin: 0.8rem 0;
+  font-size: 0.91rem;
+}
+.mini-caption strong {
+  color: var(--brand);
+}
+.mini-files {
+  gap: 0 1.4rem;
+}
+.mini-reference {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 0.86rem 0;
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+.mini-reference > span {
+  color: var(--ink);
+  font-weight: 620;
+}
+.mini-reference a {
+  font-weight: 550;
+}
+.resume-study {
+  border-top: 1px solid var(--line);
+  padding-top: 0.45rem;
+}
+.resume-study a:last-child {
+  margin-left: auto;
+}
+.reading-body .mini-code {
+  margin: 1rem 0 0.3rem;
+  border-radius: 0.55rem;
+}
+.mini-code summary {
+  font-size: 0.9rem;
+  padding: 0.65rem 2.4rem 0.65rem 1rem;
+}
+.mini-out > div {
+  gap: 0.45rem;
+  align-items: baseline;
+}
+.mini-out code {
+  color: var(--brand);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mini-out p {
+  color: var(--muted);
+  margin-top: 0.5rem;
+  font-size: 0.855rem;
+}
+@media (hover: hover) {
+  .change-case button[aria-pressed="false"]:hover,
+  .exercise-save:hover {
+    background: var(--pale);
+  }
+  .exercise-title:hover,
+  #plan-figure:hover,
+  .mini-files a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+}
+@media (max-width: 42em) {
+  .plan-bottom {
+    margin-top: 0.55rem;
+  }
+  #plan-figure {
+    min-height: 2.6rem;
+  }
+  .exercise-row {
+    gap: 0.65rem;
+  }
+  .exercise-save {
+    padding-inline: 0.72rem;
+  }
+  .exercise-save span {
+    display: none;
+  }
+  .exercise-title {
+    font-size: 1rem;
+  }
+  .reading-demo > summary {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.18rem 0.5rem;
+  }
+  .reading-demo > summary b {
+    grid-column: 1/-1;
+  }
+  .reading-demo > .reading-body {
+    margin: 0.9rem;
+    font-size: 0.94rem;
+  }
+  .reading-demo .mini-out {
+    margin: 0.78rem;
+  }
+  .mini-plot {
+    padding: 1rem 0.55rem;
+    margin-inline: -0.35rem;
+  }
+  .mini-plot figcaption {
+    font-size: 0.85rem;
+  }
+  .mini-line {
+    grid-template-columns: 2.1rem minmax(0, 1fr);
+    font-size: 0.8rem;
+  }
+  .mini-cells {
+    gap: 2px;
+  }
+  .mini-cells b {
+    font-size: 0.8rem;
+  }
+  .mini-memory b {
+    font-size: 0.8rem;
+  }
+  .mini-memory small {
+    font-size: 0.7rem;
+  }
+  .change-case {
+    gap: 0.4rem;
+  }
+  .change-case span {
+    width: 100%;
+  }
+  .change-case button {
+    min-height: 2.65rem;
+    flex-grow: 1;
+    padding-inline: 0.48rem;
+  }
+  .mini-reference {
+    display: block;
+  }
+  .mini-reference > span {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .mini-key,
+  .mini-pair,
+  .mini-files {
+    column-gap: 0.9rem;
+  }
+  .mini-files a {
+    min-height: 2.75rem;
+  }
+  .mini-bar {
+    grid-template-columns: 4rem 1fr 3rem;
+    font-size: 0.8rem;
+  }
+  .resume-study a:last-child {
+    margin-left: 0;
+  }
+}
+@media (max-width: 23em) {
+  .mini-memory {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mini-key,
+  .mini-pair {
+    font-size: 0.8rem;
+  }
+}
+@media print {
+  #plan-figure,
+  .mini-files,
+  .change-case,
+  .exercise-save {
+    display: none;
+  }
+  .mini-plot,
+  .exercise-row {
+    break-inside: avoid;
+  }
+}
+.clip .see-figure {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.87rem;
+  font-weight: 540;
+  color: var(--brand);
+  white-space: nowrap;
+}
+.see-figure .ic {
+  width: 1rem;
+  height: 1rem;
+}
+
+.mini-plot figcaption b {
+  white-space: nowrap;
+}
+.mini-plot figcaption {
+  text-wrap: pretty;
+}
+.mini-files .knowledge.k-inline {
+  margin: 0;
+}
+.mini-files .knowledge .k-tag {
+  min-height: 2.4rem;
+}
+.scale-ends,
+.mini-phases {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+.scale-ends {
+  transform: translateY(0.3rem);
+}
+.mini-scale + .mini-pair span::before,
+.mini-phases span::before {
+  content: "";
+  display: inline-block;
+  height: 0.72em;
+  width: 0.72em;
+  margin-right: 0.35em;
+  background: var(--brand);
+}
+.mini-scale + .mini-pair span:first-child::before {
+  border-radius: 50%;
+}
+.mini-scale + .mini-pair span:last-child::before,
+.mini-phases span:first-child::before {
+  background: var(--warm);
+}
+.mini-phases {
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  justify-content: center;
+  margin: -0.5rem 0 1rem;
+}
+.mini-phases span:nth-child(2)::before {
+  background: var(--accent);
+}
+.mini-phases span:last-child::before {
+  width: 3px;
+  height: 0.98em;
+  vertical-align: -0.12em;
+}
+
+/* Preserve Python indentation at phone widths. The reader adds a keyboard pan hint. */
+@media screen and (max-width: 42em) {
+  .mini-code .inline-source pre {
+    white-space: pre;
+    overflow-wrap: normal;
+  }
+}

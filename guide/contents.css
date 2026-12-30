@@ -1,0 +1,116 @@
+/* Keep the useful line length. Wide tables use the compact contents menu. */
+#chapter-open {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.38rem;
+  color: inherit;
+  line-height: 1.5;
+  height: 2.75rem;
+}
+#chapter-open:disabled {
+  opacity: 1;
+}
+#chapter-open:disabled .ic {
+  display: none;
+}
+#chapter-open .ic {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+}
+#chapter-menu {
+  width: min(25rem, 100% - 2rem);
+}
+#chapter-menu[open] {
+  display: flex;
+  flex-direction: column;
+}
+#chapter-menu #chapter-links {
+  padding: 0.72rem 1.22rem 1.2rem;
+}
+#chapter-menu #chapter-links b {
+  display: none;
+}
+#chapter-menu #chapter-links a {
+  min-height: 2.68rem;
+  font-size: 0.95rem;
+}
+#chapter-links {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  color: var(--muted);
+  font-size: 0.885rem;
+  line-height: 1.5;
+}
+#chapter-links b {
+  display: block;
+  margin: 0 0 0.72rem 0.85rem;
+  color: var(--ink);
+  font-weight: 630;
+}
+#chapter-links a {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  font-weight: 500;
+  border-left: 2px solid var(--line);
+  padding: 0.39rem 0.48rem 0.39rem 0.85rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#chapter-links .subsection {
+  font-size: 0.835rem;
+  padding-left: 1.85rem;
+  font-weight: 420;
+}
+#chapter-links a[aria-current] {
+  color: var(--brand);
+  background: var(--soft);
+  border-color: var(--accent);
+  font-weight: 620;
+}
+#chapter-links a:focus-visible {
+  outline-offset: -3px;
+}
+#book > #chapter-links {
+  display: none;
+}
+@media (hover: hover) {
+  #chapter-links a:hover {
+    background: var(--hover);
+    color: var(--brand);
+  }
+  #chapter-open:enabled:hover .crumb {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+@media screen and (min-width: 80em) {
+  #book.has-chapter {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr) clamp(10.25rem, 14vw, 13rem);
+    gap: clamp(1.9rem, 3.5vw, 3.5rem);
+    justify-content: center;
+  }
+  #book.has-chapter > article {
+    width: 100%;
+    min-width: 0;
+  }
+  #book.has-chapter > #chapter-links {
+    display: block;
+    position: sticky;
+    top: calc(var(--bar) + 1.8rem);
+    max-height: calc(100vh - var(--bar) - 3.6rem);
+    padding-block: 0.25rem;
+  }
+}
+
+/* Pages with just the global header need a smaller scroll offset. */
+#qwen h2[data-section],
+#capstone [data-section],
+.reference > summary {
+  scroll-margin-top: 0.8rem;
+}

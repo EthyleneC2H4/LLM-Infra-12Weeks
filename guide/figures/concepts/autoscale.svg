@@ -2,19 +2,19 @@
 <title>自动扩缩容</title>
 <desc>新副本要经过资源分配、加载与预热。观察等待队列、缓存压力和就绪时间，才能判断扩容何时生效。</desc>
 <style>.kd .paper{fill:#ffffff}
-.kd .line{stroke:#d8e4e1}
-.kd .tn{fill:#415c58}
-.kd .fn{fill:#eaf0ee}
-.kd .sn{stroke:#79938d}
-.kd .mn{fill:#79938d}
-.kd .tb{fill:#254f85}
-.kd .fb{fill:#e1edff}
-.kd .sb{stroke:#497ab5}
-.kd .mb{fill:#497ab5}
-.kd .tg{fill:#065e50}
-.kd .fg{fill:#d7f2e6}
-.kd .sg{stroke:#13826d}
-.kd .mg{fill:#13826d}
+.kd .line{stroke:#d6e3f3}
+.kd .tn{fill:#465c78}
+.kd .fn{fill:#eaf0f8}
+.kd .sn{stroke:#788fae}
+.kd .mn{fill:#788fae}
+.kd .tb{fill:#084c9e}
+.kd .fb{fill:#deecff}
+.kd .sb{stroke:#307acd}
+.kd .mb{fill:#307acd}
+.kd .tg{fill:#075f79}
+.kd .fg{fill:#d9f3fa}
+.kd .sg{stroke:#08819a}
+.kd .mg{fill:#08819a}
 .kd .to{fill:#8d4119}
 .kd .fo{fill:#ffead8}
 .kd .so{stroke:#c0682c}

@@ -83,14 +83,14 @@ article[data-page^="s"] [data-section],
   top: 0.13rem;
   left: 0.4rem;
   min-height: 2.05rem;
-  color: #bcdbd3;
+  color: #c1d6ed;
   font-size: 0.815rem;
   padding-inline: 0.75rem;
   border-radius: 0.45rem;
   font-weight: 520;
 }
 .with-path.copied {
-  color: #cbffad;
+  color: #91e0ff;
 }
 .with-path:focus-visible {
   outline-color: var(--code);

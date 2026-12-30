@@ -281,7 +281,7 @@ def parallel():
                     d.node(x, y, 32, f"E{i}", "g", 30, size=13, edge=True)
             else:
                 d.node(x, y, 32, f"E{i}", "g" if chosen else "n", 30, size=13, edge=chosen)
-    d.text(177, 125, "绿色为本次选中的专家", size=13)
+    d.text(177, 125, "青色为本次选中的专家", size=13)
     d = a["ep"] = Drawing(
         "Top-1 示例。词元甲和丙送到卡 1 的 E1，乙送到卡 0 的 E0，然后按原顺序取回。",
         "跟着甲的编号看，搬运的是输入还是权重？",

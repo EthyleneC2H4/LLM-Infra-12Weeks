@@ -2,28 +2,29 @@
 :root {
   color-scheme: light;
   --paper: #fff;
-  --surface: #f6f8f7;
-  --rail: #f5f7f6;
-  --hover: #edf2ef;
-  --ink: #132b27;
-  --text: #31443f;
-  --muted: #596e67;
-  --faint: #52665e;
-  --line: #dce5e0;
-  --separator: #e8eeea;
-  --strong-line: #c3d0ca;
-  --brand: #076758;
-  --accent: #00856d;
-  --pale: #def1e9;
-  --soft: #f1f8f5;
-  --action: #096857;
+  --masthead: #096dc5;
+  --surface: #f5f8fc;
+  --rail: #f8fafd;
+  --hover: #ebf3fd;
+  --ink: #14253b;
+  --text: #33465e;
+  --muted: #526780;
+  --faint: #52637b;
+  --line: #d9e4f0;
+  --separator: #e7eef5;
+  --strong-line: #b8cbe0;
+  --brand: #075fb7;
+  --accent: #1479d2;
+  --pale: #e0efff;
+  --soft: #f1f7ff;
+  --action: #0865c1;
   --on: #fff;
   --warm: #9c4b20;
   --warm-soft: #fff1df;
-  --block: #122b2b;
-  --code: #ebf8f4;
-  --focus: #007e80;
-  --shadow: 0 8px 24px -12px rgba(6, 49, 37, 0.16);
+  --block: #122741;
+  --code: #edf5ff;
+  --focus: #0759b6;
+  --shadow: 0 8px 24px -12px rgb(12 53 96 / 16%);
   --sans: "Instrument Sans", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono",
@@ -38,28 +39,29 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #101c1c;
-  --surface: #172726;
-  --rail: #142221;
-  --hover: #213632;
-  --ink: #eef7f3;
-  --text: #d2e1da;
-  --muted: #acc2ba;
-  --faint: #97b2a7;
-  --line: #304642;
-  --separator: #263a36;
-  --strong-line: #4a645b;
-  --brand: #80e0c0;
-  --accent: #55cda6;
-  --pale: #21453a;
-  --soft: #182e29;
-  --action: #8ce1c0;
-  --on: #0d3228;
+  --paper: #101a2b;
+  --masthead: #123d6b;
+  --surface: #18263b;
+  --rail: #131f32;
+  --hover: #20344e;
+  --ink: #eff6ff;
+  --text: #d4e1f2;
+  --muted: #afc2d9;
+  --faint: #a8bfdc;
+  --line: #30455f;
+  --separator: #23374f;
+  --strong-line: #4d6582;
+  --brand: #8bc9ff;
+  --accent: #60acfa;
+  --pale: #1f4066;
+  --soft: #162e4b;
+  --action: #90cbff;
+  --on: #081f3e;
   --warm: #ffc98c;
   --warm-soft: #3b2e22;
-  --focus: #98eed0;
-  --block: #091715;
-  --code: #e7f8ef;
+  --focus: #a6d8ff;
+  --block: #091321;
+  --code: #e6f2ff;
   --shadow: 0 8px 24px -12px #0006;
 }
 *,
@@ -370,6 +372,8 @@ textarea {
   align-items: center;
   justify-content: space-between;
   height: var(--bar);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
   padding: 0 1.55rem;
   flex: none;
 }
@@ -388,10 +392,10 @@ textarea {
 .cover-mark {
   flex: none;
   fill: var(--brand);
-  color: #0b9978;
+  color: #19a7ed;
 }
 :root[data-theme="dark"] :is(.brand-mark, .cover-mark) {
-  color: #c5f59e;
+  color: #72e1ff;
 }
 .brand-mark {
   width: 2.25rem;
@@ -590,8 +594,8 @@ main {
   height: var(--bar);
   padding: 0 clamp(1.5rem, 3vw, 3.5rem);
   gap: 1.1rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  color: #fff;
+  background: var(--masthead);
   position: sticky;
   top: 0;
   z-index: 4;
@@ -609,7 +613,7 @@ main {
 .crumb {
   font-size: 0.94rem;
   font-weight: 550;
-  color: var(--ink);
+  color: inherit;
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
@@ -651,6 +655,19 @@ main {
 }
 #search kbd {
   margin-left: auto;
+}
+#top :is(.icon-btn, .export, #search, kbd) {
+  color: inherit;
+  border-color: #ffffff59;
+  background: transparent;
+}
+#top #search { background: #04295024; }
+#top :focus-visible { outline-color: #fff; }
+@media (hover: hover) {
+  #top :is(.icon-btn, .export, #search):hover {
+    background: #001b3a40;
+    border-color: #ffffffa6;
+  }
 }
 kbd {
   font: 500 0.77rem/1.38 var(--sans);
@@ -798,16 +815,16 @@ footer .ic {
   height: 1.06rem;
 }
 .starter {
-  border-radius: 1.3rem;
+  border-radius: 0.95rem;
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
   min-height: 17rem;
   overflow: hidden;
-  color: #e4f5ef;
-  background: #0d3433
-    linear-gradient(110deg, #0d3433 0%, #0c3d37 52%, #145148 100%);
+  color: #e6f1ff;
+  background: #0d335f
+    linear-gradient(110deg, #0d335f 0%, #104780 52%, #15599a 100%);
 }
 .startbody {
   position: relative;
@@ -827,13 +844,13 @@ footer .ic {
   line-height: 1.75;
   margin: 0;
   font-size: 0.96rem;
-  color: #c5ded5;
+  color: #dcecff;
 }
 .lesson-info {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  color: #cfefe0;
+  color: #d4ebff;
   font-size: 0.87rem;
   font-weight: 550;
 }
@@ -847,11 +864,11 @@ footer .ic {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #b6ed97;
+  background: #77daff;
 }
 #starttime {
   font-weight: 460;
-  color: #c9e4db;
+  color: #cde5ff;
 }
 #starttime:not(:empty)::before {
   content: "";
@@ -859,7 +876,7 @@ footer .ic {
   width: 1px;
   height: 12px;
   margin-right: 0.27rem;
-  background: #7fa59b;
+  background: #83abd0;
 }
 .actions {
   margin-top: 1.52rem;
@@ -872,13 +889,13 @@ footer .ic {
   min-height: 2.72rem;
 }
 .actions .primary {
-  background: #c8f4b3;
-  color: #113d32;
+  background: #ffffff;
+  color: #064c97;
   padding: 0.69rem 1.12rem;
   gap: 1rem;
 }
 .actions .ghost {
-  color: #f1fff9;
+  color: #f4faff;
   gap: 0.5rem;
   font-variant-numeric: tabular-nums;
 }
@@ -896,7 +913,7 @@ footer .ic {
   z-index: -1;
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent 0, #000 32%);
-  background: radial-gradient(ellipse at 60% 47%, #2c766660, transparent 72%);
+  background: radial-gradient(ellipse at 60% 47%, #4099fd70, transparent 72%);
 }
 .processor {
   width: 100%;
@@ -906,28 +923,28 @@ footer .ic {
   overflow: visible;
 }
 .die .die-face {
-  fill: #16605b;
-  stroke: #89ccba;
+  fill: #135594;
+  stroke: #9ed8ff;
 }
 .die:nth-of-type(3n) .die-face {
-  fill: #235651;
+  fill: #114883;
 }
 .die:nth-of-type(4n) .die-face {
-  fill: #347b70;
+  fill: #226aaf;
 }
 .die-unit {
-  fill: #569683;
+  fill: #6aa7d9;
 }
 .die.is-next .die-face {
-  fill: #a5ed9f;
-  stroke: #eeffbf;
+  fill: #9be6ff;
+  stroke: #f4fcff;
 }
 .die.is-next .die-unit {
-  fill: #318061;
+  fill: #1d62ab;
 }
 .die.is-done .die-face {
-  fill: #35b59a;
-  stroke: #c7ffe1;
+  fill: #27bbeb;
+  stroke: #d2f5ff;
 }
 .die .die-unit.lit {
   fill: #fff7b8;
@@ -964,8 +981,8 @@ footer .ic {
   background: var(--paper);
   color: var(--brand);
   box-shadow:
-    0 1px 4px #06251e16,
-    0 0 0 1px #52695e0a;
+    0 1px 4px #162d4c16,
+    0 0 0 1px #344b6e0a;
   font-weight: 600;
 }
 .road {

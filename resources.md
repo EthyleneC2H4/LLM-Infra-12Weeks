@@ -59,6 +59,8 @@
 
 ## 教材当作查字典
 
+**[《动手学深度学习》与 12 周对照](notebooks/README.md)**　先看视频，卡在一个细节时再查对应段落。比如先读[自回归目标](https://zh.d2l.ai/chapter_transformers/gpt.html#sec-gpt-objective)，再回到[第 1 周的等号位置](index.html#w01-figure)试一次。想弄清每轮生成的代价，先用[第 9 周图解](index.html#w09-figure)数缓存位置，再读[带缓存的前向传播](https://zh.d2l.ai/chapter_transformers/kv-cache.html#sec-kv-cache-cached-forward)。章节锚点核对日期为 2026-12-30。
+
 | 遇到的问题 | 只查对应小节 |
 |---|---|
 | tokenizer、数据集、模型接口是什么关系<br>[分词](topics.md#tokens) · [张量形状](topics.md#shape) | [Hugging Face LLM Course 中文版](https://huggingface.co/learn/llm-course/zh-CN/chapter1/1) 从第 1 章开始，按需看第 2、6 章。 |

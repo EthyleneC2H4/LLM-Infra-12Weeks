@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-label="从词元到集群 · Token to Cluster" class="tc-asset" fill="#076758" color="#0b9978">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-label="从词元到集群 · Token to Cluster" class="tc-asset" fill="#075fb7" color="#19a7ed">
   <style>
     @media (prefers-color-scheme: dark) {
-      :root.tc-asset { fill: #80e0c0; color: #c5f59e; }
+      :root.tc-asset { fill: #8bc9ff; color: #72e1ff; }
     }
   </style>
   <g id="tc-symbol">

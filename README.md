@@ -6,6 +6,8 @@
 
 **[在线学习](https://ethylenec2h4.github.io/token-to-cluster/)** · [下载离线包](https://github.com/EthyleneC2H4/token-to-cluster/archive/refs/heads/main.zip) · [第 1 周](weeks/01.md) · [课程与教材](resources.md) · [视频课表](videos.md) · [实验手册](labs/README.md) · [题解](solutions/README.md) · [复盘](review.md)
 
+**[随堂图解与代码 · 12 个小实验](notebooks/README.md)**　从[输入与标签](https://ethylenec2h4.github.io/token-to-cluster/#w01-figure-2)、[分块 Softmax](https://ethylenec2h4.github.io/token-to-cluster/#w06-figure-3)或[最后一枚输出](https://ethylenec2h4.github.io/token-to-cluster/#w09-figure-3)试起。切换条件，跟着图读数，再核对 Python 输出和课程源码。每例附一份可运行的 Jupyter 笔记本，以及[《动手学深度学习》](https://zh.d2l.ai/)对应小节。可以替换一次课内手算。[在线目录](https://ethylenec2h4.github.io/token-to-cluster/#figures) · [图解预览](guide/reading-preview.png)
+
 **[Qwen 小模型实战 · 4 周](Qwen.md)**　用同一个 Qwen2.5-0.5B-Instruct 从本机推理、HTTP 部署和 KV 复用，做到继续训练、LoRA 监督微调、在线 RLOO 与选做的 DPO。先做[第一条工单](Qwen.md#start)，再按[五组实测](Qwen.md#board)检查模型究竟改对了什么。每周 6–8 小时，主线第 4 周后可插入。普通练习可用 CPU，[租卡](Qwen.md#cloud)是选项。[交互对照页预览](guide/qwen-preview.png)
 
 **[DeepInfer 专题 · 从第一条请求开始](DeepInfer.md)**　跟着 9 个中文视频片段读源码，每段都有暂停画面、源码行号、一道预测和对应练习。用 [20 组命令输出](examples/deepinfer/walkthrough.json)核对专家搬运、缓存、低精度、调度和性能指标。五节课用 Python 标准库就能练，按第 8–12 周的第 8 小时安排。核心 48 课不变。[专题页面预览](guide/deepinfer-preview.png)
@@ -107,6 +109,7 @@ python3 labs/run.py 01
 |---|---|
 | [weeks](weeks/01.md) · [videos.md](videos.md) | 周计划、具体视频、观看区间、课后问题 |
 | [Qwen](Qwen.md) · [DeepInfer](DeepInfer.md) · [前沿系统精读](Frontier.md) | 小模型实作、推理框架源码、论文与架构图。各专题独立记录进度 |
+| [notebooks](notebooks/README.md) | 每周一份独立的 Python 笔记本，含小例子、对照输出、追问与解答 |
 | [labs](labs/README.md) | 可运行的实验、个人作业模板、共用检查命令与选修脚本 |
 | [solutions](solutions/README.md) | 每周一个文件夹，与周号对应。每份都有 `README.md` 讲解和能单独执行的 `solution.py` |
 | [examples](examples/README.md) | 按周保存的原始 JSON、CSV 与复算条件。可以不重新训练直接读结果 |

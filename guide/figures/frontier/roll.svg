@@ -2,76 +2,76 @@
   <title>短轮每次开四题收三题。第 3、5、12 题被推迟到第四轮，重新生成回答。 第二组算例。四轮等待分别是 [4, 5, 6, 12]，额外开销 0，总计 27。</title>
   <svg xmlns="http://www.w3.org/2000/svg" x="0" width="356" height="188" viewBox="0 0 356 188" role="img" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
     <title>短轮每次开四题收三题。第 3、5、12 题被推迟到第四轮，重新生成回答。</title>
-    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f4f7f6"/>
-    <text x="16" y="26" fill="#16312d" font-size="16" font-weight="650" text-anchor="start">图 3 的题号 · 每短轮开四题收三题</text>
-    <text x="16" y="58" fill="#4c665f" font-size="13" font-weight="560" text-anchor="start">短轮 1</text>
-    <rect x="72" y="39" width="32" height="27" rx="5" fill="#d5eee4"/>
-    <text x="88" y="57.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">1</text>
-    <rect x="108" y="39" width="32" height="27" rx="5" fill="#d5eee4"/>
-    <text x="124" y="57.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">2</text>
+    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f5f9ff"/>
+    <text x="16" y="26" fill="#152d4c" font-size="16" font-weight="650" text-anchor="start">图 3 的题号 · 每短轮开四题收三题</text>
+    <text x="16" y="58" fill="#475e7b" font-size="13" font-weight="560" text-anchor="start">短轮 1</text>
+    <rect x="72" y="39" width="32" height="27" rx="5" fill="#dcebff"/>
+    <text x="88" y="57.5" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">1</text>
+    <rect x="108" y="39" width="32" height="27" rx="5" fill="#dcebff"/>
+    <text x="124" y="57.5" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">2</text>
     <rect x="144" y="39" width="32" height="27" rx="5" fill="#ffe8d2"/>
     <text x="160" y="57.5" fill="#99431a" font-size="14" font-weight="560" text-anchor="middle">3</text>
-    <rect x="180" y="39" width="32" height="27" rx="5" fill="#d5eee4"/>
-    <text x="196" y="57.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">4</text>
-    <text x="230" y="58" fill="#4c665f" font-size="17" font-weight="560" text-anchor="middle">→</text>
+    <rect x="180" y="39" width="32" height="27" rx="5" fill="#dcebff"/>
+    <text x="196" y="57.5" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">4</text>
+    <text x="230" y="58" fill="#475e7b" font-size="17" font-weight="560" text-anchor="middle">→</text>
     <rect x="247" y="39" width="92" height="27" rx="5" fill="#ffe8d2"/>
     <text x="293" y="57.5" fill="#99431a" font-size="14" font-weight="560" text-anchor="middle">推迟第 3 题</text>
-    <text x="16" y="94" fill="#4c665f" font-size="13" font-weight="560" text-anchor="start">短轮 2</text>
+    <text x="16" y="94" fill="#475e7b" font-size="13" font-weight="560" text-anchor="start">短轮 2</text>
     <rect x="72" y="75" width="32" height="27" rx="5" fill="#ffe8d2"/>
     <text x="88" y="93.5" fill="#99431a" font-size="14" font-weight="560" text-anchor="middle">5</text>
-    <rect x="108" y="75" width="32" height="27" rx="5" fill="#d5eee4"/>
-    <text x="124" y="93.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">6</text>
-    <rect x="144" y="75" width="32" height="27" rx="5" fill="#d5eee4"/>
-    <text x="160" y="93.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">7</text>
-    <rect x="180" y="75" width="32" height="27" rx="5" fill="#d5eee4"/>
-    <text x="196" y="93.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">8</text>
-    <text x="230" y="94" fill="#4c665f" font-size="17" font-weight="560" text-anchor="middle">→</text>
+    <rect x="108" y="75" width="32" height="27" rx="5" fill="#dcebff"/>
+    <text x="124" y="93.5" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">6</text>
+    <rect x="144" y="75" width="32" height="27" rx="5" fill="#dcebff"/>
+    <text x="160" y="93.5" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">7</text>
+    <rect x="180" y="75" width="32" height="27" rx="5" fill="#dcebff"/>
+    <text x="196" y="93.5" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">8</text>
+    <text x="230" y="94" fill="#475e7b" font-size="17" font-weight="560" text-anchor="middle">→</text>
     <rect x="247" y="75" width="92" height="27" rx="5" fill="#ffe8d2"/>
     <text x="293" y="93.5" fill="#99431a" font-size="14" font-weight="560" text-anchor="middle">推迟第 5 题</text>
-    <text x="16" y="130" fill="#4c665f" font-size="13" font-weight="560" text-anchor="start">短轮 3</text>
-    <rect x="72" y="111" width="32" height="27" rx="5" fill="#d5eee4"/>
-    <text x="88" y="129.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">9</text>
-    <rect x="108" y="111" width="32" height="27" rx="5" fill="#d5eee4"/>
-    <text x="124" y="129.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">10</text>
-    <rect x="144" y="111" width="32" height="27" rx="5" fill="#d5eee4"/>
-    <text x="160" y="129.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">11</text>
+    <text x="16" y="130" fill="#475e7b" font-size="13" font-weight="560" text-anchor="start">短轮 3</text>
+    <rect x="72" y="111" width="32" height="27" rx="5" fill="#dcebff"/>
+    <text x="88" y="129.5" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">9</text>
+    <rect x="108" y="111" width="32" height="27" rx="5" fill="#dcebff"/>
+    <text x="124" y="129.5" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">10</text>
+    <rect x="144" y="111" width="32" height="27" rx="5" fill="#dcebff"/>
+    <text x="160" y="129.5" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">11</text>
     <rect x="180" y="111" width="32" height="27" rx="5" fill="#ffe8d2"/>
     <text x="196" y="129.5" fill="#99431a" font-size="14" font-weight="560" text-anchor="middle">12</text>
-    <text x="230" y="130" fill="#4c665f" font-size="17" font-weight="560" text-anchor="middle">→</text>
+    <text x="230" y="130" fill="#475e7b" font-size="17" font-weight="560" text-anchor="middle">→</text>
     <rect x="247" y="111" width="92" height="27" rx="5" fill="#ffe8d2"/>
     <text x="293" y="129.5" fill="#99431a" font-size="14" font-weight="560" text-anchor="middle">推迟第 12 题</text>
-    <path d="M16 151L340 151" stroke="#c9ddd6" stroke-width="1.6" fill="none"/>
-    <text x="178" y="174" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">长轮重新采样第 3、5、12 题</text>
+    <path d="M16 151L340 151" stroke="#cbdcec" stroke-width="1.6" fill="none"/>
+    <text x="178" y="174" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">长轮重新采样第 3、5、12 题</text>
   </svg>
   <svg xmlns="http://www.w3.org/2000/svg" x="368" width="356" height="188" viewBox="0 0 356 188" role="img" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
     <title>四轮等待分别是 [4, 5, 6, 12]，额外开销 0，总计 27。</title>
-    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f4f7f6"/>
-    <text x="16" y="26" fill="#16312d" font-size="16" font-weight="650" text-anchor="start">每轮保留的题号　·　右侧是等待时长</text>
-    <text x="16" y="53" fill="#4c665f" font-size="13" font-weight="560" text-anchor="start">轮 1</text>
-    <text x="60" y="53" fill="#16312d" font-size="14" font-weight="560" text-anchor="start">1 · 2 · 4</text>
-    <rect x="158" y="38" width="151" height="21" rx="5" fill="#e3ebe9"/>
-    <rect x="158" y="38" width="50" height="21" rx="5" fill="#d5eee4"/>
-    <path d="M208 40L208 57" stroke="#076557" stroke-width="1.6" fill="none"/>
-    <text x="328" y="54" fill="#16312d" font-size="14" font-weight="560" text-anchor="middle">4</text>
-    <text x="16" y="80" fill="#4c665f" font-size="13" font-weight="560" text-anchor="start">轮 2</text>
-    <text x="60" y="80" fill="#16312d" font-size="14" font-weight="560" text-anchor="start">7 · 8 · 6</text>
-    <rect x="158" y="65" width="151" height="21" rx="5" fill="#e3ebe9"/>
-    <rect x="158" y="65" width="62.5" height="21" rx="5" fill="#d5eee4"/>
-    <path d="M220.5 67L220.5 84" stroke="#076557" stroke-width="1.6" fill="none"/>
-    <text x="328" y="81" fill="#16312d" font-size="14" font-weight="560" text-anchor="middle">5</text>
-    <text x="16" y="107" fill="#4c665f" font-size="13" font-weight="560" text-anchor="start">轮 3</text>
-    <text x="60" y="107" fill="#16312d" font-size="14" font-weight="560" text-anchor="start">9 · 10 · 11</text>
-    <rect x="158" y="92" width="151" height="21" rx="5" fill="#e3ebe9"/>
-    <rect x="158" y="92" width="75" height="21" rx="5" fill="#d5eee4"/>
-    <path d="M233 94L233 111" stroke="#076557" stroke-width="1.6" fill="none"/>
-    <text x="328" y="108" fill="#16312d" font-size="14" font-weight="560" text-anchor="middle">6</text>
-    <text x="16" y="134" fill="#4c665f" font-size="13" font-weight="560" text-anchor="start">长轮</text>
-    <text x="60" y="134" fill="#16312d" font-size="14" font-weight="560" text-anchor="start">3 · 5 · 12</text>
-    <rect x="158" y="119" width="151" height="21" rx="5" fill="#e3ebe9"/>
+    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f5f9ff"/>
+    <text x="16" y="26" fill="#152d4c" font-size="16" font-weight="650" text-anchor="start">每轮保留的题号　·　右侧是等待时长</text>
+    <text x="16" y="53" fill="#475e7b" font-size="13" font-weight="560" text-anchor="start">轮 1</text>
+    <text x="60" y="53" fill="#152d4c" font-size="14" font-weight="560" text-anchor="start">1 · 2 · 4</text>
+    <rect x="158" y="38" width="151" height="21" rx="5" fill="#e3ebf6"/>
+    <rect x="158" y="38" width="50" height="21" rx="5" fill="#dcebff"/>
+    <path d="M208 40L208 57" stroke="#0857a5" stroke-width="1.6" fill="none"/>
+    <text x="328" y="54" fill="#152d4c" font-size="14" font-weight="560" text-anchor="middle">4</text>
+    <text x="16" y="80" fill="#475e7b" font-size="13" font-weight="560" text-anchor="start">轮 2</text>
+    <text x="60" y="80" fill="#152d4c" font-size="14" font-weight="560" text-anchor="start">7 · 8 · 6</text>
+    <rect x="158" y="65" width="151" height="21" rx="5" fill="#e3ebf6"/>
+    <rect x="158" y="65" width="62.5" height="21" rx="5" fill="#dcebff"/>
+    <path d="M220.5 67L220.5 84" stroke="#0857a5" stroke-width="1.6" fill="none"/>
+    <text x="328" y="81" fill="#152d4c" font-size="14" font-weight="560" text-anchor="middle">5</text>
+    <text x="16" y="107" fill="#475e7b" font-size="13" font-weight="560" text-anchor="start">轮 3</text>
+    <text x="60" y="107" fill="#152d4c" font-size="14" font-weight="560" text-anchor="start">9 · 10 · 11</text>
+    <rect x="158" y="92" width="151" height="21" rx="5" fill="#e3ebf6"/>
+    <rect x="158" y="92" width="75" height="21" rx="5" fill="#dcebff"/>
+    <path d="M233 94L233 111" stroke="#0857a5" stroke-width="1.6" fill="none"/>
+    <text x="328" y="108" fill="#152d4c" font-size="14" font-weight="560" text-anchor="middle">6</text>
+    <text x="16" y="134" fill="#475e7b" font-size="13" font-weight="560" text-anchor="start">长轮</text>
+    <text x="60" y="134" fill="#152d4c" font-size="14" font-weight="560" text-anchor="start">3 · 5 · 12</text>
+    <rect x="158" y="119" width="151" height="21" rx="5" fill="#e3ebf6"/>
     <rect x="158" y="119" width="150" height="21" rx="5" fill="#ffe8d2"/>
     <path d="M308 121L308 138" stroke="#99431a" stroke-width="1.6" fill="none"/>
-    <text x="328" y="135" fill="#16312d" font-size="14" font-weight="560" text-anchor="middle">12</text>
-    <path d="M16 151L340 151" stroke="#c9ddd6" stroke-width="1.6" fill="none"/>
-    <text x="178" y="174" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">等待 27 + 额外开销 0 = 27</text>
+    <text x="328" y="135" fill="#152d4c" font-size="14" font-weight="560" text-anchor="middle">12</text>
+    <path d="M16 151L340 151" stroke="#cbdcec" stroke-width="1.6" fill="none"/>
+    <text x="178" y="174" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">等待 27 + 额外开销 0 = 27</text>
   </svg>
 </svg>

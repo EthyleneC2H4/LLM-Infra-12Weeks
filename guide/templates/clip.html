@@ -5,7 +5,7 @@
     <span class="vname">{{ clip.name }}</span>
     <span class="timing">{{ clip.span }}</span>
   </a>
-  <div class="cue">{{ cue }}</div>
+  <div class="cue">{{ cue }}{% if illustrated %} <a class="see-figure" href="#{{ clip.week }}-figure">{{ icon("picture") }}看随堂图解</a>{% endif %}</div>
   <div class="clip-actions">
     <a id="{{ clip.route }}" class="clip-task" href="#{{ clip.route }}" data-task="{{ clip.id }}" aria-haspopup="dialog">{{ icon('exercise') }}{{ clip.task }}</a>
     <button type="button" data-stamp="{{ clip.id }}">{{ icon('clock') }}<span>记录停点</span></button>

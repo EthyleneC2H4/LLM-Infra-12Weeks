@@ -2,88 +2,88 @@
   <title>张量 B 有 12 格。块长为 4 时分成三块，块长为 6 时分成两块。卡间切口需落在两块之间。 第二组算例。顺序 ABC，块长 4。B 分成 4 和 8 格，没有切断块。</title>
   <svg xmlns="http://www.w3.org/2000/svg" x="0" width="356" height="188" viewBox="0 0 356 188" role="img" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
     <title>张量 B 有 12 格。块长为 4 时分成三块，块长为 6 时分成两块。卡间切口需落在两块之间。</title>
-    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f4f7f6"/>
-    <text x="16" y="26" fill="#16312d" font-size="16" font-weight="650" text-anchor="start">把 B 分成必须一起更新的块</text>
-    <text x="14" y="60" fill="#4c665f" font-size="14" font-weight="560" text-anchor="start">块长 4</text>
-    <rect x="73" y="40" width="85" height="32" rx="5" fill="#d5eee4"/>
-    <text x="115.5" y="61" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">B1</text>
-    <rect x="161" y="40" width="85" height="32" rx="5" fill="#e0ebf9"/>
-    <text x="203.5" y="61" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">B2</text>
-    <rect x="249" y="40" width="85" height="32" rx="5" fill="#d5eee4"/>
-    <text x="291.5" y="61" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">B3</text>
-    <path d="M73 75L73 80" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M95 75L95 80" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M117 75L117 80" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M139 75L139 80" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M161 75L161 80" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M183 75L183 80" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M205 75L205 80" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M227 75L227 80" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M249 75L249 80" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M271 75L271 80" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M293 75L293 80" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M315 75L315 80" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M337 75L337 80" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <text x="14" y="118" fill="#4c665f" font-size="14" font-weight="560" text-anchor="start">块长 6</text>
-    <rect x="73" y="98" width="129" height="32" rx="5" fill="#d5eee4"/>
-    <text x="137.5" y="119" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">B1</text>
-    <rect x="205" y="98" width="129" height="32" rx="5" fill="#e0ebf9"/>
-    <text x="269.5" y="119" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">B2</text>
-    <path d="M73 133L73 138" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M95 133L95 138" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M117 133L117 138" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M139 133L139 138" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M161 133L161 138" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M183 133L183 138" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M205 133L205 138" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M227 133L227 138" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M249 133L249 138" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M271 133L271 138" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M293 133L293 138" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M315 133L315 138" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M337 133L337 138" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M16 151L340 151" stroke="#c9ddd6" stroke-width="1.6" fill="none"/>
-    <text x="178" y="174" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">总共 12 格，允许切开的地方却不同</text>
+    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f5f9ff"/>
+    <text x="16" y="26" fill="#152d4c" font-size="16" font-weight="650" text-anchor="start">把 B 分成必须一起更新的块</text>
+    <text x="14" y="60" fill="#475e7b" font-size="14" font-weight="560" text-anchor="start">块长 4</text>
+    <rect x="73" y="40" width="85" height="32" rx="5" fill="#dcebff"/>
+    <text x="115.5" y="61" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">B1</text>
+    <rect x="161" y="40" width="85" height="32" rx="5" fill="#cef2fa"/>
+    <text x="203.5" y="61" fill="#03657a" font-size="14" font-weight="560" text-anchor="middle">B2</text>
+    <rect x="249" y="40" width="85" height="32" rx="5" fill="#dcebff"/>
+    <text x="291.5" y="61" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">B3</text>
+    <path d="M73 75L73 80" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M95 75L95 80" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M117 75L117 80" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M139 75L139 80" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M161 75L161 80" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M183 75L183 80" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M205 75L205 80" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M227 75L227 80" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M249 75L249 80" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M271 75L271 80" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M293 75L293 80" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M315 75L315 80" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M337 75L337 80" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <text x="14" y="118" fill="#475e7b" font-size="14" font-weight="560" text-anchor="start">块长 6</text>
+    <rect x="73" y="98" width="129" height="32" rx="5" fill="#dcebff"/>
+    <text x="137.5" y="119" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">B1</text>
+    <rect x="205" y="98" width="129" height="32" rx="5" fill="#cef2fa"/>
+    <text x="269.5" y="119" fill="#03657a" font-size="14" font-weight="560" text-anchor="middle">B2</text>
+    <path d="M73 133L73 138" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M95 133L95 138" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M117 133L117 138" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M139 133L139 138" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M161 133L161 138" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M183 133L183 138" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M205 133L205 138" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M227 133L227 138" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M249 133L249 138" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M271 133L271 138" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M293 133L293 138" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M315 133L315 138" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M337 133L337 138" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M16 151L340 151" stroke="#cbdcec" stroke-width="1.6" fill="none"/>
+    <text x="178" y="174" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">总共 12 格，允许切开的地方却不同</text>
   </svg>
   <svg xmlns="http://www.w3.org/2000/svg" x="368" width="356" height="188" viewBox="0 0 356 188" role="img" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
     <title>顺序 ABC，块长 4。B 分成 4 和 8 格，没有切断块。</title>
-    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f4f7f6"/>
-    <text x="16" y="26" fill="#16312d" font-size="16" font-weight="650" text-anchor="start">顺序 ABC　·　B 每 4 格一块</text>
-    <text x="98" y="59" fill="#4c665f" font-size="14" font-weight="560" text-anchor="middle">卡 0 · 10 格</text>
-    <text x="258" y="59" fill="#4c665f" font-size="14" font-weight="560" text-anchor="middle">卡 1 · 10 格</text>
-    <rect x="19" y="74" width="94" height="42" rx="5" fill="#e0ebf9"/>
-    <text x="66" y="100" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">A</text>
-    <rect x="115" y="74" width="62" height="42" rx="5" fill="#d5eee4"/>
-    <text x="146" y="100" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">B1</text>
-    <rect x="179" y="74" width="62" height="42" rx="5" fill="#d5eee4"/>
-    <text x="210" y="100" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">B2</text>
-    <rect x="243" y="74" width="62" height="42" rx="5" fill="#d5eee4"/>
-    <text x="274" y="100" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">B3</text>
+    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f5f9ff"/>
+    <text x="16" y="26" fill="#152d4c" font-size="16" font-weight="650" text-anchor="start">顺序 ABC　·　B 每 4 格一块</text>
+    <text x="98" y="59" fill="#475e7b" font-size="14" font-weight="560" text-anchor="middle">卡 0 · 10 格</text>
+    <text x="258" y="59" fill="#475e7b" font-size="14" font-weight="560" text-anchor="middle">卡 1 · 10 格</text>
+    <rect x="19" y="74" width="94" height="42" rx="5" fill="#cef2fa"/>
+    <text x="66" y="100" fill="#03657a" font-size="14" font-weight="560" text-anchor="middle">A</text>
+    <rect x="115" y="74" width="62" height="42" rx="5" fill="#dcebff"/>
+    <text x="146" y="100" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">B1</text>
+    <rect x="179" y="74" width="62" height="42" rx="5" fill="#dcebff"/>
+    <text x="210" y="100" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">B2</text>
+    <rect x="243" y="74" width="62" height="42" rx="5" fill="#dcebff"/>
+    <text x="274" y="100" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">B3</text>
     <rect x="307" y="74" width="30" height="42" rx="5" fill="#eee6f7"/>
     <text x="322" y="100" fill="#654488" font-size="14" font-weight="560" text-anchor="middle">C</text>
-    <path d="M18 120L18 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M34 120L34 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M50 120L50 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M66 120L66 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M82 120L82 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M98 120L98 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M114 120L114 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M130 120L130 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M146 120L146 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M162 120L162 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M178 120L178 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M194 120L194 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M210 120L210 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M226 120L226 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M242 120L242 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M258 120L258 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M274 120L274 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M290 120L290 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M306 120L306 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M322 120L322 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M338 120L338 126" stroke="#4c665f" stroke-width="1.6" fill="none"/>
-    <path d="M178 47L178 139" stroke="#076557" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
-    <path d="M16 151L340 151" stroke="#c9ddd6" stroke-width="1.6" fill="none"/>
-    <text x="178" y="174" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">左卡存 4 格，右卡存 8 格 · 整块保留</text>
+    <path d="M18 120L18 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M34 120L34 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M50 120L50 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M66 120L66 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M82 120L82 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M98 120L98 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M114 120L114 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M130 120L130 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M146 120L146 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M162 120L162 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M178 120L178 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M194 120L194 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M210 120L210 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M226 120L226 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M242 120L242 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M258 120L258 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M274 120L274 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M290 120L290 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M306 120L306 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M322 120L322 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M338 120L338 126" stroke="#475e7b" stroke-width="1.6" fill="none"/>
+    <path d="M178 47L178 139" stroke="#0857a5" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
+    <path d="M16 151L340 151" stroke="#cbdcec" stroke-width="1.6" fill="none"/>
+    <text x="178" y="174" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">左卡存 4 格，右卡存 8 格 · 整块保留</text>
   </svg>
 </svg>

@@ -2,57 +2,57 @@
   <title>两张卡送来不同的 token。A、D 与 F、H 分成两个子任务，同一个专家可以逐块计算。 第二组算例。三块就绪于 [2, 4, 6] 毫秒，开算于 [2, 5, 8] 毫秒，块间等待 0 毫秒，11 毫秒完成。</title>
   <svg xmlns="http://www.w3.org/2000/svg" x="0" width="356" height="188" viewBox="0 0 356 188" role="img" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
     <title>两张卡送来不同的 token。A、D 与 F、H 分成两个子任务，同一个专家可以逐块计算。</title>
-    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f4f7f6"/>
-    <text x="16" y="26" fill="#16312d" font-size="16" font-weight="650" text-anchor="start">同一位专家，分成两个子任务</text>
-    <rect x="14" y="44" width="99" height="32" rx="5" fill="#e0ebf9"/>
-    <text x="63.5" y="65" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">卡 0 · A、D</text>
-    <text x="129" y="66" fill="#4c665f" font-size="18" font-weight="560" text-anchor="middle">→</text>
-    <rect x="144" y="44" width="91" height="32" rx="5" fill="#d5eee4"/>
-    <text x="189.5" y="65" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">子任务 0</text>
-    <text x="250" y="66" fill="#4c665f" font-size="18" font-weight="560" text-anchor="middle">→</text>
-    <rect x="14" y="98" width="99" height="32" rx="5" fill="#e0ebf9"/>
-    <text x="63.5" y="119" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">卡 1 · F、H</text>
-    <text x="129" y="120" fill="#4c665f" font-size="18" font-weight="560" text-anchor="middle">→</text>
-    <rect x="144" y="98" width="91" height="32" rx="5" fill="#d5eee4"/>
-    <text x="189.5" y="119" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">子任务 1</text>
-    <text x="250" y="120" fill="#4c665f" font-size="18" font-weight="560" text-anchor="middle">→</text>
+    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f5f9ff"/>
+    <text x="16" y="26" fill="#152d4c" font-size="16" font-weight="650" text-anchor="start">同一位专家，分成两个子任务</text>
+    <rect x="14" y="44" width="99" height="32" rx="5" fill="#cef2fa"/>
+    <text x="63.5" y="65" fill="#03657a" font-size="14" font-weight="560" text-anchor="middle">卡 0 · A、D</text>
+    <text x="129" y="66" fill="#475e7b" font-size="18" font-weight="560" text-anchor="middle">→</text>
+    <rect x="144" y="44" width="91" height="32" rx="5" fill="#dcebff"/>
+    <text x="189.5" y="65" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">子任务 0</text>
+    <text x="250" y="66" fill="#475e7b" font-size="18" font-weight="560" text-anchor="middle">→</text>
+    <rect x="14" y="98" width="99" height="32" rx="5" fill="#cef2fa"/>
+    <text x="63.5" y="119" fill="#03657a" font-size="14" font-weight="560" text-anchor="middle">卡 1 · F、H</text>
+    <text x="129" y="120" fill="#475e7b" font-size="18" font-weight="560" text-anchor="middle">→</text>
+    <rect x="144" y="98" width="91" height="32" rx="5" fill="#dcebff"/>
+    <text x="189.5" y="119" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">子任务 1</text>
+    <text x="250" y="120" fill="#475e7b" font-size="18" font-weight="560" text-anchor="middle">→</text>
     <rect x="266" y="44" width="76" height="86" rx="5" fill="#eee6f7"/>
     <text x="304" y="84" fill="#654488" font-size="14" font-weight="560" text-anchor="middle">专家 0</text>
     <text x="304" y="105" fill="#654488" font-size="13" font-weight="560" text-anchor="middle">矩阵乘</text>
-    <path d="M16 151L340 151" stroke="#c9ddd6" stroke-width="1.6" fill="none"/>
-    <text x="178" y="174" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">等齐当前块的来源，其他块可以继续传</text>
+    <path d="M16 151L340 151" stroke="#cbdcec" stroke-width="1.6" fill="none"/>
+    <text x="178" y="174" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">等齐当前块的来源，其他块可以继续传</text>
   </svg>
   <svg xmlns="http://www.w3.org/2000/svg" x="368" width="356" height="188" viewBox="0 0 356 188" role="img" font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
     <title>三块就绪于 [2, 4, 6] 毫秒，开算于 [2, 5, 8] 毫秒，块间等待 0 毫秒，11 毫秒完成。</title>
-    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f4f7f6"/>
-    <text x="16" y="26" fill="#16312d" font-size="16" font-weight="650" text-anchor="start">边传边算　·　共 11 ms</text>
-    <path d="M56 35L56 118" stroke="#c9ddd6" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
-    <text x="56" y="137" fill="#4c665f" font-size="13" font-weight="560" text-anchor="middle">0</text>
-    <path d="M106 35L106 118" stroke="#c9ddd6" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
-    <text x="106" y="137" fill="#4c665f" font-size="13" font-weight="560" text-anchor="middle">4</text>
-    <path d="M156 35L156 118" stroke="#c9ddd6" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
-    <text x="156" y="137" fill="#4c665f" font-size="13" font-weight="560" text-anchor="middle">8</text>
-    <path d="M206 35L206 118" stroke="#c9ddd6" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
-    <text x="206" y="137" fill="#4c665f" font-size="13" font-weight="560" text-anchor="middle">12</text>
-    <path d="M256 35L256 118" stroke="#c9ddd6" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
-    <text x="256" y="137" fill="#4c665f" font-size="13" font-weight="560" text-anchor="middle">16</text>
-    <path d="M331 35L331 118" stroke="#c9ddd6" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
-    <text x="331" y="137" fill="#4c665f" font-size="13" font-weight="560" text-anchor="middle">22</text>
-    <text x="29" y="64" fill="#4c665f" font-size="14" font-weight="560" text-anchor="middle">传输</text>
-    <text x="29" y="105" fill="#4c665f" font-size="14" font-weight="560" text-anchor="middle">计算</text>
-    <rect x="57" y="44" width="23" height="29" rx="5" fill="#e0ebf9"/>
-    <text x="68.5" y="63.5" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">1</text>
-    <rect x="82" y="85" width="35.5" height="29" rx="5" fill="#d5eee4"/>
-    <text x="99.75" y="104.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">1</text>
-    <rect x="82" y="44" width="23" height="29" rx="5" fill="#e0ebf9"/>
-    <text x="93.5" y="63.5" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">2</text>
-    <rect x="119.5" y="85" width="35.5" height="29" rx="5" fill="#d5eee4"/>
-    <text x="137.25" y="104.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">2</text>
-    <rect x="107" y="44" width="23" height="29" rx="5" fill="#e0ebf9"/>
-    <text x="118.5" y="63.5" fill="#355886" font-size="14" font-weight="560" text-anchor="middle">3</text>
-    <rect x="157" y="85" width="35.5" height="29" rx="5" fill="#d5eee4"/>
-    <text x="174.75" y="104.5" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">3</text>
-    <path d="M16 151L340 151" stroke="#c9ddd6" stroke-width="1.6" fill="none"/>
-    <text x="178" y="174" fill="#076557" font-size="14" font-weight="560" text-anchor="middle">块间空等 0 ms　·　同条件串行 15 ms</text>
+    <rect x="0" y="0" width="356" height="188" rx="12" fill="#f5f9ff"/>
+    <text x="16" y="26" fill="#152d4c" font-size="16" font-weight="650" text-anchor="start">边传边算　·　共 11 ms</text>
+    <path d="M56 35L56 118" stroke="#cbdcec" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
+    <text x="56" y="137" fill="#475e7b" font-size="13" font-weight="560" text-anchor="middle">0</text>
+    <path d="M106 35L106 118" stroke="#cbdcec" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
+    <text x="106" y="137" fill="#475e7b" font-size="13" font-weight="560" text-anchor="middle">4</text>
+    <path d="M156 35L156 118" stroke="#cbdcec" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
+    <text x="156" y="137" fill="#475e7b" font-size="13" font-weight="560" text-anchor="middle">8</text>
+    <path d="M206 35L206 118" stroke="#cbdcec" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
+    <text x="206" y="137" fill="#475e7b" font-size="13" font-weight="560" text-anchor="middle">12</text>
+    <path d="M256 35L256 118" stroke="#cbdcec" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
+    <text x="256" y="137" fill="#475e7b" font-size="13" font-weight="560" text-anchor="middle">16</text>
+    <path d="M331 35L331 118" stroke="#cbdcec" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
+    <text x="331" y="137" fill="#475e7b" font-size="13" font-weight="560" text-anchor="middle">22</text>
+    <text x="29" y="64" fill="#475e7b" font-size="14" font-weight="560" text-anchor="middle">传输</text>
+    <text x="29" y="105" fill="#475e7b" font-size="14" font-weight="560" text-anchor="middle">计算</text>
+    <rect x="57" y="44" width="23" height="29" rx="5" fill="#cef2fa"/>
+    <text x="68.5" y="63.5" fill="#03657a" font-size="14" font-weight="560" text-anchor="middle">1</text>
+    <rect x="82" y="85" width="35.5" height="29" rx="5" fill="#dcebff"/>
+    <text x="99.75" y="104.5" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">1</text>
+    <rect x="82" y="44" width="23" height="29" rx="5" fill="#cef2fa"/>
+    <text x="93.5" y="63.5" fill="#03657a" font-size="14" font-weight="560" text-anchor="middle">2</text>
+    <rect x="119.5" y="85" width="35.5" height="29" rx="5" fill="#dcebff"/>
+    <text x="137.25" y="104.5" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">2</text>
+    <rect x="107" y="44" width="23" height="29" rx="5" fill="#cef2fa"/>
+    <text x="118.5" y="63.5" fill="#03657a" font-size="14" font-weight="560" text-anchor="middle">3</text>
+    <rect x="157" y="85" width="35.5" height="29" rx="5" fill="#dcebff"/>
+    <text x="174.75" y="104.5" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">3</text>
+    <path d="M16 151L340 151" stroke="#cbdcec" stroke-width="1.6" fill="none"/>
+    <text x="178" y="174" fill="#0857a5" font-size="14" font-weight="560" text-anchor="middle">块间空等 0 ms　·　同条件串行 15 ms</text>
   </svg>
 </svg>

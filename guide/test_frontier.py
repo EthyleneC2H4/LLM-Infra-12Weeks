@@ -144,6 +144,9 @@ class FrontierReader(unittest.TestCase):
                 self.assertTrue(unit.select_one('.paper-figure a[href*="#page="]'))
                 self.assertTrue(unit.select_one('.paper-reading a[href*="#page="]'))
                 self.assertTrue(unit.select_one('.paper-implementation a[href*="/blob/"]'))
+                commands = unit.select("[data-paper-command]")
+                self.assertEqual([node["data-paper-command"] for node in commands], ["0", "1", "2"])
+                self.assertFalse(commands[0].has_attr("hidden"))
                 lines = unit.select(".paper-function [data-trace-line]")
                 self.assertEqual(len(lines), 3)
                 for i, line in enumerate(lines):

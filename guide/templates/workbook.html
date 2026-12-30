@@ -1,0 +1,25 @@
+{% from 'icons.html' import icon %}
+<h1>随堂图解与代码</h1>
+<p>每周一个小问题。选一个条件看图，再切换条件核对预测。图解可离线使用，下载的 Jupyter 笔记本只需 Python 3 标准库。任选一例替换课内的手算，不另计课时。</p>
+<details class="use-notebook">
+  <summary>第一次用 Jupyter 笔记本？</summary>
+  <p>点图解里的“查看 Python 与输出”，复制代码到本地 Python 文件就能运行。也可下载 <code>.ipynb</code> 文件，在 JupyterLab 或支持 Jupyter 的编辑器里打开，选择 Python 3 内核，从第一格开始依次运行。修改调用里的输入，再运行一次。</p>
+  <p>只想读图，直接点题目即可。教材选读需要联网，章节入口来自<a href="https://zh.d2l.ai/" target="_blank" rel="noopener noreferrer">《动手学深度学习》中文版</a>。本页的图和算例按主课实验重新设计。</p>
+</details>
+{% for group in weeks|batch(4) %}
+<section class="exercise-volume">
+  <h2>{{ group[0].stage }} <small>第 {{ group[0].no|int }}–{{ group[-1].no|int }} 周</small></h2>
+  {% for week in group %}
+  {% set read=readings[week.no] %}
+  <div class="exercise-row">
+    <span>{{ week.no }}</span>
+    <div>
+      <a class="exercise-title" href="#w{{ week.no }}-figure">{{ read.title }} {{ icon('arrow') }}</a>
+      <p>{{ read.ask }}</p>
+      <a class="exercise-book" href="{{ read.link }}" target="_blank" rel="noopener noreferrer">教材 {{ read.section }} {{ icon('external') }}</a>
+    </div>
+    <a class="exercise-save" href="notebooks/{{ week.no }}.ipynb" aria-label="下载第 {{ week.no|int }} 周 Jupyter 笔记本" download>{{ icon('download') }}<span>{{ week.no }}.ipynb</span></a>
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}

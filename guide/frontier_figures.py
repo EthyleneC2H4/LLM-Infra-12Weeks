@@ -4,14 +4,14 @@ from fractions import Fraction
 from html import escape
 
 WIDTH, HEIGHT = 356, 188
-INK, MUTED, LINE = "#16312d", "#4c665f", "#c9ddd6"
-GREEN, BLUE, AMBER, PURPLE = "#076557", "#355886", "#99431a", "#654488"
+INK, MUTED, LINE = "#152d4c", "#475e7b", "#cbdcec"
+BLUE, CYAN, AMBER, PURPLE = "#0857a5", "#03657a", "#99431a", "#654488"
 FILLS = {
-    GREEN: "#d5eee4",
-    BLUE: "#e0ebf9",
+    BLUE: "#dcebff",
+    CYAN: "#cef2fa",
     AMBER: "#ffe8d2",
     PURPLE: "#eee6f7",
-    MUTED: "#e3ebe9",
+    MUTED: "#e3ebf6",
 }
 
 
@@ -21,7 +21,7 @@ class Panel:
     def __init__(self, title):
         self.title = title
         self.items = [f"<title>{escape(title)}</title>"]
-        self.rect(0, 0, WIDTH, HEIGHT, "#f4f7f6", 12)
+        self.rect(0, 0, WIDTH, HEIGHT, "#f5f9ff", 12)
 
     def rect(self, x, y, w, h, color, radius=5):
         self.items.append(
@@ -34,7 +34,7 @@ class Panel:
             f'text-anchor="{align}">{escape(str(label))}</text>'
         )
 
-    def label(self, x, y, w, label, color=GREEN, h=32):
+    def label(self, x, y, w, label, color=BLUE, h=32):
         self.rect(x, y, w, h, FILLS[color])
         self.text(x + w / 2, y + h / 2 + 5, label, color)
 
@@ -48,7 +48,7 @@ class Panel:
     def head(self, label):
         self.text(16, 26, label, size=16, align="start", weight=650)
 
-    def foot(self, label, color=GREEN):
+    def foot(self, label, color=BLUE):
         self.rule(16, 151, 340, 151)
         self.text(178, 174, label, color)
 
@@ -72,7 +72,7 @@ def mechanism(key):
             (136, "指数换算", "权重 P"),
             (256, "P × V", "新贡献"),
         ]:
-            p.label(x, 43, 84, name, BLUE)
+            p.label(x, 43, 84, name, CYAN)
             p.text(x + 42, 96, detail, MUTED)
         for x in (118, 238):
             p.text(x, 65, "→", MUTED, 18)
@@ -93,7 +93,7 @@ def mechanism(key):
                     y,
                     length * 22 - 3,
                     f"B{i + 1}",
-                    GREEN if i % 2 == 0 else BLUE,
+                    BLUE if i % 2 == 0 else CYAN,
                 )
             for i in range(13):
                 p.rule(73 + i * 22, y + 35, 73 + i * 22, y + 40, MUTED)
@@ -105,9 +105,9 @@ def mechanism(key):
         p.head("同一位专家，分成两个子任务")
         for i, pair in enumerate(("A、D", "F、H")):
             y = 44 + i * 54
-            p.label(14, y, 99, f"卡 {i} · {pair}", BLUE)
+            p.label(14, y, 99, f"卡 {i} · {pair}", CYAN)
             p.text(129, y + 22, "→", MUTED, 18)
-            p.label(144, y, 91, f"子任务 {i}", GREEN)
+            p.label(144, y, 91, f"子任务 {i}", BLUE)
             p.text(250, y + 22, "→", MUTED, 18)
         p.rect(266, 44, 76, 86, FILLS[PURPLE])
         p.text(304, 84, "专家 0", PURPLE)
@@ -121,7 +121,7 @@ def mechanism(key):
             p.text(16, y + 19, f"短轮 {i + 1}", MUTED, 13, "start")
             for j in range(4):
                 num = 4 * i + j + 1
-                p.label(72 + 36 * j, y, 32, num, AMBER if num == slow else GREEN, 27)
+                p.label(72 + 36 * j, y, 32, num, AMBER if num == slow else BLUE, 27)
             p.text(230, y + 19, "→", MUTED, 17)
             p.label(247, y, 92, f"推迟第 {slow} 题", AMBER, 27)
         p.foot("长轮重新采样第 3、5、12 题")
@@ -143,7 +143,7 @@ def mechanism(key):
                     y,
                     73,
                     f"{num} · {doc}",
-                    GREEN if y != 77 and i < 2 else BLUE,
+                    BLUE if y != 77 and i < 2 else CYAN,
                     27,
                 )
         p.foot("仍用 B → A → D 说明原排名")
@@ -151,9 +151,9 @@ def mechanism(key):
         p = Panel("预填充池 P 读提示，KV 传输连接两池，解码池 D 逐步生成 token。")
         p.head("一个请求，要经过三段")
         for x, name, detail, color in [
-            (14, "预填充 P", "读提示", BLUE),
+            (14, "预填充 P", "读提示", CYAN),
             (133, "传送 KV", "传键和值", PURPLE),
-            (252, "解码 D", "逐步生成", GREEN),
+            (252, "解码 D", "逐步生成", BLUE),
         ]:
             p.label(x, 53, 90, name, color, 39)
             p.text(x + 45, 121, detail, color)
@@ -176,7 +176,7 @@ def attention(row):
     ):
         x = 14 + 120 * i
         p.text(x + 44, 57, name, MUTED)
-        p.label(x, 67, 88, str(val), PURPLE if i == 1 else GREEN, 37)
+        p.label(x, 67, 88, str(val), PURPLE if i == 1 else BLUE, 37)
     p.text(118, 91, "×", MUTED, 18)
     p.text(238, 91, "+", MUTED, 18)
     p.text(178, 134, f"新分母 = {Fraction(row['denominator'])}")
@@ -199,7 +199,7 @@ def partition(row):
     for name in row["order"]:
         for i in range(12 // block if name == "B" else 1):
             w = 16 * {"A": 6, "B": block, "C": 2}[name]
-            color = {"A": BLUE, "B": GREEN, "C": PURPLE}[name]
+            color = {"A": CYAN, "B": BLUE, "C": PURPLE}[name]
             split = x < cut < x + w
             if split:
                 color = AMBER
@@ -211,7 +211,7 @@ def partition(row):
             x += w
     for i in range(21):
         p.rule(18 + i * 16, 120, 18 + i * 16, 126, MUTED)
-    color = GREEN if row["aligned"] else AMBER
+    color = BLUE if row["aligned"] else AMBER
     p.rule(cut, 47, cut, 139, color, dotted=True)
     p.foot(
         f"左卡存 {a} 格，右卡存 {b} 格 · " + ("整块保留" if row["aligned"] else "B1 被切开"),
@@ -240,7 +240,7 @@ def timeline(row):
     for i, (ready, duration, start) in enumerate(
         zip(row["arrivals"], row["transfer_ms"], row["starts"], strict=True)
     ):
-        p.label(pos(ready - duration) + 1, 44, duration * 12.5 - 2, i + 1, BLUE, 29)
+        p.label(pos(ready - duration) + 1, 44, duration * 12.5 - 2, i + 1, CYAN, 29)
         if i:
             prev = row["starts"][i - 1] + 3
             if start > prev:
@@ -252,7 +252,7 @@ def timeline(row):
                     AMBER,
                     29,
                 )
-        p.label(pos(start) + 1, 85, 3 * 12.5 - 2, i + 1, GREEN, 29)
+        p.label(pos(start) + 1, 85, 3 * 12.5 - 2, i + 1, BLUE, 29)
     p.foot(f"块间空等 {wait} ms　·　同条件串行 {row['serial_ms']} ms")
     return p
 
@@ -268,18 +268,18 @@ def batches(row):
         p.text(16, y + 15, "长轮" if slow else f"轮 {i + 1}", MUTED, 13, "start")
         p.text(60, y + 15, " · ".join(map(str, ids)), INK, 14, "start")
         p.rect(158, y, 151, 21, FILLS[MUTED])
-        p.rect(158, y, barrier * 12.5, 21, FILLS[AMBER if barrier >= 10 else GREEN])
+        p.rect(158, y, barrier * 12.5, 21, FILLS[AMBER if barrier >= 10 else BLUE])
         p.rule(
             158 + barrier * 12.5,
             y + 2,
             158 + barrier * 12.5,
             y + 19,
-            AMBER if barrier >= 10 else GREEN,
+            AMBER if barrier >= 10 else BLUE,
         )
         p.text(328, y + 16, barrier, INK, 14)
     p.foot(
         f"等待 {sum(times)} + 额外开销 {row['overhead']} = {total}",
-        AMBER if row["overhead"] else GREEN,
+        AMBER if row["overhead"] else BLUE,
     )
     return p
 
@@ -294,13 +294,13 @@ def prefix(row):
         y = 42 + i * 62
         p.text(31, y + 20, ["历史", "本次"][i], MUTED)
         header = "原提示" if i == 0 or row["same_header"] else "新提示"
-        p.label(55, y, 83, header, BLUE if row["same_header"] else AMBER)
+        p.label(55, y, 83, header, CYAN if row["same_header"] else AMBER)
         for j, d in enumerate(order):
             x = 146 + j * 66
             shared = j < len(row["prefix"])
-            p.label(x, y, 60, d, GREEN if shared else MUTED)
+            p.label(x, y, 60, d, BLUE if shared else MUTED)
             if shared and not i:
-                p.rule(x + 30, 76, x + 30, 102, GREEN, dotted=True)
+                p.rule(x + 30, 76, x + 30, 102, BLUE, dotted=True)
     p.foot(f"{hit:,} 枚命中　·　排名说明另加 {hint} 枚")
     return p
 
@@ -322,10 +322,10 @@ def pools(row):
             names.append(name)
         p.text(16, y + 18, name, MUTED, 14, "start")
         p.rect(84, y, 212, 24, FILLS[MUTED])
-        p.rect(84, y, 212 * value / 24, 24, FILLS[AMBER if bind else BLUE])
+        p.rect(84, y, 212 * value / 24, 24, FILLS[AMBER if bind else CYAN])
         x = 84 + 212 * value / 24
-        p.rule(x, y + 2, x, y + 22, AMBER if bind else BLUE)
-        p.text(322, y + 18, value, AMBER if bind else BLUE, 15)
+        p.rule(x, y + 2, x, y + 22, AMBER if bind else CYAN)
+        p.text(322, y + 18, value, AMBER if bind else CYAN, 15)
     p.foot("、".join(names) + f" 先到上限 · 每秒 {rate} 条", AMBER)
     return p
 

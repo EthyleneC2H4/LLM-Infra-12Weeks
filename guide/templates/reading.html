@@ -1,0 +1,53 @@
+{% from "icons.html" import icon %}
+<details id="w{{ no }}-figure" class="reading-demo">
+  <summary>{{ icon('picture') }}<span>随堂图解</span><b>{{ read.title }}</b></summary>
+  <div class="reading-body">
+    <p>{{ read.ask }}</p>
+    <div class="change-case" role="group" aria-label="{{ read.choice }}">
+      <span>{{ read.choice }}</span>
+      {% for case in cases %}
+      <button type="button" data-input="{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ case.label }}</button>
+      {% endfor %}
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      {% for case in cases %}
+      <figure class="mini-plot" data-plot="{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
+        {% include "mini-plot.html" %}
+      </figure>
+      {% endfor %}
+    </div>
+    <p class="mini-caption"><strong>图 {{ no|int }}.1</strong>　{{ read.lesson }}</p>
+    <details class="mini-code">
+      <summary>查看 Python 与输出</summary>
+      <div class="inline-source">
+        <div class="sourcebar"><span>Python 3 · 标准库</span><button type="button" class="copy">{{ icon("copy") }}<span>复制代码</span></button></div>
+        <pre tabindex="0" aria-label="可独立运行的 Python 小例子"><code class="mini-python">{{ definition|safe }}
+
+<span data-mini-call>{{ cases[0].call }}</span></code></pre>
+      </div>
+      <div class="mini-out">
+        <div><b>输出</b><code data-mini-out>{{ cases[0].output }}</code></div>
+        <p>{{ meaning }}。上方图解使用这段代码预先算好的结果。</p>
+      </div>
+      {% for case in cases %}
+        <template data-mini-value="{{ loop.index }}" data-output="{{ case.output }}">{{ case.call }}</template>
+      {% endfor %}
+    </details>
+    <div class="mini-files">
+      <a href="labs/{{ read.source }}.py" data-find="{{ read.marker }}">{{ icon("code") }}对照 {{ read.source }}.py</a>
+      <a href="notebooks/{{ no }}.ipynb" download>{{ icon("download") }}下载 Jupyter 笔记本</a>
+    </div>
+    <div class="mini-reference">
+      <span>教材选读</span><p><a href="{{ read.link }}" target="_blank" rel="noopener noreferrer">《动手学深度学习》{{ read.section }} {{ icon("external") }}</a><br>{{ read.look_for }}</p>
+    </div>
+    <div class="mini-reference">
+      <span>试一试</span><p>{{ read.try_it }} <a href="#w{{ no }}-notes" data-write="w{{ no }}" data-entry="w{{ no }}-figure" data-topic="随堂图解 · {{ read.title }}" data-prompt="{{ read.try_it }}" data-feedback="{{ read.check }}" aria-haspopup="dialog">作答与核对</a></p>
+    </div>
+    <div class="mini-files resume-study">
+      <a href="#{{ watch }}" title="{{ lecture }}">{{ icon('video') }}配套视频</a>
+      {% if no == '01' %}<a href="#w01-step2">回到填标签</a>{% endif %}
+      <a href="#w{{ no }}-C">{{ icon('lab') }}对照实验</a>
+      <a href="#figures">全部图解 {{ icon('arrow') }}</a>
+    </div>
+  </div>
+</details>

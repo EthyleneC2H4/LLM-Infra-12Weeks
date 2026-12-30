@@ -9,16 +9,16 @@ ROOT = Path(__file__).resolve().parents[2]
 W = 360
 # Each tone has separate ink, pastel fill, and solid mark colours.
 PALETTE = {
-    "n": ("#415c58", "#eaf0ee", "#79938d"),
-    "b": ("#254f85", "#e1edff", "#497ab5"),
-    "g": ("#065e50", "#d7f2e6", "#13826d"),
+    "n": ("#465c78", "#eaf0f8", "#788fae"),
+    "b": ("#084c9e", "#deecff", "#307acd"),
+    "g": ("#075f79", "#d9f3fa", "#08819a"),
     "o": ("#8d4119", "#ffead8", "#c0682c"),
     "v": ("#654189", "#eee6f9", "#8660ac"),
 }
 NIGHT = {
-    "n": ("#c5d8d4", "#233836", "#829d97"),
+    "n": ("#c6d7ec", "#20334b", "#879eba"),
     "b": ("#b7d7ff", "#203b55", "#79acec"),
-    "g": ("#96ebc9", "#16443c", "#59c4a6"),
+    "g": ("#8de6fa", "#123f53", "#56bfdc"),
     "o": ("#ffc195", "#503323", "#f3a466"),
     "v": ("#dbc4ff", "#3b2f54", "#bb98e6"),
 }
@@ -29,8 +29,8 @@ def chart_styles(night=False):
     palette = NIGHT if night else PALETTE
     selector = ':root[data-theme="dark"] .kd' if night else ".kd"
     rules = [
-        f"{selector} .paper{{fill:{'#112625' if night else '#ffffff'}}}",
-        f"{selector} .line{{stroke:{'#3c5350' if night else '#d8e4e1'}}}",
+        f"{selector} .paper{{fill:{'#122137' if night else '#ffffff'}}}",
+        f"{selector} .line{{stroke:{'#384e6d' if night else '#d6e3f3'}}}",
     ]
     for key, (ink, fill, solid) in palette.items():
         rules += [

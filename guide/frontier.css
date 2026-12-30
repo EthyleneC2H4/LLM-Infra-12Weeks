@@ -393,15 +393,15 @@
   margin-left: auto;
 }
 .paper-function [data-current-line]:focus-visible {
-  outline: 2px solid #98eed0;
+  outline: 2px solid #a5d2ff;
   outline-offset: 1px;
 }
 .paper-implementation [data-back-case] {
   margin-top: 0;
 }
 .paper-function [data-current-line] {
-  background: #275443;
-  box-shadow: -3px 0 #9aebc7;
+  background: #244a75;
+  box-shadow: -3px 0 #85cafe;
   padding: 0.13em 0;
   color: inherit;
 }
@@ -418,7 +418,7 @@
   overflow: auto;
 }
 .paper-call {
-  color: #c9efaf;
+  color: #b5e2ff;
 }
 #frontier .paper-review {
   display: grid;

@@ -1,0 +1,82 @@
+{# The visible labels carry the numbers. Colour is an additional cue. #}
+{% macro cells(label, items, active=-1, first=-1) %}
+<div class="mini-line">
+  <span>{{ label }}</span>
+  <div class="mini-cells" style="--count:{{ items|length }}">
+  {% for text in items %}
+    <b{% if loop.index0 == active %} class="marked"{% elif first >= 0 and loop.index0 < first %} class="filled"{% elif text == '·' %} class="muted-cell"{% endif %}>{{ text }}</b>
+  {% endfor %}
+  </div>
+</div>
+{% endmacro %}
+{% macro bars(labels, values, ceiling) %}
+{% for field in labels %}
+<div class="mini-bar">
+  <span>{{ field }}</span>
+  <span class="mini-track"><i style="width:{{ (100 * values[loop.index0] / ceiling)|round(3) }}%"></i></span>
+  <b>{{ values[loop.index0] }}</b>
+</div>
+{% endfor %}
+{% endmacro %}
+{% set x=case.value %}
+{% set y=case.result %}
+{% if no == '01' %}
+  {{ cells('位置', range(10), x) }}
+  {{ cells('输入', y[0], x) }}
+  {{ cells('标签', y[1], x) }}
+  <figcaption>位置 {{ x }}　读到 <b>{{ y[2] }}</b>，目标是 <b>{{ y[3] }}</b>。</figcaption>
+{% elif no == '02' %}
+  {{ bars(['反传 1','反传 2','反传 3'], y, 4) }}
+  <figcaption>第三次反传后，梯度为 <b>{{ y[-1] }}</b>。{% if x %}只留下这次的贡献。{% else %}三次的贡献加在一起。{% endif %}</figcaption>
+{% elif no == '03' %}
+  {{ bars(['恢复时','走一步','走两步'], y, 1) }}
+  <figcaption>相同的起点，第一步后的权重为 <b>{{ y[1] }}</b>。保存时的动量是 2。</figcaption>
+{% elif no == '04' %}
+  {{ cells('位置', range(10), 5) }}
+  {{ cells('输入', y[0], 5) }}
+  {{ cells('标签', y[1], 5) }}
+  <figcaption>共 <b>{{ y[2] }} 列</b>计入损失。{% if x == 6 %}等号列被遮掉，漏了答案首位。{% elif x == 5 %}从答案首位到结束符都计分。{% else %}连提示里的数字也在计分。{% endif %}</figcaption>
+{% elif no == '05' %}
+  <div class="mini-memory">
+    {% for label in ['权重','梯度','状态 1','状态 2'] %}
+    <b class="{{ 'filled' if loop.index0 < x + 2 else 'muted-cell' }}">{{ label }}<small>{{ '{:,}'.format(y[0]) if loop.index0 < x + 2 else '—' }}</small></b>
+    {% endfor %}
+  </div>
+  <figcaption>每格 {{ '{:,}'.format(y[0]) }} 字节，共 <b>{{ '{:,}'.format(y[2]) }} 字节</b>。</figcaption>
+{% elif no == '06' %}
+  {{ bars(['旧项权重','新项权重'], [y[0],y[1]], 1) }}
+  <figcaption>两项权重分别为 {{ y[0] }} 和 {{ y[1] }}，归一化后加权平均为 <b>{{ y[2] }}</b>。</figcaption>
+{% elif no == '07' %}
+  {{ cells('梯度', [1] * x + [3] * y[0], first=x) }}
+  <div class="mini-pair"><span>按进程平均 <b>{{ y[1] }}</b></span><span>按词元平均 <b>{{ y[2] }}</b></span></div>
+  <figcaption>左组 {{ x }} 枚，右组 {{ y[0] }} 枚。{% if y[1] == y[2] %}两种平均恰好相等。{% else %}等权平均低估了右组的贡献。{% endif %}</figcaption>
+{% elif no == '08' %}
+  {{ bars(['专家 0','专家 1','专家 2','专家 3'], y[0], 16) }}
+  <figcaption>每条横轴表示 16 枚。最忙的专家收到 <b>{{ y[0]|max }}</b> 枚，是均值的 <b>{{ y[1] }} 倍</b>。</figcaption>
+{% elif no == '09' %}
+  {{ cells('序号', range(1,12), y[0], y[0]) }}
+  {{ cells('内容', ('^4082=4082;')[:y[0]+1] + '·' * (10-y[0]), y[0], y[0]) }}
+  <div class="mini-key"><span>已缓存 {{ y[0] }} 枚</span><span>刚选出 1 枚</span></div>
+  <figcaption>假设模型正确复制，已写入的 KV 占 <b>{{ '{:,}'.format(y[1]) }} 字节</b>。</figcaption>
+{% elif no == '10' %}
+  <div class="mini-scale" aria-hidden="true">
+    <div class="scale-ends"><small>0</small><small>0.5</small></div>
+    {% for i in range(9) %}<i style="left:{{ i * 12.5 }}%"></i>{% endfor %}
+    <span style="left:50%"></span><strong style="left:{{ (y[2]*200)|round(3) }}%"></strong>
+  </div>
+  <div class="mini-pair"><span>原值 <b>0.25</b></span><span>还原值 <b>{{ y[2] }}</b></span></div>
+  <figcaption>步长约 {{ y[0] }}，整数编码 {{ y[1] }}，绝对误差 <b>{{ y[3] }}</b>。</figcaption>
+{% elif no == '11' %}
+  {{ cells('轮次', range(1,9)) }}
+  {{ cells('固定', 'B'*x + '·'*(6-x) + 'CC', y[0]-1) }}
+  {{ cells('补位', 'B'*x + 'CC' + '·'*(6-x), y[1]-1) }}
+  <figcaption>只画 B 腾出的槽位。C 从第 {{ y[0] }} 轮改为第 {{ y[1] }} 轮开始，<b>提前 {{ y[2] }} 轮</b>。</figcaption>
+{% elif no == '12' %}
+  <div class="mini-arrival">
+    <div aria-hidden="true"><i style="width:{{ x*100/44 }}%"></i><b style="width:{{ 8*100/44 }}%"></b>{% for t in y[0] %}<span style="left:{{ t*100/44 }}%"></span>{% endfor %}</div>
+    <small>发送 0</small><small>44 ms</small>
+  </div>
+  <div class="mini-phases"><span>排队 {{ x }} ms</span><span>首枚处理 8 ms</span><span>词元到达</span></div>
+  {{ cells('到达', y[0], 0) }}
+  <figcaption>首枚耗时 <b>{{ y[1] }} ms</b>。后四个间隔平均 <b>{{ '%g'|format(y[2]) }} ms</b>。</figcaption>
+{% endif %}

@@ -209,7 +209,7 @@ class BookChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             repo = Path(directory) / "改名后的学习包 #2 & 100%"
             repo.mkdir()
-            for part in ["guide", "labs", "solutions", "weeks", "examples", "tests"]:
+            for part in ["guide", "labs", "solutions", "weeks", "examples", "notebooks", "tests"]:
                 shutil.copytree(
                     ROOT / part, repo / part, ignore=shutil.ignore_patterns("__pycache__")
                 )

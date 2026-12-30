@@ -106,7 +106,7 @@ h1 + .knowledge {
   margin: 0.25rem 0 0;
   line-height: 1.35;
 }
-:is(.clip, td, .topic-name) .knowledge.k-inline a.k-tag {
+:is(.clip, td, .topic-name, .mini-files) .knowledge.k-inline a.k-tag {
   display: inline-flex;
   min-height: 1.64rem;
   gap: 0.17rem;
@@ -599,7 +599,7 @@ h1 + .knowledge {
     color: var(--brand);
     background: var(--soft);
   }
-  :is(.clip, td, .topic-name) .knowledge.k-inline a.k-tag:hover,
+  :is(.clip, td, .topic-name, .mini-files) .knowledge.k-inline a.k-tag:hover,
   .k-route a:hover,
   .k-related a:hover {
     color: var(--brand);
@@ -648,7 +648,7 @@ h1 + .knowledge {
     margin-left: 0;
     margin-top: 0.4rem;
   }
-  :is(.clip, td, .topic-name) .knowledge.k-inline a.k-tag {
+  :is(.clip, td, .topic-name, .mini-files) .knowledge.k-inline a.k-tag {
     min-height: 2rem;
   }
   .k-tools {

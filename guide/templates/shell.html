@@ -30,7 +30,7 @@
       <button class="icon-btn" id="close-nav" aria-label="收起目录">{{ icon('close') }}</button>
     </div>
     <nav id="nav" aria-label="课程导航">
-      {% for slug, glyph in [('home','overview'),('videos','video'),('topics','book'),('solutions','exercise'),('labs','lab'),('qwen','code'),('deepinfer','stack'),('frontier','papers'),('resources','folder'),('notebook','notes')] %}
+      {% for slug, glyph in [('home','overview'),('videos','video'),('topics','book'),('figures','picture'),('solutions','exercise'),('labs','lab'),('qwen','code'),('deepinfer','stack'),('frontier','papers'),('resources','folder'),('notebook','notes')] %}
         <a href="#{{ slug }}" class="navitem">{{ icon(glyph) }}<span>{{ titles[slug] }}</span></a>
       {% endfor %}
       <div class="nav-line"></div>
@@ -61,7 +61,9 @@
       <div class="left-tools">
         <button id="menu" class="icon-btn" aria-label="展开课程目录" aria-expanded="false" aria-controls="aside">{{ icon('sidebar') }}</button>
         <button id="collapse" class="icon-btn" aria-label="收起侧栏" title="收起侧栏" aria-expanded="true" aria-controls="aside">{{ icon('sidebar') }}</button>
-        <span class="crumb" id="crumb">学习概览</span>
+        <button type="button" id="chapter-open" aria-haspopup="dialog" aria-controls="chapter-menu" disabled>
+          <span class="crumb" id="crumb">学习概览</span>{{ icon('down') }}
+        </button>
       </div>
       <div class="right-tools">
         <button id="search" aria-label="搜索课程、视频与代码" title="搜索课程、视频与代码" aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog">
@@ -77,12 +79,16 @@
       {% for slug, page in pages.items() %}
       <article id="{{ slug }}" data-page="{{ slug }}"{% if slug != "home" %} hidden{% endif %}>{{ page|safe }}</article>
       {% endfor %}
+      <nav id="chapter-links" aria-label="本页目录"><b>本页目录</b><div></div></nav>
     </div>
     <footer><span id="storage-footer">学习记录仅保存在当前浏览器</span>
       <div><a href="#maintain">使用说明</a><a href="https://github.com/EthyleneC2H4/{{ project.slug }}" target="_blank" rel="noopener noreferrer">GitHub {{ icon('external') }}</a></div>
     </footer>
   </main>
 </div>
+<dialog id="chapter-menu" aria-labelledby="chapter-title">
+  <div class="dialoghead"><b id="chapter-title">本页目录</b><button type="button" class="icon-btn" aria-label="关闭目录并返回" data-close>{{ icon('close') }}</button></div>
+</dialog>
 <dialog id="preview" aria-labelledby="previewname">
   <div class="dialoghead"><b id="previewname"></b><button class="icon-btn" type="button" id="close" aria-label="关闭预览">{{ icon('close') }}</button></div>
   <div class="file-strip">

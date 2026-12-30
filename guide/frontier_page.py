@@ -303,7 +303,7 @@ def attach_code(detail, key, source, template, highlight, frames):
     for i in range(len(frames)):
         local = deepcopy(command)
         local.code.string = base + str(i + 1)
-        local["data-paper-command"] = i
+        local["data-paper-command"] = str(i)
         if i:
             local["hidden"] = ""
         command.insert_before(local)

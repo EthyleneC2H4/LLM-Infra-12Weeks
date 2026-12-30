@@ -14,6 +14,16 @@
 - 编辑 `labs/my_lab.py` 写自己的答案，`solutions/wNN/solution.py` 提供独立参考。仓库中保留了原始练习模板。个人答案如需保存在本地，请勿把该文件的更改提交到远端。
 - 运行生成的 `results/`、本地权重 `.models/` 和自行创建的 `notes/` 都已忽略。已纳入仓库的 `examples/wNN/` 是经过选择的教学记录。
 
+## 从图到代码
+
+在首页选“本周图解与代码”，或从[随堂图解目录](../notebooks/README.md)直接挑一个问题。每周选读，不增加课时。宽屏右侧的“本页目录”能跳到单段视频、实验读数和笔记，窄屏时点顶部带下箭头的章节名。
+
+以[第 9 周](../index.html#w09-figure)为例，先数提示里的词元，再切到“第 5 次”。浅色格表示已经写入 KV，突出的一格表示刚被选中的输出。可以用左右方向键切换条件。链接末尾会记住组号，复制地址给别人时选用线上版链接。
+
+- 点“查看 Python 与输出”，核对输入、输出和图注。图中数字由随附 Python 函数预先计算，页面无需联网或执行任意代码。想改输入，可复制代码到 Python 3 中运行，或下载 Jupyter 笔记本逐格执行。
+- 点“对照 tiny.py”，观察生成循环何时把词元送回模型。点“配套视频”回到对应片段，或去 C 课做对照。外部教材直接定位到与图解相关的小节。
+- “作答与核对”会把追问回答存进学习笔记。展开参考答案或切换条件都不会勾选课次。
+
 ## 用知识标签复习
 
 - **按图选卡**　[图解预览](../index.html#topics-figures)只展示提示图，可以和搜索、领域筛选、待复习一起使用。关闭预览会保留当前筛选。
@@ -81,6 +91,8 @@
 
 [知识标签索引](../topics.md)统一维护领域、名称、检索词、回想题与出处。每个领域或知识点使用稳定的小写字母数字锚点。课次标题后用一行加粗的领域链接和 2–3 个知识点链接。主课视频的 1–2 个标签写在 `videos.md` 标题单元格的 `<br>` 后，专题视频则写在各自片段行末。保持标签位于行尾。[生成器](knowledge.py)按视频起点匹配，自动生成回到课程的链接。改动后运行下方构建和检查命令。
 
+随堂图解的数值来自 [mini_examples.py](mini_examples.py) 里的独立标准库函数。提示、输入组、教材锚点和复习问题在 [workbook.py](workbook.py)。[绘图模板](templates/mini-plot.html)读取函数输出。重新构建会生成 `notebooks/` 下的笔记本和目录，并把同一份笔记本打包进 HTML，下载后请在自己的副本上作答。改完后运行[笔记本测试](test_workbook.py)检查内容、计算和双向链接。
+
 1. 在 `weeks/NN.md` 更新课程和各课时长，在 `videos.md` 维护相同顺序与起点。视频题干与对照组配置见 [activities.py](activities.py)，课内链接及字段定位见 [lesson_links.py](lesson_links.py)。若时长改变，同时更新总览与时长统计。构建时检查每周四课合计 360 分钟，A 和 B 各为暂停和复述留出至少 12 分钟。
 2. 在 `solutions/wNN/README.md` 开头写一题预测。沿用现有三项 A、B、C 列表、折叠提示与折叠答案的格式。参考函数和小例子写进同一目录的 `solution.py`，不要另抄一份到 HTML。
 3. 运行下方命令重新构建。构建只读取仓库内的课程材料，不执行习题，不扫描模型缓存或浏览器周记。修改后重新打开指南。单页阅读器由源码生成，请勿手动修改 `index.html`。
@@ -119,6 +131,6 @@ python3 guide/check_reader.py --browser webkit
 
 Token to Cluster 的标志用两块折面组成 C，中间留出 T，右侧的一枚亮色菱形代表词元。侧栏、移动版首页和浏览器标签页共用[原始 SVG](templates/brand.svg)。[查看配色](figures/brand/preview.png) · [浅色背景用透明 PNG](figures/brand/token-to-cluster.png) · [深色背景用透明 PNG](figures/brand/token-to-cluster-on-dark.png)
 
-界面沿用原有的绿色基调，重点突出下一课、暂停时间和完成条件。模板内的芯片图、课程小图与图标为本指南绘制。英文及数字使用 [Instrument Sans](https://github.com/Instrument/instrument-sans) 的 Latin 字集，随指南分发 [SIL Open Font License](fonts/OFL.txt)。中文和代码使用设备本地字体，打开页面不必向字体网站发请求。
+蓝色导航栏、页内目录和图文算例的组织参考了[《动手学深度学习》中文版](https://zh.d2l.ai/)及其[Transformer 块](https://zh.d2l.ai/chapter_transformers/transformer-block.html)一节。教材原文和原图请在各课链接中查看。芯片、课程图标以及随堂图解均按本指南的模型和练习绘制。英文及数字使用 [Instrument Sans](https://github.com/Instrument/instrument-sans) 的 Latin 字集，随指南分发 [SIL Open Font License](fonts/OFL.txt)。中文和代码使用设备本地字体，打开页面不必向字体网站发请求。
 
 本次改版由 AI 辅助实现。构图与字体参考 [Taste Skill](https://github.com/Leonxlnx/taste-skill) 和 [Anthropic Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)，排版与可用性审查参考 [Impeccable](https://github.com/pbakaus/impeccable)，控件反馈参考 [Emil Design Engineering](https://github.com/emilkowalski/skills)。阅读本指南不需要安装这些工具。
