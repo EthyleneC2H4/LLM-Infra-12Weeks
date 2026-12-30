@@ -1,0 +1,14 @@
+{% from "icons.html" import icon %}
+<section class="as-lab" aria-label="EvalScope 客户端与服务端对照">
+  <div class="as-case-head"><h3>Qwen 实机对照</h3><span id="as-env">本机 CPU · 另一次实验</span></div>
+  <p>同一合成提示，单个工作线程串行生成。比较客户端平均首枚耗时、服务端等锁、获得锁到选出首枚的时间。客户端 TPOT 单列，单位均为毫秒。</p>
+  <div id="as-bench-rows"></div>
+  <p class="as-interpret" id="as-bench-note"></p>
+  <div class="as-tools">
+    <button id="as-open" type="button">{{ icon('folder') }}读入 comparison.json</button>
+    <input id="as-report" type="file" accept=".json,application/json" aria-label="本地压测摘要" hidden>
+    <button id="as-reset" type="button" hidden>恢复随附实测</button>
+    <a href="examples/ascend/evalscope.json">随附原始记录</a>
+  </div>
+  <p class="tiny" id="as-import" role="status">只在本页核对，不上传、不写入进度。生成命令见下方。</p>
+</section>

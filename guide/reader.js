@@ -101,6 +101,8 @@
           week +
           '"], #qwen [data-write="' +
           week +
+          '"], #ascend [data-write="' +
+          week +
           '"], #frontier [data-write="' +
           week +
           '"]',
@@ -134,6 +136,7 @@
     "qwen",
     "reviewTags",
     "papers",
+    "ascend",
   ];
   const validKeys = {
     done: new Set(weekIds.flatMap((id) => letters.map((k) => id + k))),
@@ -146,6 +149,7 @@
     qwen: new Set(["1", "2", "3", "4"]),
     reviewTags: new Set(Object.keys(data.concepts)),
     papers: new Set(Object.keys(data.papers)),
+    ascend: new Set(["track", ...Object.keys(data.ascend.jobs)]),
     warmup: new Set([
       "labels",
       "shape",
@@ -171,6 +175,7 @@
     qwen: {},
     reviewTags: {},
     papers: {},
+    ascend: {},
   });
   function validWarmup(key, value) {
     if (key === "checked" || key === "preferred")
@@ -193,7 +198,9 @@
       for (const [key, v] of Object.entries(bucket)) {
         const valid =
           validKeys[field].has(key) &&
-          (field === "hours"
+          (field === "ascend" && key === "track"
+            ? typeof v === "string" && Object.hasOwn(data.ascend.tracks, v)
+            : field === "hours"
             ? [6, 7, 8].includes(v)
             : field === "warmup"
             ? validWarmup(key, v)
@@ -535,6 +542,11 @@
         );
       }
       if (onHome) {
+        const target = week.no === "01" ? null : week.ascend;
+        get("plan-ascend").href = target ? "#ascend-" + target.id : "#ascend";
+        one("span", get("plan-ascend")).textContent = target
+          ? "昇腾 · " + target.label
+          : "昇腾训推实战";
         get("plan-figure").href = "#w" + week.no + "-figure";
         get("plan-title").textContent = "第 " + Number(week.no) + " 周安排";
         for (const link of all("[data-slot]", home)) {
@@ -891,7 +903,9 @@
       };
     }
   }
+  const ascend = setupAscend(data, () => state, change, follow, download);
   function progress() {
+    ascend.paint();
     paintPapers();
     paintQwen();
     paintDeepInfer();
@@ -1509,6 +1523,7 @@
         );
       }
     }
+    lines.push("", ...ascend.records());
     lines.push("", "## 前沿系统精读", "");
     for (const [key, entry] of Object.entries(data.papers)) {
       lines.push(
@@ -1709,6 +1724,7 @@
         : data.titles[active] + " · " + project.name;
     get("source").href = data.docs[active];
     let target = place ? get(active + "-" + place) : null;
+    if (active === "ascend") target = ascend.show(place, condition);
     if (active === "frontier") {
       choosePaper(place, condition);
       if (Object.hasOwn(data.papers, place)) {
@@ -2146,7 +2162,7 @@
         .every(
           (line) =>
             /^python3(?:\.12)? /.test(line) ||
-            /^\.qwen-venv\/bin\/python /.test(line) ||
+            /^\.(qwen-venv|venv-eval)\/bin\/python /.test(line) ||
             line === "source .venv/bin/activate",
         );
     if (!script) continue;
@@ -2157,6 +2173,9 @@
           /^\.qwen-venv\/bin\/python /gm,
           ".\\.qwen-venv\\Scripts\\python.exe ",
         )
+        .replace(/^\.venv-eval\/bin\/python /gm, ".\\.venv-eval\\Scripts\\python.exe ")
+        .replace(/--evalscope \.venv-eval\/bin\/evalscope$/gm,
+          "--evalscope .\\.venv-eval\\Scripts\\evalscope.exe")
         .replace(
           /^source \.venv\/bin\/activate$/gm,
           ".\\.venv\\Scripts\\Activate.ps1",
@@ -2334,6 +2353,24 @@
       more: title.closest(".q-unit")?.textContent || "",
     });
   }
+  entries.push({name: "昇腾训推实战", kind: "工程路线", to: "ascend",
+    more: "升腾 Ascend 推理 训练 算子 通信 适配"});
+  const ascTerms = {
+    align: "模型迁移 适配 精度对齐 算子 torch_npu",
+    measure: "压测 EvalScope 评测 P95 P99 SLA SLO goodput",
+    reuse: "LMCache APC prefix cache KV Cache 前缀复用",
+    split: "PD 分离 Prefill Decode 交接 KV 传输 Mooncake",
+    tile: "内核 流水线 编译器 Ascend C tiling",
+    train: "双卡 多卡 分布式训练 HCCL 通信 DDP",
+    rollout: "RL Infra 强化学习 后训练 verl AReaL",
+  };
+  for (const [key, info] of Object.entries(data.ascend.jobs)) {
+    const section = get("ascend-" + key).closest(".as-unit");
+    entries.push({name: "昇腾 · " + info.short, kind: "W" + info.week + " 工程实战",
+      to: "ascend-" + key, more: info.title + " Ascend 升腾 " + ascTerms[key] + " " + section.textContent});
+  }
+  entries.push({name:"昇腾 · 真机清单与交付模板",kind:"工程实战",to:"ascend-hardware",
+    more: "升腾 " + get("as-machine").textContent});
   for (const [key, info] of Object.entries(data.papers)) {
     const section = one('[data-paper="' + key + '"]');
     entries.push({
@@ -2345,7 +2382,7 @@
     });
   }
   for (const [slug, title] of Object.entries(data.titles)) {
-    if (slug === "deepinfer" || slug === "topics") continue;
+    if (["deepinfer", "topics", "ascend"].includes(slug)) continue;
     if (!/^[ws]\d{2}$/.test(slug))
       entries.push({
         name: title,

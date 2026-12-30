@@ -12,6 +12,18 @@
 
 **[DeepInfer 专题](../DeepInfer.md)**　[20 条命令与输出](deepinfer/walkthrough.json)覆盖九段的主练习。另有[八格滑窗](deepinfer/yoco.json)供第 9 周逐个核对可见位置。最后一条复用[小模型逐请求记录](w12/w12-cached-raw.csv)，前面的[两条教学 JSONL](deepinfer/teaching.jsonl)为绘图和复算构造。均不能当作 DeepInfer 真机性能。另附[静态调用点](deepinfer/trace.json)及五个无参数例子，分别是[并行](deepinfer/w08.json)、[前缀](deepinfer/w09.json)、[字节数](deepinfer/w10.json)、[接受率](deepinfer/w11.json)、[吞吐量](deepinfer/w12.json)。
 
+## 昇腾训推实战的证据
+
+[实战指南](../Ascend.md) · [21 组对照数据](ascend/cases.json) · [计算方法](../labs/ascend.py)
+
+- **迁移与双进程**　[同设备基线及两种故障注入](ascend/device.json)只验证比较方法。[Gloo 规约](ascend/gloo.json)在 CPU 上使用 FP32，2 与 6 条样本分别求均值后按样本数加权。等待时间线另用给定到达时刻模拟。
+- **服务指标**　从 [W12 每条请求](w12/w12-cached-raw.csv)和[各轮窗口](w12/w12-cached-summary.csv)复算。固定 64 枚输入与 5 枚输出，3 轮各 64 条，最近秩 P99 取排序后第 191 条。开关只控制请求内缓存。[关闭缓存的逐条记录](w12/w12-plain-raw.csv)和[汇总](w12/w12-plain-summary.csv)分开保留。
+- **真实 Qwen**　[两条共享前缀的请求](ascend/qwen-prefix.json)由 [ascend_prefix.py](../labs/ascend_prefix.py) 在 4 个 CPU 线程、FP32 下交替测量。仅计模型前向，先独立建立前缀并预热一轮。读回带宽、固定开销和 PD 交接是模拟条件。模型路径与权重不随仓库分发。
+- **EvalScope**　[1.16.0 客户端与服务端摘要](ascend/evalscope.json)来自[本地流式实验](../labs/ascend_bench.py)。每组独立预热后测 6 次，报告客户端均值和服务端逐次等锁、锁内首枚时间。记录按服务端执行顺序排列，不按请求 ID 与客户端逐条配对。结果只验证链路和计时边界，不代表生产容量。
+- **算子和后训练**　尾块在 Python 列表的预留区中模拟。RLOO 用同一个 longer 检查点的[三种温度](../Qwen.md#board)原始记录，按组内奖励不同的组数重算实际更新次数。没有在此执行异步训练。
+
+上述案例都没有使用真实 NPU、HCCL 集群或生产推理服务。对外分享只保留合成或经许可公开的记录，个人实验放在 `results/`。
+
 ## 可以先核对这 5 个现象
 
 | 观察 | 本机结果 | 怎样理解 |

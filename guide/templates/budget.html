@@ -15,6 +15,7 @@
 </div>
 <div class="week-plan">
   <span>本周交付　{{ week.outcome }}</span>
+  {% if week.ascend is defined %}<a class="as-week" href="#ascend-{{ week.ascend.id }}">昇腾实战 · {{ week.ascend.label }}</a>{% endif %}
   <a href="#w{{ week.no }}-transfer" data-option="7" hidden>变式练习 · 60 分</a>
   {% if week.deepinfer %}<a href="#deepinfer-{{ week.no }}" data-option="8" hidden>DeepInfer · 60 分</a>
   {% else %}<a href="#w{{ week.no }}-extra" data-option="8" hidden>进阶追问 · 60 分</a>{% endif %}

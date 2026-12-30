@@ -6,6 +6,8 @@
 
 课程和资料下方的[知识标签](topics.md)标出在本计划里最值得关注的内容。点开具体的词，可以从资料回到相关课次。
 
+**[昇腾训推实战](Ascend.md)**　不知道该先看模型、框架还是设备时，从[单步差异](Ascend.md#align)开始。跟着 [TorchNPU](https://github.com/Ascend/pytorch)、[MindSpeed LLM](https://github.com/Ascend/MindSpeed-LLM)、[vLLM Ascend](https://github.com/vllm-project/vllm-ascend) 和 [LMCache 的昇腾设备说明](https://docs.lmcache.ai/platform/devices/npu/index.html)查调用链。查性能用 [EvalScope](https://evalscope.readthedocs.io/zh-cn/latest/user_guides/stress_test/quick_start.html) 记录客户端指标，配合 [MindStudio Insight](https://github.com/Ascend/msinsight) 对齐算子与通信。章节内另附固定版本的关键行。
+
 **[前沿系统精读](Frontier.md)**　用 20 分钟追一张架构图、一个关键函数和一组对照。可从[训练中的专家通信](Frontier.md#moe)、[强化学习的慢题](Frontier.md#roll)或[分离部署](Frontier.md#pd)开始。
 
 ## 小模型训练与本机部署

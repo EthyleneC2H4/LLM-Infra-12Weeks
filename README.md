@@ -6,6 +6,8 @@
 
 **[在线学习](https://ethylenec2h4.github.io/token-to-cluster/)** · [下载离线包](https://github.com/EthyleneC2H4/token-to-cluster/archive/refs/heads/main.zip) · [第 1 周](weeks/01.md) · [课程与教材](resources.md) · [视频课表](videos.md) · [实验手册](labs/README.md) · [题解](solutions/README.md) · [复盘](review.md)
 
+**[昇腾训推实战 · 7 个排障任务](Ascend.md)**　按[推理性能、训练与后训练、算子与通信、模型适配](https://ethylenec2h4.github.io/token-to-cluster/#ascend)选一条路线。先[对齐第一步](Ascend.md#align)，再用 Qwen 与 EvalScope 拆解[排队时间](Ascend.md#measure)，或用两个进程检查[梯度与等待](Ascend.md#train)。七题均有标准库回放，真机复验单列。每项可替换当周一小时选修。[路线预览](guide/ascend-preview.png)
+
 **[随堂图解与代码 · 12 个小实验](notebooks/README.md)**　从[输入与标签](https://ethylenec2h4.github.io/token-to-cluster/#w01-figure-2)、[分块 Softmax](https://ethylenec2h4.github.io/token-to-cluster/#w06-figure-3)或[最后一枚输出](https://ethylenec2h4.github.io/token-to-cluster/#w09-figure-3)试起。切换条件，跟着图读数，再核对 Python 输出和课程源码。每例附一份可运行的 Jupyter 笔记本，以及[《动手学深度学习》](https://zh.d2l.ai/)对应小节。可以替换一次课内手算。[在线目录](https://ethylenec2h4.github.io/token-to-cluster/#figures) · [图解预览](guide/reading-preview.png)
 
 **[Qwen 小模型实战 · 4 周](Qwen.md)**　用同一个 Qwen2.5-0.5B-Instruct 从本机推理、HTTP 部署和 KV 复用，做到继续训练、LoRA 监督微调、在线 RLOO 与选做的 DPO。先做[第一条工单](Qwen.md#start)，再按[五组实测](Qwen.md#board)检查模型究竟改对了什么。每周 6–8 小时，主线第 4 周后可插入。普通练习可用 CPU，[租卡](Qwen.md#cloud)是选项。[交互对照页预览](guide/qwen-preview.png)
@@ -95,6 +97,12 @@ python3 labs/run.py 01
 | 11 | [推理引擎与调度](weeks/11.md) | 2:27:07 | 两条调度时间线与共享块图 | [题解](solutions/w11/README.md) · [代码](solutions/w11/solution.py) | 95 / 85 / 100 / 80 | [找到连续批处理打平的情况](weeks/11.md#有余力再做) |
 | 12 | [服务压测与排障](weeks/12.md) | 2:30:02 | 原始请求、性能表和一页排障记录 | [题解](solutions/w12/README.md) · [代码](solutions/w12/solution.py) | 95 / 85 / 85 / 95 | [用一次追加实验检验排队假设](weeks/12.md#有余力再做) |
 
+**如果目标是训推系统研发**，保留每周基础任务，重点读 C 课结尾的“昇腾场景”。时间紧时，先交付三件东西。
+
+- W01–04　固定输入、掩码和训练状态，整理一个可定位到首处分歧的[单步复现](Ascend.md#align)。
+- W05–08　画出[算子搬运边界](Ascend.md#tile)，用同一批数据核对双进程梯度，标明等待和传输各占多少。
+- W09–12　先核对[可复用词元和临界带宽](Ascend.md#reuse)，再按请求重算达标吞吐，写出[一页验收记录](Ascend.md#hardware)。
+
 ## 三道独立验收
 
 - **W04 训练。** 给一个新种子，从随机参数开始，完成去重、训练、验证、断点恢复和答案掩码。能解释为何整串正确率相同也可能没有恢复同一状态。[训练验收](review.md#gate1)
@@ -109,6 +117,7 @@ python3 labs/run.py 01
 |---|---|
 | [weeks](weeks/01.md) · [videos.md](videos.md) | 周计划、具体视频、观看区间、课后问题 |
 | [Qwen](Qwen.md) · [DeepInfer](DeepInfer.md) · [前沿系统精读](Frontier.md) | 小模型实作、推理框架源码、论文与架构图。各专题独立记录进度 |
+| [昇腾实战](Ascend.md) · [复算代码](labs/ascend.py) · [证据](examples/ascend/cases.json) | 七个场景、单步与双进程检查、Qwen 复用和随附压测摘要 |
 | [notebooks](notebooks/README.md) | 每周一份独立的 Python 笔记本，含小例子、对照输出、追问与解答 |
 | [labs](labs/README.md) | 可运行的实验、个人作业模板、共用检查命令与选修脚本 |
 | [solutions](solutions/README.md) | 每周一个文件夹，与周号对应。每份都有 `README.md` 讲解和能单独执行的 `solution.py` |

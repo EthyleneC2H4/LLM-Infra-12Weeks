@@ -13,7 +13,7 @@ LESSON = {
     "transfer": "变式",
     "extra": "进阶",
 }
-SPECIAL = {"qwen": "Qwen", "deepinfer": "DeepInfer", "frontier": "前沿精读"}
+SPECIAL = {"qwen": "Qwen", "deepinfer": "DeepInfer", "frontier": "前沿精读", "ascend": "昇腾实战"}
 
 
 def catalog(document):
@@ -155,7 +155,7 @@ class Knowledge:
             return
         if slug in SPECIAL:
             parts = [
-                h["id"].removeprefix(slug + "-") for h in page.select("h2[id], .q-work[id]")
+                h["id"].removeprefix(slug + "-") for h in page.select('h2[id^="ascend-"]' if slug == "ascend" else "h2[id], .q-work[id]")
             ]
         else:
             no = slug[1:]

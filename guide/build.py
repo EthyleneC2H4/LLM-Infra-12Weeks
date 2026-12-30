@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from activities import QUESTIONS
+from ascend_page import JOBS, render_ascend
 from bs4 import BeautifulSoup, NavigableString
 from concept_art import render_cards
 from concept_art import styles as diagram_styles
@@ -57,6 +58,7 @@ DOCUMENTS = {
     "videos": ("videos.md", "视频课表"),
     "figures": ("notebooks/README.md", "随堂图解与代码"),
     "topics": ("topics.md", "知识标签"),
+    "ascend": ("Ascend.md", "昇腾训推实战"),
     "frontier": ("Frontier.md", "前沿系统精读"),
     "resources": ("resources.md", "课程与资源"),
     "labs": ("labs/README.md", "实验手册"),
@@ -143,11 +145,11 @@ def read_page(path, files):
             ):
                 files[ref] = local.read_text(encoding="utf-8")
                 a["data-file"] = ref
-                if path == "topics.md" and ref.startswith("examples/"):
+                if (path == "topics.md" and ref.startswith("examples/")) or (path == "Ascend.md" and fragment):
                     if not re.fullmatch(r"L[1-9]\d*", fragment) or int(fragment[1:]) > len(
                         files[ref].splitlines()
                     ):
-                        raise ValueError(f"请为图中记录指定有效行号 {href}")
+                        raise ValueError(f"请为记录指定有效行号 {href}")
                     a["data-line"] = fragment[1:]
     for pre in document.find_all("pre"):
         if pre.select_one("code.language-bash"):
@@ -551,6 +553,7 @@ def build(*, check=False):
     di_clips = []
     qwen_clips = []
     papers = {}
+    ascend = {}
     for slug, page in source.items():
         format_tables(page, slug)
         anchor_sections(page, slug)
@@ -581,6 +584,10 @@ def build(*, check=False):
         w, s = "w" + no, "s" + no
         week["starter"] = starter_info(source[w], ROOT, w)
         week["lab"] = lab_info(no)
+        task = next(p for p in source[w].select("p") if p.strong and p.strong.get_text() == "昇腾场景")
+        task["class"] = "as-week-focus"
+        case = task.a["href"].removeprefix("#ascend-")
+        week["ascend"] = {"id": case, "label": JOBS[case].short, "task":task.a.get_text(strip=True)}
         titles[w] = f"W{no}　{week['short']}"
         titles[s] = f"W{no}　{week['short']} · 题解"
         quiz, pages[s] = split_solution(source[s], no)
@@ -589,6 +596,8 @@ def build(*, check=False):
     for slug, part in source.items():
         if slug not in pages:
             part.h1.find_next_sibling("p").decompose()
+            if slug == "ascend":
+                ascend = render_ascend(part, template, files, weeks)
             if slug == "deepinfer":
                 di_clips = render_deepinfer(part, template, files)
             if slug == "qwen":
@@ -640,6 +649,7 @@ def build(*, check=False):
         "concepts": knowledge.concepts,
         "domains": knowledge.fields,
         "papers": papers,
+        "ascend": ascend,
     }
     for key, suffix in [("trace", "base"), ("sortedTrace", "sorted")]:
         path = ROOT / f"examples/w11/w11-{suffix}.json"
@@ -677,6 +687,7 @@ def build(*, check=False):
                     "frontier.css",
                     "workbook.css",
                     "contents.css",
+                    "ascend.css",
                 )
             ),
             javascript="\n".join(
@@ -685,6 +696,7 @@ def build(*, check=False):
                     "knowledge.js",
                     "workbook.js",
                     "contents.js",
+                    "ascend.js",
                     "reader.js",
                     "widgets.js",
                     "readout.js",

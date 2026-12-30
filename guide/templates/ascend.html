@@ -1,0 +1,74 @@
+{% from "icons.html" import icon %}
+<div id="as-index">
+  <div class="as-heading"><h1>昇腾训推实战</h1><span id="as-total" role="status">已完成 0 / 7</span></div>
+  <p class="as-intro">{{ intro }}</p>
+  <section class="as-plan" aria-labelledby="as-plan-title">
+    <h2 id="as-plan-title">按方向选一条路线</h2>
+    <div class="as-filters" role="group" aria-label="实战方向">
+      {% for route,(label,why,steps) in tracks.items() %}
+        <button type="button" data-asc-track="{{ route }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+    <p id="as-why" aria-live="polite"></p>
+    <nav id="as-order" aria-label="所选方向的学习顺序"></nav>
+    <div class="as-cta">
+      <a class="primary" id="as-resume" href="#ascend-align"><span>开始实战</span>{{ icon("arrow") }}</a>
+      <span id="as-progress"></span>
+    </div>
+  </section>
+  <details class="as-weeks">
+    <summary>跟着主课学 · 12 周分别练什么</summary>
+    <div>
+      {% for week in weeks %}
+      <div>
+        <a href="#w{{ week.no }}-C">W{{ week.no }}　{{ week.short }}</a>
+        <a href="#ascend-{{ week.ascend.id }}">{{ week.ascend.task }} {{ icon("right") }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </details>
+  <section aria-labelledby="as-map-title" class="as-topology">
+    <h2 id="as-map-title">沿调用路径找问题</h2>
+    <p>训练和推理共用底层能力。点击问题，查看可以复现它的任务。</p>
+    <div class="as-stack">
+      <div class="as-tier">
+        <span>入口</span>
+        <a href="#ascend-align"><b>PyTorch · 模型适配</b><span>单步结果对齐</span></a>
+        <a href="#ascend-measure"><b>EvalScope · 服务评测</b><span>流式响应与达标吞吐</span></a>
+      </div>
+      <div class="as-tier">
+        <span>框架</span>
+        <a href="#ascend-train"><b>MindSpeed LLM</b><span>并行组与梯度</span></a>
+        <a href="#ascend-reuse"><b>vLLM Ascend</b><span>词元匹配与 KV 复用</span></a>
+      </div>
+      <div class="as-tier">
+        <span>协作</span>
+        <a href="#ascend-rollout"><b>训练与采样</b><span>奖励和权重版本</span></a>
+        <a href="#ascend-split"><b>Prefill 与 Decode</b><span>调度和 KV 交接</span></a>
+      </div>
+      <div class="as-tier as-under">
+        <span>设备</span>
+        <a href="#ascend-tile"><b>torch_npu · CANN · Ascend C</b><span>算子、编译与内存</span></a>
+        <a href="#ascend-train"><b>HCCL · NPU</b><span>计算、规约与等待</span></a>
+      </div>
+    </div>
+    <p class="tiny">按问题分层的阅读图。框架可以组合或替换，具体调用关系以实际部署为准。</p>
+  </section>
+  <details class="as-help">
+    <summary>第一次练习，从哪里开始？</summary>
+    <p>每项 60 分钟。先看视频与回想 20 分钟，读源码 10 分钟，复算三组 20 分钟，写结论 10 分钟。第一条命令只需要 Python 3.10+。拿不准先从“迁移精度”做起。</p>
+    <p>打开任务即可切换三组随附结果。在<a href="#labs-root" data-root aria-haspopup="dialog">学习包目录</a>运行命令可重复计算。端侧实测、模拟和真机复验各自标明，勾选实战不改变主课 48 项进度。</p>
+  </details>
+  <div class="as-tools">
+    <a href="#ascend-hardware">{{ icon('lab') }}真机清单与交付模板</a>
+    <button data-asc-export type="button">{{ icon('download') }}导出实战记录</button>
+    <a href="#notebook">{{ icon('notes') }}学习笔记</a>
+  </div>
+</div>
+<nav id="as-nav" tabindex="-1" aria-label="切换昇腾实战任务" hidden>
+  <a href="#ascend">{{ icon('back') }}实战目录</a>
+  <select id="as-select" aria-label="所有实战任务">
+    {% for key,job in jobs.items() %}<option value="{{ key }}">{{ '%02d'|format(loop.index) }}　{{ job.short }}</option>{% endfor %}
+    <option value="hardware">真机清单与交付模板</option>
+  </select>
+</nav>

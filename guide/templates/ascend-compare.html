@@ -1,0 +1,54 @@
+{% from "icons.html" import icon %}
+<section class="as-compare" aria-label="{{ job.short }}三组对照">
+  <div class="as-case-head">
+    <h3>切换条件，核对结果</h3><span>{{ job.source }}</span>
+  </div>
+  {% if key == "train" %}
+  <p class="as-real">用 2 + 6 条样本做 <a href="examples/ascend/gloo.json">CPU 双进程对照</a>，梯度最大误差从等权时的 <b>{{ "%.4f"|format(rows[0].equal_error) }}</b> 降到加权后的 <b>{{ "%.3g"|format(rows[0].weighted_error) }}</b>。下面单独模拟等待时间。</p>
+  {% endif %}
+  <p class="as-premise">{{ job.premise }}</p>
+  <div class="as-choices" role="group" aria-label="选择{{ job.short }}条件">
+    {% for row in frames %}
+    <button type="button" data-asc-case="{{ loop.index }}" aria-controls="ascend-{{ key }}-{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+      <span>{{ row.label }}</span><b>{{ row.numbers[0].value }}</b>
+      <span class="as-bar" aria-hidden="true"><i style="width:{{ row.width }}%"></i></span>
+    </button>
+    {% endfor %}
+  </div>
+  <div class="as-axis">横条表示{{ frames[0].numbers[0].label }}，相对于本题最大值绘制。</div>
+  <div aria-live="polite">
+    {% for row in frames %}
+    <div class="as-output" id="ascend-{{ key }}-{{ loop.index }}" data-asc-result="{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
+      <dl>{% for datum in row.numbers %}<div><dt>{{ datum.label }}</dt><dd>{{ datum.value }}</dd></div>{% endfor %}</dl>
+      <p>{{ row.reading }}</p>
+      <a class="as-raw" href="examples/ascend/cases.json" data-line="{{ row.line }}" data-caption="{{ job.short }} · {{ row.label }}">{{ icon("data") }}核对第 {{ loop.index }} 组原始记录</a>
+    </div>
+    {% endfor %}
+  </div>
+  {% if key=="measure" %}
+  <div class="as-slider">
+    <label for="as-limit">移动首枚延迟上限 <output id="as-ms">6 ms</output></label>
+    <input id="as-limit" type="range" min="1" max="10" value="6" step=".5" aria-describedby="as-limits">
+    <p id="as-limits">上表固定 6 ms。下方按新上限逐请求重算，TPOT 上限保持 0.30 ms。</p>
+    <div id="as-goodput" class="as-mini-table" role="status"></div>
+  </div>
+  {% elif key=="reuse" %}
+  <div class="as-slider">
+    <label for="as-speed">有效读回带宽 <output id="as-mib">32 MiB/s</output></label>
+    <input id="as-speed" type="range" min="3" max="11" value="5" step="1" aria-describedby="as-assumption">
+    <p id="as-assumption">只改带宽。固定开销 1 ms，搬运与后缀前向串行。此处用 CPU 实测代入，换设备需重测。</p>
+    <div class="as-compare-bars" role="status" id="as-cost"></div>
+  </div>
+  {% elif key=="train" %}
+  <div class="as-slider">
+    <h4>八张卡，能同时读几份不同的数据？</h4>
+    <p>只考虑 TP、PP 和 DP。每个副本每个微批读 2 条样本，累积 4 个微批后更新。改动切分方式，看全局批量是否还相同。</p>
+    <div class="as-grid-controls">
+      <label>张量并行 TP<select id="as-tp"><option>1</option><option selected>2</option><option>4</option><option>8</option></select></label>
+      <label>流水并行 PP<select id="as-pp"><option>1</option><option selected>2</option><option>4</option><option>8</option></select></label>
+    </div>
+    <div id="as-grid" aria-hidden="true"></div>
+    <p id="as-grid-note" role="status"></p>
+  </div>
+  {% endif %}
+</section>

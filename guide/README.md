@@ -14,6 +14,15 @@
 - 编辑 `labs/my_lab.py` 写自己的答案，`solutions/wNN/solution.py` 提供独立参考。仓库中保留了原始练习模板。个人答案如需保存在本地，请勿把该文件的更改提交到远端。
 - 运行生成的 `results/`、本地权重 `.models/` 和自行创建的 `notes/` 都已忽略。已纳入仓库的 `examples/wNN/` 是经过选择的教学记录。
 
+## 昇腾训推实战
+
+首页或侧栏进入[实战目录](../Ascend.md)。想按目标学，选择一个方向，按数字顺序继续。想跟主线学，展开“12 周分别练什么”，在每周 C 课结尾打开对应场景。W05 等周号用于回查主课。七项任务共用同一组勾选，切换方向不会重复计算，也不会改动主课、Qwen 或 DeepInfer 的进度。
+
+- 点一组数或按左右方向键，读对应解释。链接末尾保留所选组号。[服务压测](../index.html#ascend-measure-2)可以改变首枚门槛，[KV 复用](../index.html#ascend-reuse-3)可以改变读回带宽，[多卡训练](../index.html#ascend-train)可以重排八卡分组。滑杆只用于临时演算。
+- 运行 [EvalScope 练习](../Ascend.md#measure)后，选取本次生成的 `comparison.json`。页面校验样本数和服务端均值，读入记录不会上传或加入备份。原始报告留在本机，刷新恢复随附样例。
+- 写下判断后可展开核对。作答随主课笔记一起导出，JSON 备份可恢复方向与勾选。实战目录还能单独导出 Markdown，保留随附数值、个人回答和待填复现模板。
+- 修改[讲义](../Ascend.md)、[任务配置](ascend_page.py)或[复算脚本](../labs/ascend.py)后，核对本地源码行号。执行 `python3 labs/ascend.py all` 并比对 [cases.json](../examples/ascend/cases.json)。互动页读取固定的课程数据，不读取 `results/`。发布前运行[单元测试](test_ascend.py)与[浏览器测试](check_ascend.py)。
+
 ## 从图到代码
 
 在首页选“本周图解与代码”，或从[随堂图解目录](../notebooks/README.md)直接挑一个问题。每周选读，不增加课时。宽屏右侧的“本页目录”能跳到单段视频、实验读数和笔记，窄屏时点顶部带下箭头的章节名。

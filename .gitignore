@@ -31,3 +31,7 @@ notes/
 /upstream/DeepInfer/
 /.di-venv/
 /.qwen-venv/
+
+# 单独的 EvalScope 压测环境和本地 Jupyter 自动存档
+/.venv-eval/
+.ipynb_checkpoints/

@@ -1,0 +1,22 @@
+{
+  "env": {
+    "torch": "2.11.0",
+    "device": "cpu",
+    "world_size": 2,
+    "backend": "gloo",
+    "split": [
+      2,
+      6
+    ]
+  },
+  "max_abs": {
+    "equal": {
+      "grad": 0.2576282024383545,
+      "updated": 0.025762811303138733
+    },
+    "weighted": {
+      "grad": 5.960464477539063e-08,
+      "updated": 2.7939677238464355e-09
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "device": "cpu",
+  "model": "Qwen2.5-0.5B-Instruct",
+  "mode": "loopback SSE, serialized greedy decoding, one separate warmup per group",
+  "groups": [
+    {
+      "Concurrency": 1,
+      "Total Requests": 6,
+      "Success Requests": 6,
+      "Failed Requests": 0,
+      "Avg Input Tokens": 46.0,
+      "Avg Output Tokens": 5.0,
+      "Avg TTFT (ms)": 132.78,
+      "Avg TPOT (ms)": 53.04,
+      "Output Throughput (tok/s)": 14.4882,
+      "mean_wait_ms": 0.019,
+      "mean_first_work_ms": 130.575,
+      "server_trace": [
+        {
+          "tokens": 5,
+          "wait_ms": 0.054,
+          "first_work_ms": 191.782
+        },
+        {
+          "tokens": 5,
+          "wait_ms": 0.012,
+          "first_work_ms": 118.937
+        },
+        {
+          "tokens": 5,
+          "wait_ms": 0.012,
+          "first_work_ms": 117.974
+        },
+        {
+          "tokens": 5,
+          "wait_ms": 0.013,
+          "first_work_ms": 117.89
+        },
+        {
+          "tokens": 5,
+          "wait_ms": 0.012,
+          "first_work_ms": 119.013
+        },
+        {
+          "tokens": 5,
+          "wait_ms": 0.012,
+          "first_work_ms": 117.854
+        }
+      ]
+    },
+    {
+      "Concurrency": 2,
+      "Total Requests": 6,
+      "Success Requests": 6,
+      "Failed Requests": 0,
+      "Avg Input Tokens": 46.0,
+      "Avg Output Tokens": 5.0,
+      "Avg TTFT (ms)": 396.96,
+      "Avg TPOT (ms)": 53.28,
+      "Output Throughput (tok/s)": 15.0317,
+      "mean_wait_ms": 275.897,
+      "mean_first_work_ms": 118.978,
+      "server_trace": [
+        {
+          "tokens": 5,
+          "wait_ms": 0.052,
+          "first_work_ms": 121.142
+        },
+        {
+          "tokens": 5,
+          "wait_ms": 333.168,
+          "first_work_ms": 117.477
+        },
+        {
+          "tokens": 5,
+          "wait_ms": 330.401,
+          "first_work_ms": 119.77
+        },
+        {
+          "tokens": 5,
+          "wait_ms": 333.255,
+          "first_work_ms": 118.708
+        },
+        {
+          "tokens": 5,
+          "wait_ms": 328.949,
+          "first_work_ms": 118.559
+        },
+        {
+          "tokens": 5,
+          "wait_ms": 329.558,
+          "first_work_ms": 118.213
+        }
+      ]
+    }
+  ],
+  "evalscope": "1.16.0"
+}

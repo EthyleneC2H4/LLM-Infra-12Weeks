@@ -1,0 +1,12 @@
+{% from "icons.html" import icon %}
+<section class="as-finish">
+  <h3>提交一条判断</h3>
+  <p>{{ job.prompt }}</p>
+  <div class="as-tools">
+    <a href="#w{{ job.week }}-notes" data-write="w{{ job.week }}" data-topic="昇腾实战 · {{ job.short }}" data-entry="w{{ job.week }}-asc-{{ key }}" data-prompt="{{ job.prompt }}" data-feedback="{{ job.answer }}" aria-haspopup="dialog">{{ icon("notes") }}作答与核对</a>
+    <a href="#w{{ job.week }}-C">回到 W{{ job.week }} 实验</a>
+    <button type="button" data-asc-export>{{ icon("download") }}导出实战记录</button>
+  </div>
+  <label class="check"><input type="checkbox" data-asc-check="{{ key }}"><span>{{ job.acceptance }}</span></label>
+  <div class="as-tools as-next"><a href="#ascend-hardware">真机复验</a><a data-asc-next href="#ascend"><span>返回目录</span> {{ icon("arrow") }}</a></div>
+</section>

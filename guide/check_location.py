@@ -113,6 +113,13 @@ def check_windows_url(page: Page):
         page.goto(target.as_uri() + "#qwen-ready")
         local = copied(page, "#qwen-ready + .cmd .with-path")
         assert r".\.qwen-venv\Scripts\python.exe labs/qwen_lab.py infer" in local
+        page.goto(target.as_uri() + "#ascend-measure")
+        page.locator('[data-asc-unit="measure"] details').last.locator("summary").click()
+        command = copied(page,'[data-asc-unit="measure"] .cmd:has-text("ascend_bench.py") .with-path')
+        assert r".\.qwen-venv\Scripts\python.exe labs/ascend_bench.py" in command
+        assert r"--evalscope .\.venv-eval\Scripts\evalscope.exe" in command
+        page.goto(target.as_uri() + "#ascend-hardware")
+        expect(page.locator("#as-machine .with-path")).to_have_count(0)
         page.goto(target.as_uri() + "#qwen-cloud")
         remote = page.locator("#qwen .cmd").filter(has_text="download.pytorch.org/whl/cu128")
         expect(remote.locator(".with-path")).to_have_count(0)

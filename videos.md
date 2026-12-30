@@ -4,6 +4,8 @@
 
 按周次、[知识点](topics.md)和观看状态找片段。标签对应选定的时间区间。同一个视频在不同周会有不同重点。请在结束处自行暂停。想中途续看，在对应周课的“记录停点”里填入原片时间。表中的时长按原速计算。
 
+**[昇腾实战选读](Ascend.md)**　按任务点开视频和源码。[CANN 架构](Ascend.md#align) · [AddCustom](Ascend.md#tile) · [HCCL](Ascend.md#train) · [KV 池化](Ascend.md#reuse) · [强化学习实践](Ascend.md#rollout)。现有的流式观测和 PD 分离两段也在实战里复用，以下主课时长不变。
+
 **[前沿系统精读](Frontier.md)**　每讲附先修视频或作者报告，按需回看。想听作者讲解，可从 [GPU MODE 的 FlashAttention-4](https://www.youtube.com/watch?v=kPKKvBqQoFI) 回到[缩放实验](Frontier.md#fa4)，或看 [NSDI 2026 的 RollPacker](https://www.youtube.com/watch?v=DzfmJzAzMG0) 后[重排 12 道题](Frontier.md#roll)。
 
 **[Qwen 小模型实战](Qwen.md)**　[生成与 KV 缓存](Qwen.md#1) → [训练循环](Qwen.md#2) → [回答掩码与 LoRA](Qwen.md#3) → [奖励与策略更新](Qwen.md#4)。先看 [Karpathy 的采样循环](https://www.youtube.com/watch?v=l8pRSuU81PU&t=1860s)。Hugging Face 两场实作分别从 [41:10 的 SFT 代码](https://www.youtube.com/watch?v=rNgUoH7Wbv8&t=2470s) 和 [06:36 的分组采样](https://www.youtube.com/watch?v=ztdTed5egrM&t=396s) 进入。与主线重叠的讲解可直接复习笔记。

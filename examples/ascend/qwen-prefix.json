@@ -1,0 +1,33 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "torch": "2.11.0",
+  "threads": 4,
+  "requests": "synthetic handbook A/B",
+  "block": 16,
+  "prompt_tokens": 381,
+  "matched": 368,
+  "reused": 368,
+  "changed_matched": 4,
+  "changed_reusable": 0,
+  "kv_bytes": 9043968,
+  "same_top1": true,
+  "max_abs_last_round": 0.0,
+  "full_ms": [
+    434.688,
+    433.1863,
+    441.3065,
+    457.7206,
+    435.1005
+  ],
+  "suffix_ms": [
+    116.8408,
+    114.2229,
+    143.8352,
+    122.1297,
+    110.9417
+  ],
+  "full_median_ms": 435.1005,
+  "suffix_median_ms": 116.8408
+}

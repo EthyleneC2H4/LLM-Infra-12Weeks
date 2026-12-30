@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+import check_ascend
 import check_deepinfer
 import check_frontier
 import check_knowledge
@@ -259,7 +260,7 @@ def main() -> None:
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(BOOK)
         check_layout(page)
-        # The width sweep uses 195 hash navigations. Run the learner journey in a
+        # The width sweep exercises hundreds of hash navigations. Run the learner journey in a
         # fresh tab so WebKit's burst limit cannot swallow the next navigation.
         page.close()
         page = context.new_page()
@@ -273,6 +274,9 @@ def main() -> None:
         context.close()
         for check in (
             check_brand,
+            check_ascend.check_ascend_role,
+            check_ascend.check_ascend_measurements,
+            check_ascend.check_ascend_layout,
             check_workbook.check_figures,
             check_workbook.check_compact_contents,
             check_location.check_relocated,

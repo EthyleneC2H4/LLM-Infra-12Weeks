@@ -148,7 +148,7 @@ def locate_files(page, slug, files, root):
             a["data-field"] = "第 1 轮 · 64 输入 · 并发 4 · 请求 31"
         if path.endswith("w12/diagnose.py"):
             marker = "def summarize("
-        if not marker and path.endswith(".py"):
+        if not marker and not a.has_attr("data-line") and path.endswith(".py"):
             # Existing Markdown links often name the exact function in their label.
             marker = source_marker(files[path], slug, path, text)
         if marker:
