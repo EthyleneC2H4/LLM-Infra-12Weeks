@@ -7,7 +7,7 @@
   <title>{{ project.name }} · {{ project.english }}</title>
   <meta name="description" content="{{ project.name }} · {{ project.english }}，用 12 周实作学习大模型训练、分布式计算与推理服务。">
   <link rel="canonical" href="https://ethylenec2h4.github.io/{{ project.slug }}/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{{ favicon }}">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,{{ favicon }}">
   <script>try { const theme=localStorage.getItem('{{ project.slug }}.theme') ?? localStorage.getItem('{{ legacy.theme }}'); document.documentElement.dataset.theme=theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch {}</script>
   <style>
   /* {{ license|safe }} */
@@ -16,7 +16,7 @@
   </style>
 </head>
 <body>
-{% from 'icons.html' import icon, library %}
+{% from 'icons.html' import icon, brand_mark, library %}
 {% from 'activity-dialogs.html' import local_tools with context %}
 {{ library() }}
 <a class="skip" href="#book">跳到正文</a>
@@ -24,7 +24,7 @@
   <aside id="aside" aria-label="学习目录">
     <div class="branding">
       <a class="brand" href="#home" aria-label="{{ project.name }} · {{ project.english }} 学习概览">
-        <span class="brand-mark" aria-hidden="true">{% include "brand.svg" %}</span>
+        {{ brand_mark("brand-mark") }}
         <span>{{ project.english }}</span>
       </a>
       <button class="icon-btn" id="close-nav" aria-label="收起目录">{{ icon('close') }}</button>

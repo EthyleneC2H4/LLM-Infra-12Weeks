@@ -117,6 +117,8 @@ python3 guide/check_reader.py --browser webkit
 
 ## 设计与字体来源
 
+Token to Cluster 的标志用两块折面组成 C，中间留出 T，右侧的一枚亮色菱形代表词元。侧栏、移动版首页和浏览器标签页共用[原始 SVG](templates/brand.svg)。[查看配色](figures/brand/preview.png) · [浅色背景用透明 PNG](figures/brand/token-to-cluster.png) · [深色背景用透明 PNG](figures/brand/token-to-cluster-on-dark.png)
+
 界面沿用原有的绿色基调，重点突出下一课、暂停时间和完成条件。模板内的芯片图、课程小图与图标为本指南绘制。英文及数字使用 [Instrument Sans](https://github.com/Instrument/instrument-sans) 的 Latin 字集，随指南分发 [SIL Open Font License](fonts/OFL.txt)。中文和代码使用设备本地字体，打开页面不必向字体网站发请求。
 
 本次改版由 AI 辅助实现。构图与字体参考 [Taste Skill](https://github.com/Leonxlnx/taste-skill) 和 [Anthropic Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)，排版与可用性审查参考 [Impeccable](https://github.com/pbakaus/impeccable)，控件反馈参考 [Emil Design Engineering](https://github.com/emilkowalski/skills)。阅读本指南不需要安装这些工具。

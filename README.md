@@ -1,4 +1,4 @@
-# 从词元到集群 · Token to Cluster
+# <img src="guide/templates/brand.svg" width="38" height="38" align="absmiddle" alt=""> 从词元到集群 · Token to Cluster
 
 **大模型系统实作指南** · 12 周 · 每周 6–8 小时 · 48 个课次 · 中英文视频 · CPU 核心实验
 

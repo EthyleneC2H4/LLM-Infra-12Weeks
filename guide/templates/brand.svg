@@ -1,11 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
-  <rect width="40" height="40" rx="11" fill="#076758"/>
-  <path d="M10 20h6m0 0v-8h7m-7 8v8h7m1-16h7m-7 16h7" stroke="#b4ead3" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
-  <circle cx="9" cy="20" r="4.3" fill="#d2f5ba"/>
-  <g fill="#f2fffa">
-    <rect x="20" y="9" width="6" height="6" rx="1.5"/>
-    <rect x="29" y="9" width="6" height="6" rx="1.5"/>
-    <rect x="20" y="25" width="6" height="6" rx="1.5"/>
-    <rect x="29" y="25" width="6" height="6" rx="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-label="从词元到集群 · Token to Cluster" class="tc-asset" fill="#076758" color="#0b9978">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      :root.tc-asset { fill: #80e0c0; color: #c5f59e; }
+    }
+  </style>
+  <g id="tc-symbol">
+    <!-- Two faces of the C leave a T in the space between them. -->
+    <path d="M9.45 61.34
+      A2.3 2.3 0 0 1 6 59.35 V46.61
+      A23 23 0 0 1 17.5 26.69 L48.5 8.79
+      A27 27 0 0 1 75.5 8.79 L114.85 31.51
+      A2.1 2.1 0 0 1 114.85 35.15 L96.02 46.02
+      A8 8 0 0 1 88.02 46.02 L66 33.31
+      A8 8 0 0 0 58 33.31 Z"/>
+    <path d="M14.5 99.58
+      A17 17 0 0 1 6 84.85 V83.53
+      A9 9 0 0 1 10.5 75.73 L30.55 64.16
+      A2.3 2.3 0 0 1 34 66.15 V96.79
+      A7 7 0 0 0 37.5 102.86 L49.25 109.64
+      A2.5 2.5 0 0 0 53 107.47 V77.18
+      A7 7 0 0 1 56.5 71.12 L77.55 58.96
+      A2.3 2.3 0 0 1 81 60.95 V69.27
+      A7 7 0 0 0 84.5 75.33 L114.85 92.85
+      A2.1 2.1 0 0 1 114.85 96.49 L75.5 119.21
+      A27 27 0 0 1 48.5 119.21 Z"/>
+    <path fill="currentColor" d="M105.16 49.3
+      Q107 44.7 108.84 49.3 C111.58 56.15 114.85 59.42 121.7 62.16
+      Q126.3 64 121.7 65.84 C114.85 68.58 111.58 71.85 108.84 78.7
+      Q107 83.3 105.16 78.7 C102.42 71.85 99.15 68.58 92.3 65.84
+      Q87.7 64 92.3 62.16 C99.15 59.42 102.42 56.15 105.16 49.3 Z"/>
   </g>
 </svg>

@@ -7,7 +7,7 @@
   <title>从词元到集群 · Token to Cluster</title>
   <meta name="description" content="从词元到集群 · Token to Cluster，用 12 周实作学习大模型训练、分布式计算与推理服务。">
   <link rel="canonical" href="https://ethylenec2h4.github.io/token-to-cluster/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIj4KICA8cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMSIgZmlsbD0iIzA3Njc1OCIvPgogIDxwYXRoIGQ9Ik0xMCAyMGg2bTAgMHYtOGg3bS03IDh2OGg3bTEtMTZoN20tNyAxNmg3IiBzdHJva2U9IiNiNGVhZDMiIHN0cm9rZS13aWR0aD0iMi4yIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iOSIgY3k9IjIwIiByPSI0LjMiIGZpbGw9IiNkMmY1YmEiLz4KICA8ZyBmaWxsPSIjZjJmZmZhIj4KICAgIDxyZWN0IHg9IjIwIiB5PSI5IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiByeD0iMS41Ii8+CiAgICA8cmVjdCB4PSIyOSIgeT0iOSIgd2lkdGg9IjYiIGhlaWdodD0iNiIgcng9IjEuNSIvPgogICAgPHJlY3QgeD0iMjAiIHk9IjI1IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiByeD0iMS41Ii8+CiAgICA8cmVjdCB4PSIyOSIgeT0iMjUiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiIHJ4PSIxLjUiLz4KICA8L2c+Cjwvc3ZnPgo=">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLku47or43lhYPliLDpm4bnvqQgwrcgVG9rZW4gdG8gQ2x1c3RlciIgY2xhc3M9InRjLWFzc2V0IiBmaWxsPSIjMDc2NzU4IiBjb2xvcj0iIzBiOTk3OCI+CiAgPHN0eWxlPgogICAgQG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykgewogICAgICA6cm9vdC50Yy1hc3NldCB7IGZpbGw6ICM4MGUwYzA7IGNvbG9yOiAjYzVmNTllOyB9CiAgICB9CiAgPC9zdHlsZT4KICA8ZyBpZD0idGMtc3ltYm9sIj4KICAgIDwhLS0gVHdvIGZhY2VzIG9mIHRoZSBDIGxlYXZlIGEgVCBpbiB0aGUgc3BhY2UgYmV0d2VlbiB0aGVtLiAtLT4KICAgIDxwYXRoIGQ9Ik05LjQ1IDYxLjM0CiAgICAgIEEyLjMgMi4zIDAgMCAxIDYgNTkuMzUgVjQ2LjYxCiAgICAgIEEyMyAyMyAwIDAgMSAxNy41IDI2LjY5IEw0OC41IDguNzkKICAgICAgQTI3IDI3IDAgMCAxIDc1LjUgOC43OSBMMTE0Ljg1IDMxLjUxCiAgICAgIEEyLjEgMi4xIDAgMCAxIDExNC44NSAzNS4xNSBMOTYuMDIgNDYuMDIKICAgICAgQTggOCAwIDAgMSA4OC4wMiA0Ni4wMiBMNjYgMzMuMzEKICAgICAgQTggOCAwIDAgMCA1OCAzMy4zMSBaIi8+CiAgICA8cGF0aCBkPSJNMTQuNSA5OS41OAogICAgICBBMTcgMTcgMCAwIDEgNiA4NC44NSBWODMuNTMKICAgICAgQTkgOSAwIDAgMSAxMC41IDc1LjczIEwzMC41NSA2NC4xNgogICAgICBBMi4zIDIuMyAwIDAgMSAzNCA2Ni4xNSBWOTYuNzkKICAgICAgQTcgNyAwIDAgMCAzNy41IDEwMi44NiBMNDkuMjUgMTA5LjY0CiAgICAgIEEyLjUgMi41IDAgMCAwIDUzIDEwNy40NyBWNzcuMTgKICAgICAgQTcgNyAwIDAgMSA1Ni41IDcxLjEyIEw3Ny41NSA1OC45NgogICAgICBBMi4zIDIuMyAwIDAgMSA4MSA2MC45NSBWNjkuMjcKICAgICAgQTcgNyAwIDAgMCA4NC41IDc1LjMzIEwxMTQuODUgOTIuODUKICAgICAgQTIuMSAyLjEgMCAwIDEgMTE0Ljg1IDk2LjQ5IEw3NS41IDExOS4yMQogICAgICBBMjcgMjcgMCAwIDEgNDguNSAxMTkuMjEgWiIvPgogICAgPHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTA1LjE2IDQ5LjMKICAgICAgUTEwNyA0NC43IDEwOC44NCA0OS4zIEMxMTEuNTggNTYuMTUgMTE0Ljg1IDU5LjQyIDEyMS43IDYyLjE2CiAgICAgIFExMjYuMyA2NCAxMjEuNyA2NS44NCBDMTE0Ljg1IDY4LjU4IDExMS41OCA3MS44NSAxMDguODQgNzguNwogICAgICBRMTA3IDgzLjMgMTA1LjE2IDc4LjcgQzEwMi40MiA3MS44NSA5OS4xNSA2OC41OCA5Mi4zIDY1Ljg0CiAgICAgIFE4Ny43IDY0IDkyLjMgNjIuMTYgQzk5LjE1IDU5LjQyIDEwMi40MiA1Ni4xNSAxMDUuMTYgNDkuMyBaIi8+CiAgPC9nPgo8L3N2Zz4K">
   <script>try { const theme=localStorage.getItem('token-to-cluster.theme') ?? localStorage.getItem('llminfra.theme'); document.documentElement.dataset.theme=theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch {}</script>
   <style>
   /* Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans) InstrumentSans-Italic[wdth,wght].ttf: Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
@@ -526,25 +526,32 @@ textarea {
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.58rem;
-  font-size: 1.18rem;
+  gap: 0.56rem;
+  font-size: 1.17rem;
   white-space: nowrap;
   color: var(--ink);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 680;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
-.brand-mark {
-  width: 2.1rem;
-  height: 2.1rem;
+.brand-mark,
+.cover-mark {
   flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 0.62rem;
+  fill: var(--brand);
+  color: #0b9978;
 }
-.brand-mark svg {
-  width: 100%;
-  height: 100%;
+:root[data-theme="dark"] :is(.brand-mark, .cover-mark) {
+  color: #c5f59e;
+}
+.brand-mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: block;
+}
+.cover-mark {
+  display: none;
+  width: 1.15em;
+  height: 1.15em;
 }
 #nav {
   flex: 1;
@@ -815,6 +822,9 @@ kbd {
   }
   .collapsed #aside {
     display: none;
+  }
+  .collapsed .cover-mark {
+    display: block;
   }
 }
 #book,
@@ -2770,6 +2780,9 @@ body:has(dialog[open]) {
   .cover-title h1 {
     font-size: 1.9rem;
   }
+  .cover-mark {
+    display: block;
+  }
   .facts {
     font-size: 0.85rem;
   }
@@ -3885,6 +3898,23 @@ body:has(dialog[open]) {
   }
 }
 /* Adapt to enlarged browser type as well as physically narrow screens. */
+@media (max-width: 24em) {
+  .cover-title h1 {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .cover-mark {
+    grid-row: 1 / 3;
+    width: 1.85em;
+    height: 1.85em;
+  }
+  .cover-title h1 span {
+    grid-area: 2 / 2;
+    border-left: 0;
+    padding-left: 0;
+  }
+}
 @media (max-width: 19.5em) {
   :root {
     --pad: 4vw;
@@ -4065,7 +4095,8 @@ body:has(dialog[open]) {
     font-size: 1rem;
   }
   .brand-mark {
-    display: none;
+    width: 1.75rem;
+    height: 1.75rem;
   }
   #nav {
     padding: 0.5rem;
@@ -8486,6 +8517,39 @@ h1 + .knowledge {
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols" width="0" height="0">
+  <defs><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-label="从词元到集群 · Token to Cluster" class="tc-asset" fill="#076758" color="#0b9978">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      :root.tc-asset { fill: #80e0c0; color: #c5f59e; }
+    }
+  </style>
+  <g id="tc-symbol">
+    <!-- Two faces of the C leave a T in the space between them. -->
+    <path d="M9.45 61.34
+      A2.3 2.3 0 0 1 6 59.35 V46.61
+      A23 23 0 0 1 17.5 26.69 L48.5 8.79
+      A27 27 0 0 1 75.5 8.79 L114.85 31.51
+      A2.1 2.1 0 0 1 114.85 35.15 L96.02 46.02
+      A8 8 0 0 1 88.02 46.02 L66 33.31
+      A8 8 0 0 0 58 33.31 Z"/>
+    <path d="M14.5 99.58
+      A17 17 0 0 1 6 84.85 V83.53
+      A9 9 0 0 1 10.5 75.73 L30.55 64.16
+      A2.3 2.3 0 0 1 34 66.15 V96.79
+      A7 7 0 0 0 37.5 102.86 L49.25 109.64
+      A2.5 2.5 0 0 0 53 107.47 V77.18
+      A7 7 0 0 1 56.5 71.12 L77.55 58.96
+      A2.3 2.3 0 0 1 81 60.95 V69.27
+      A7 7 0 0 0 84.5 75.33 L114.85 92.85
+      A2.1 2.1 0 0 1 114.85 96.49 L75.5 119.21
+      A27 27 0 0 1 48.5 119.21 Z"/>
+    <path fill="currentColor" d="M105.16 49.3
+      Q107 44.7 108.84 49.3 C111.58 56.15 114.85 59.42 121.7 62.16
+      Q126.3 64 121.7 65.84 C114.85 68.58 111.58 71.85 108.84 78.7
+      Q107 83.3 105.16 78.7 C102.42 71.85 99.15 68.58 92.3 65.84
+      Q87.7 64 92.3 62.16 C99.15 59.42 102.42 56.15 105.16 49.3 Z"/>
+  </g>
+</svg></defs>
   <symbol id="i-picture" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8" cy="9" r="1.4"/><path d="m3 17 5-4 3 2 5-6 5 6"/></symbol>
   <symbol id="i-papers" viewBox="0 0 24 24"><path d="M5 17H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10"/><path d="M8 7h9l4 4v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Zm8 0v5h5M10 14h4m-4 3h7"/></symbol>
   <symbol id="i-stack" viewBox="0 0 28 28">
@@ -8532,17 +8596,7 @@ h1 + .knowledge {
   <aside id="aside" aria-label="学习目录">
     <div class="branding">
       <a class="brand" href="#home" aria-label="从词元到集群 · Token to Cluster 学习概览">
-        <span class="brand-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
-  <rect width="40" height="40" rx="11" fill="#076758"/>
-  <path d="M10 20h6m0 0v-8h7m-7 8v8h7m1-16h7m-7 16h7" stroke="#b4ead3" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
-  <circle cx="9" cy="20" r="4.3" fill="#d2f5ba"/>
-  <g fill="#f2fffa">
-    <rect x="20" y="9" width="6" height="6" rx="1.5"/>
-    <rect x="29" y="9" width="6" height="6" rx="1.5"/>
-    <rect x="20" y="25" width="6" height="6" rx="1.5"/>
-    <rect x="29" y="25" width="6" height="6" rx="1.5"/>
-  </g>
-</svg></span>
+        <svg class="brand-mark" aria-hidden="true" focusable="false" viewBox="0 0 128 128"><use href="#tc-symbol"/></svg>
         <span>Token to Cluster</span>
       </a>
       <button class="icon-btn" id="close-nav" aria-label="收起目录"><svg aria-hidden="true" focusable="false" class="ic "><use href="#i-close"></use></svg></button>
@@ -8647,7 +8701,7 @@ h1 + .knowledge {
     <div id="warning" role="alert" hidden>浏览器未能保存本次更改。请在关闭前导出备份。<button class="backup">导出备份</button></div>
     <div id="book" tabindex="-1">
       <article id="home" data-page="home"><div class="cover-title">
-<h1>从词元到集群<span>大模型系统实作指南</span></h1>
+<h1><svg aria-hidden="true" class="cover-mark" focusable="false" viewbox="0 0 128 128"><use href="#tc-symbol"></use></svg>从词元到集群<span>大模型系统实作指南</span></h1>
 <div class="facts">
 <span><svg aria-hidden="true" class="ic" focusable="false"><use href="#i-calendar"></use></svg>12 周</span><span><svg aria-hidden="true" class="ic" focusable="false"><use href="#i-clock"></use></svg>每周 6–8 小时</span><a href="#videos"><svg aria-hidden="true" class="ic" focusable="false"><use href="#i-video"></use></svg>36 段视频</a>
 <a class="di-shortcut" href="#qwen"><svg aria-hidden="true" class="ic" focusable="false"><use href="#i-code"></use></svg>Qwen 实战</a>
@@ -17997,6 +18051,7 @@ python3 labs/compare.py --example
 python3 guide/check_reader.py --browser webkit
 </code></pre></div>
 <h2>设计与字体来源</h2>
+<p>Token to Cluster 的标志用两块折面组成 C，中间留出 T，右侧的一枚亮色菱形代表词元。侧栏、移动版首页和浏览器标签页共用<a class="short-link" href="guide/templates/brand.svg" rel="noopener" target="_blank">原始 SVG</a>。<a class="short-link" href="guide/figures/brand/preview.png" rel="noopener" target="_blank">查看配色</a> · <a class="short-link" href="guide/figures/brand/token-to-cluster.png" rel="noopener" target="_blank">浅色背景用透明 PNG</a> · <a class="short-link" href="guide/figures/brand/token-to-cluster-on-dark.png" rel="noopener" target="_blank">深色背景用透明 PNG</a></p>
 <p>界面沿用原有的绿色基调，重点突出下一课、暂停时间和完成条件。模板内的芯片图、课程小图与图标为本指南绘制。英文及数字使用 <a href="https://github.com/Instrument/instrument-sans" rel="noopener noreferrer" target="_blank">Instrument Sans</a> 的 Latin 字集，随指南分发 <a aria-haspopup="dialog" data-file="guide/fonts/OFL.txt" href="guide/fonts/OFL.txt" rel="noopener" target="_blank">SIL Open Font License</a>。中文和代码使用设备本地字体，打开页面不必向字体网站发请求。</p>
 <p>本次改版由 AI 辅助实现。构图与字体参考 <a class="short-link" href="https://github.com/Leonxlnx/taste-skill" rel="noopener noreferrer" target="_blank">Taste Skill</a> 和 <a href="https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md" rel="noopener noreferrer" target="_blank">Anthropic Frontend Design</a>，排版与可用性审查参考 <a class="short-link" href="https://github.com/pbakaus/impeccable" rel="noopener noreferrer" target="_blank">Impeccable</a>，控件反馈参考 <a href="https://github.com/emilkowalski/skills" rel="noopener noreferrer" target="_blank">Emil Design Engineering</a>。阅读本指南不需要安装这些工具。</p>
 </article>

@@ -38,6 +38,39 @@ def check_layout(page: Page) -> None:
     print(f"{len(pages)} 个页面在 5 种宽度下均可阅读")
 
 
+def check_brand(page: Page) -> None:
+    """Check the mark where the sidebar is visible, collapsed or in a drawer."""
+    page.goto(BOOK + "#home")
+    rail = page.locator(".brand-mark")
+    cover = page.locator(".cover-mark")
+    page.set_viewport_size({"width": 1280, "height": 880})
+    expect(rail).to_be_visible()
+    expect(cover).to_be_hidden()
+    ink = rail.evaluate("el=>getComputedStyle(el).fill")
+    page.locator("#theme").click()
+    assert rail.evaluate("el=>getComputedStyle(el).fill") != ink
+    page.locator("#collapse").click()
+    expect(cover).to_be_visible()
+    expect(rail).to_be_hidden()
+    page.locator("#collapse").click()
+    page.locator("#theme").click()
+    for width in (390, 376, 320):
+        page.set_viewport_size({"width": width, "height": 800})
+        expect(cover).to_be_visible()
+        assert cover.locator("use").evaluate("el=>el.getBBox().width>0")
+        heading = page.locator("#home h1")
+        assert heading.evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+        page.locator("#menu").click()
+        expect(rail).to_be_visible()
+        assert rail.locator("use").evaluate("el=>el.getBBox().width>0")
+        assert page.locator(".brand").evaluate(
+            "el=>el.getBoundingClientRect().right < document.getElementById('close-nav').getBoundingClientRect().left"
+        )
+        page.locator(".brand").click()
+        expect(page.locator("#home")).to_be_visible()
+        expect(rail).to_be_hidden()
+
+
 def check_keyboard(page: Page) -> None:
     page.set_viewport_size({"width": 390, "height": 780})
     show(page, "w12")
@@ -231,6 +264,7 @@ def main() -> None:
         check_progress(page)
         context.close()
         for check in (
+            check_brand,
             check_location.check_relocated,
             check_location.check_served,
             check_location.check_windows_url,
